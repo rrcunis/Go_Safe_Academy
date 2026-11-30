@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: write
-  models: read
 
 concurrency:
   group: cyber-news
@@ -20,8 +19,8 @@ jobs:
       - uses: actions/checkout@v5
       - name: Buscar, filtrar e traduzir notícias
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NEWS_MODEL: openai/gpt-4.1
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_NEMOTRON_API }}
+          NEWS_MODEL: nvidia/nemotron-3.5-lightning-30b-a3b
         run: python update_news.py
       - name: Publicar atualização
         run: |
