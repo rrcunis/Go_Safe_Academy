@@ -209,7 +209,9 @@ def verify_stories(items):
 
 
 def classify_translate(items, token):
-    """Classifica e traduz notícias com diagnóstico e novas tentativas."""
+def classify_translate(items, token):
+    """Classifica e traduz notícias usando a API NVIDIA, com retries e diagnóstico."""
+
     prompt = """Você é editor técnico de cibersegurança. Os itens já passaram por uma triagem automatizada de origem/corroboracão. NÃO declare nem aumente o nível de confirmação.
 Responda SOMENTE JSON válido: {"items":[{"index":0,"keep":true,"title":"...","summary":"...","category":"AMEAÇAS"}]}.
 Mantenha apenas conteúdo diretamente relevante a cibersegurança: ameaças, vulnerabilidades, incidentes, defesa, cloud/IA, privacidade técnica e threat intelligence. Exclua tecnologia genérica, publieditorial e opinião sem informação técnica.
@@ -217,27 +219,34 @@ Traduza o título para português brasileiro, sem sensacionalismo. Resumo de uma
 Categorias permitidas: AMEAÇAS, VULNERABILIDADES, INCIDENTES, DEFESA, CLOUD & IA, PRIVACIDADE."""
 
     payload = {
-        "model": os.getenv("NEWS_MODEL", "openai/gpt-4.1"),
+        "model": os.getenv(
+            "NEWS_MODEL",
+            "nvidia/nemotron-3.5-lightning-30b-a3b"
+        ),
         "temperature": 0.1,
+        "stream": False,
         "messages": [
             {"role": "system", "content": prompt},
-            {"role": "user", "content": json.dumps([
-                {
-                    "index": i,
-                    "source": x["source"],
-                    "title": x["original_title"],
-                    "description": x["original_summary"]
-                }
-                for i, x in enumerate(items)
-            ], ensure_ascii=False)},
+            {
+                "role": "user",
+                "content": json.dumps([
+                    {
+                        "index": i,
+                        "source": x["source"],
+                        "title": x["original_title"],
+                        "description": x["original_summary"]
+                    }
+                    for i, x in enumerate(items)
+                ], ensure_ascii=False)
+            },
         ],
     }
 
-    url = "https://models.github.ai/inference/chat/completions"
+    url = "https://integrate.api.nvidia.com/v1/chat/completions"
     headers = {
         "Authorization": f"Bearer {token}",
         "Content-Type": "application/json",
-        "Accept": "application/vnd.github+json",
+        "Accept": "application/json",
     }
 
     retryable_status = {408, 425, 429, 500, 502, 503, 504}
@@ -245,7 +254,7 @@ Categorias permitidas: AMEAÇAS, VULNERABILIDADES, INCIDENTES, DEFESA, CLOUD & I
     last_error = None
 
     for attempt in range(1, 4):
-        print(f"[GitHub Models] Tentativa {attempt}/3")
+        print(f"[NVIDIA API] Tentativa {attempt}/3")
 
         req = urllib.request.Request(
             url,
@@ -257,22 +266,18 @@ Categorias permitidas: AMEAÇAS, VULNERABILIDADES, INCIDENTES, DEFESA, CLOUD & I
         try:
             with urllib.request.urlopen(req, timeout=120) as response:
                 status = response.status
-                content_type = response.headers.get("Content-Type", "não informado")
+                content_type = response.headers.get(
+                    "Content-Type", "não informado"
+                )
                 raw = response.read()
 
             if not raw or not raw.strip():
                 raise ValueError(
-                    f"Resposta vazia: HTTP {status}; Content-Type={content_type}"
+                    f"Resposta vazia: HTTP {status}; "
+                    f"Content-Type={content_type}"
                 )
 
-            try:
-                result = json.loads(raw.decode("utf-8"))
-            except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-                sample = raw[:400].decode("utf-8", "replace")
-                raise ValueError(
-                    f"Resposta não é JSON válido: HTTP {status}; "
-                    f"Content-Type={content_type}; conteúdo inicial={sample!r}"
-                ) from exc
+            result = json.loads(raw.decode("utf-8"))
 
             if not isinstance(result, dict) or "choices" not in result:
                 raise ValueError(
@@ -282,35 +287,50 @@ Categorias permitidas: AMEAÇAS, VULNERABILIDADES, INCIDENTES, DEFESA, CLOUD & I
             content = result["choices"][0]["message"]["content"]
 
             if not isinstance(content, str) or not content.strip():
-                raise ValueError("Conteúdo da resposta do modelo está vazio.")
+                raise ValueError("Conteúdo retornado pela NVIDIA está vazio.")
+
+            # Remove blocos de raciocínio e cercas Markdown, se existirem.
+            content = re.sub(
+                r"<think>.*?</think>",
+                "",
+                content,
+                flags=re.I | re.S
+            ).strip()
 
             content = re.sub(
                 r"^```(?:json)?\s*|\s*```$",
                 "",
-                content.strip(),
-                flags=re.I,
-            )
+                content,
+                flags=re.I
+            ).strip()
 
-            decisions = json.loads(content)
+            # Extrai o objeto JSON caso o modelo acrescente texto externo.
+            start = content.find("{")
+            end = content.rfind("}")
+
+            if start < 0 or end <= start:
+                raise ValueError(
+                    f"Não foi encontrado JSON na resposta: {content[:400]}"
+                )
+
+            decisions = json.loads(content[start:end + 1])
 
             if not isinstance(decisions, dict) or not isinstance(
                 decisions.get("items"), list
             ):
-                raise ValueError("JSON do modelo não contém a lista items.")
+                raise ValueError("JSON retornado não contém a lista items.")
 
-            print(f"[GitHub Models] Resposta válida na tentativa {attempt}.")
+            print(f"[NVIDIA API] Resposta válida na tentativa {attempt}.")
             return decisions["items"]
 
         except urllib.error.HTTPError as exc:
             details = exc.read().decode("utf-8", "replace")[:400]
-            last_error = RuntimeError(
-                f"HTTP {exc.code}: {details}"
-            )
+            last_error = RuntimeError(f"HTTP {exc.code}: {details}")
             print(f"[ERRO] Tentativa {attempt}/3: {last_error}")
 
             if exc.code not in retryable_status:
                 raise RuntimeError(
-                    f"Erro HTTP definitivo do GitHub Models: {last_error}"
+                    f"Erro HTTP definitivo da NVIDIA API: {last_error}"
                 ) from exc
 
         except (
@@ -323,7 +343,10 @@ Categorias permitidas: AMEAÇAS, VULNERABILIDADES, INCIDENTES, DEFESA, CLOUD & I
             TypeError,
         ) as exc:
             last_error = exc
-            print(f"[ERRO] Tentativa {attempt}/3: {type(exc).__name__}: {exc}")
+            print(
+                f"[ERRO] Tentativa {attempt}/3: "
+                f"{type(exc).__name__}: {exc}"
+            )
 
         if attempt < 3:
             wait = waits[attempt - 1]
@@ -331,14 +354,14 @@ Categorias permitidas: AMEAÇAS, VULNERABILIDADES, INCIDENTES, DEFESA, CLOUD & I
             time.sleep(wait)
 
     raise RuntimeError(
-        f"GitHub Models falhou após 3 tentativas. Último erro: {last_error}"
+        f"NVIDIA API falhou após 3 tentativas. Último erro: {last_error}"
     )
 
 def main():
     now = dt.datetime.now(dt.timezone.utc)
-    token = os.environ.get("GITHUB_TOKEN")
+    token = os.environ.get("NVIDIA_API_KEY")
     if not token:
-        raise SystemExit("GITHUB_TOKEN ausente. Nenhum arquivo foi alterado.")
+        raise SystemExit("NVIDIA_API_KEY ausente. Nenhum arquivo foi alterado.")
 
     collected, feeds_ok = [], 0
     for source, url in FEEDS:
