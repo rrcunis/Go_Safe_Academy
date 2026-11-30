@@ -207,50 +207,132 @@ def verify_stories(items):
             approved.append(chosen)
     return approved
 
+
 def classify_translate(items, token):
-    # A IA só classifica relevância e resume. Ela não é usada como prova de confirmação.
+    """Classifica e traduz notícias com diagnóstico e novas tentativas."""
     prompt = """Você é editor técnico de cibersegurança. Os itens já passaram por uma triagem automatizada de origem/corroboracão. NÃO declare nem aumente o nível de confirmação.
 Responda SOMENTE JSON válido: {"items":[{"index":0,"keep":true,"title":"...","summary":"...","category":"AMEAÇAS"}]}.
 Mantenha apenas conteúdo diretamente relevante a cibersegurança: ameaças, vulnerabilidades, incidentes, defesa, cloud/IA, privacidade técnica e threat intelligence. Exclua tecnologia genérica, publieditorial e opinião sem informação técnica.
 Traduza o título para português brasileiro, sem sensacionalismo. Resumo de uma frase, até 240 caracteres, usando apenas fatos presentes no título/descrição. Não invente CVEs, vítimas, impactos ou datas.
 Categorias permitidas: AMEAÇAS, VULNERABILIDADES, INCIDENTES, DEFESA, CLOUD & IA, PRIVACIDADE."""
+
     payload = {
         "model": os.getenv("NEWS_MODEL", "openai/gpt-4.1"),
         "temperature": 0.1,
         "messages": [
             {"role": "system", "content": prompt},
             {"role": "user", "content": json.dumps([
-                {"index": i, "source": x["source"], "title": x["original_title"], "description": x["original_summary"]}
+                {
+                    "index": i,
+                    "source": x["source"],
+                    "title": x["original_title"],
+                    "description": x["original_summary"]
+                }
                 for i, x in enumerate(items)
             ], ensure_ascii=False)},
         ],
     }
-    req = urllib.request.Request(
-        "https://models.github.ai/inference/chat/completions",
-        data=json.dumps(payload).encode("utf-8"), method="POST",
-        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
-                 "Accept": "application/vnd.github+json"},
-    )
+
+    url = "https://models.github.ai/inference/chat/completions"
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Content-Type": "application/json",
+        "Accept": "application/vnd.github+json",
+    }
+
+    retryable_status = {408, 425, 429, 500, 502, 503, 504}
+    waits = [5, 15]
     last_error = None
-    for attempt in range(3):
+
+    for attempt in range(1, 4):
+        print(f"[GitHub Models] Tentativa {attempt}/3")
+
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers=headers,
+            method="POST",
+        )
+
         try:
             with urllib.request.urlopen(req, timeout=120) as response:
-                result = json.load(response)
-            content = result["choices"][0]["message"]["content"].strip()
-            content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.I)
-            decisions = json.loads(content)["items"]
-            if not isinstance(decisions, list):
-                raise ValueError("Resposta da IA não contém lista de itens")
-            return decisions
+                status = response.status
+                content_type = response.headers.get("Content-Type", "não informado")
+                raw = response.read()
+
+            if not raw or not raw.strip():
+                raise ValueError(
+                    f"Resposta vazia: HTTP {status}; Content-Type={content_type}"
+                )
+
+            try:
+                result = json.loads(raw.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                sample = raw[:400].decode("utf-8", "replace")
+                raise ValueError(
+                    f"Resposta não é JSON válido: HTTP {status}; "
+                    f"Content-Type={content_type}; conteúdo inicial={sample!r}"
+                ) from exc
+
+            if not isinstance(result, dict) or "choices" not in result:
+                raise ValueError(
+                    f"Resposta sem campo choices: {str(result)[:400]}"
+                )
+
+            content = result["choices"][0]["message"]["content"]
+
+            if not isinstance(content, str) or not content.strip():
+                raise ValueError("Conteúdo da resposta do modelo está vazio.")
+
+            content = re.sub(
+                r"^```(?:json)?\s*|\s*```$",
+                "",
+                content.strip(),
+                flags=re.I,
+            )
+
+            decisions = json.loads(content)
+
+            if not isinstance(decisions, dict) or not isinstance(
+                decisions.get("items"), list
+            ):
+                raise ValueError("JSON do modelo não contém a lista items.")
+
+            print(f"[GitHub Models] Resposta válida na tentativa {attempt}.")
+            return decisions["items"]
+
         except urllib.error.HTTPError as exc:
-            details = exc.read().decode("utf-8", "replace")[:1000]
-            last_error = RuntimeError(f"GitHub Models HTTP {exc.code}: {details}")
-            if exc.code not in (429, 500, 502, 503, 504):
-                break
-        except Exception as exc:
+            details = exc.read().decode("utf-8", "replace")[:400]
+            last_error = RuntimeError(
+                f"HTTP {exc.code}: {details}"
+            )
+            print(f"[ERRO] Tentativa {attempt}/3: {last_error}")
+
+            if exc.code not in retryable_status:
+                raise RuntimeError(
+                    f"Erro HTTP definitivo do GitHub Models: {last_error}"
+                ) from exc
+
+        except (
+            urllib.error.URLError,
+            TimeoutError,
+            OSError,
+            ValueError,
+            KeyError,
+            IndexError,
+            TypeError,
+        ) as exc:
             last_error = exc
-        time.sleep(3 * (attempt + 1))
-    raise last_error or RuntimeError("Falha desconhecida no GitHub Models")
+            print(f"[ERRO] Tentativa {attempt}/3: {type(exc).__name__}: {exc}")
+
+        if attempt < 3:
+            wait = waits[attempt - 1]
+            print(f"[AGUARDANDO] Nova tentativa em {wait} segundos.")
+            time.sleep(wait)
+
+    raise RuntimeError(
+        f"GitHub Models falhou após 3 tentativas. Último erro: {last_error}"
+    )
 
 def main():
     now = dt.datetime.now(dt.timezone.utc)
