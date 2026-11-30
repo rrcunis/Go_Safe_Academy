@@ -209,7 +209,6 @@ def verify_stories(items):
 
 
 def classify_translate(items, token):
-def classify_translate(items, token):
     """Classifica e traduz notícias usando a API NVIDIA, com retries e diagnóstico."""
 
     prompt = """Você é editor técnico de cibersegurança. Os itens já passaram por uma triagem automatizada de origem/corroboracão. NÃO declare nem aumente o nível de confirmação.
