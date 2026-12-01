@@ -15,7 +15,7 @@ from pathlib import Path
 
 UTC = dt.timezone.utc
 NOW = dt.datetime.now(UTC)
-WINDOW_HOURS = 48
+WINDOW_HOURS = 24
 RETENTION_DAYS = 365
 
 OUT = Path("data/vulnerabilities.json")
@@ -127,7 +127,6 @@ def normalize(
     }
 
 
-
 def collect_kev():
     url = (
         "https://www.cisa.gov/sites/default/files/feeds/"
@@ -139,9 +138,12 @@ def collect_kev():
     records = []
 
     for item in data.get("vulnerabilities", []):
-        added = parse_date(item.get("dateAdded"))
+        date_added = item.get("dateAdded", "")
 
-        if not added:
+        # A CISA fornece dateAdded somente como YYYY-MM-DD.
+        added = parse_date(date_added)
+
+        if not added or added < cutoff:
             continue
 
         cve = item.get("cveID", "")
@@ -150,32 +152,22 @@ def collect_kev():
             f'{item.get("product", "")}'
         )
 
-        description = item.get("shortDescription", "")
-
         record = normalize(
             cve=cve,
             title=f'{cve}: {product}',
-            description=description,
+            description=item.get("shortDescription", ""),
             source="CISA KEV",
             source_url=(
                 "https://www.cisa.gov/known-exploited-"
                 "vulnerabilities-catalog"
             ),
-            published=added.isoformat(),
+            published=date_added,
             products=product,
             exploited="Sim — consta no catálogo CISA KEV",
             remediation=item.get("requiredAction", ""),
         )
 
-        # Mantém vulnerabilidades recentes e as que afetam
-        # produtos identificados na stack monitorada.
-        is_recent = added >= cutoff
-        affects_stack = bool(record["stack_match"])
-
-        if not (is_recent or affects_stack):
-            continue
-
-        record["date_added"] = item.get("dateAdded", "")
+        record["date_added"] = date_added
         record["due_date"] = item.get("dueDate", "")
         record["ransomware"] = item.get(
             "knownRansomwareCampaignUse", "Unknown"
