@@ -127,11 +127,13 @@ def normalize(
     }
 
 
+
 def collect_kev():
     url = (
         "https://www.cisa.gov/sites/default/files/feeds/"
         "known_exploited_vulnerabilities.json"
     )
+
     data = request_json(url)
     cutoff = NOW - dt.timedelta(hours=WINDOW_HOURS)
     records = []
@@ -139,7 +141,7 @@ def collect_kev():
     for item in data.get("vulnerabilities", []):
         added = parse_date(item.get("dateAdded"))
 
-        if not added or added < cutoff:
+        if not added:
             continue
 
         cve = item.get("cveID", "")
@@ -148,10 +150,12 @@ def collect_kev():
             f'{item.get("product", "")}'
         )
 
+        description = item.get("shortDescription", "")
+
         record = normalize(
             cve=cve,
             title=f'{cve}: {product}',
-            description=item.get("shortDescription", ""),
+            description=description,
             source="CISA KEV",
             source_url=(
                 "https://www.cisa.gov/known-exploited-"
@@ -163,14 +167,23 @@ def collect_kev():
             remediation=item.get("requiredAction", ""),
         )
 
+        # Mantém vulnerabilidades recentes e as que afetam
+        # produtos identificados na stack monitorada.
+        is_recent = added >= cutoff
+        affects_stack = bool(record["stack_match"])
+
+        if not (is_recent or affects_stack):
+            continue
+
+        record["date_added"] = item.get("dateAdded", "")
         record["due_date"] = item.get("dueDate", "")
         record["ransomware"] = item.get(
             "knownRansomwareCampaignUse", "Unknown"
         )
+
         records.append(record)
 
     return records
-
 
 def collect_nvd():
     cutoff = NOW - dt.timedelta(hours=WINDOW_HOURS)
