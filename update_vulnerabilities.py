@@ -244,103 +244,157 @@ def collect_kev():
 
     return records
 
-
 def collect_nvd():
     cutoff = NOW - dt.timedelta(hours=WINDOW_HOURS)
     start = cutoff.strftime("%Y-%m-%dT%H:%M:%S.000")
     end = NOW.strftime("%Y-%m-%dT%H:%M:%S.000")
 
-    params = urllib.parse.urlencode({
-        "lastModStartDate": start,
-        "lastModEndDate": end,
-        "resultsPerPage": 2000,
-    })
-
-    headers = {}
     api_key = os.getenv("NVD_API_KEY")
+    headers = {}
+
     if api_key:
         headers["apiKey"] = api_key
 
-    data = request_json(
-        "https://services.nvd.nist.gov/rest/json/cves/2.0?"
-        + params,
-        headers,
-    )
-
+    base_url = "https://services.nvd.nist.gov/rest/json/cves/2.0"
+    page_size = 2000
+    start_index = 0
+    total_results = None
     records = []
 
-    for entry in data.get("vulnerabilities", []):
-        cve_data = entry.get("cve", {})
-        cve = cve_data.get("id", "")
+    while total_results is None or start_index < total_results:
+        params = urllib.parse.urlencode({
+            "lastModStartDate": start,
+            "lastModEndDate": end,
+            "resultsPerPage": page_size,
+            "startIndex": start_index,
+        })
 
-        descriptions = cve_data.get("descriptions", [])
-        description = next(
-            (
-                item.get("value", "")
-                for item in descriptions
-                if item.get("lang") == "en"
-            ),
-            "",
-        )
+        url = f"{base_url}?{params}"
 
-        metrics = cve_data.get("metrics", {})
-        cvss = None
-        severity = ""
-
-        for metric_name in (
-            "cvssMetricV40",
-            "cvssMetricV31",
-            "cvssMetricV30",
-            "cvssMetricV2",
-        ):
-            values = metrics.get(metric_name, [])
-            if values:
-                cvss_data = values[0].get("cvssData", {})
-                cvss = cvss_data.get("baseScore")
-                severity = cvss_data.get("baseSeverity", "")
+        # Retry para erros temporários e limitação de requisições.
+        for attempt in range(4):
+            try:
+                data = request_json(url, headers)
                 break
+            except urllib.error.HTTPError as exc:
+                if exc.code not in (403, 429, 500, 502, 503, 504):
+                    raise
 
-        references = cve_data.get("references", [])
-        source_url = (
-            f"https://nvd.nist.gov/vuln/detail/{cve}"
+                if attempt == 3:
+                    raise
+
+                wait = 5 * (2 ** attempt)
+                print(
+                    f"[NVD] HTTP {exc.code}. "
+                    f"Nova tentativa em {wait}s."
+                )
+                time.sleep(wait)
+
+            except (urllib.error.URLError, TimeoutError):
+                if attempt == 3:
+                    raise
+
+                wait = 5 * (2 ** attempt)
+                print(f"[NVD] Falha temporária. Nova tentativa em {wait}s.")
+                time.sleep(wait)
+
+        if total_results is None:
+            total_results = int(data.get("totalResults", 0))
+            print(f"[NVD] Total de registros: {total_results}")
+
+        entries = data.get("vulnerabilities", [])
+
+        if not entries:
+            break
+
+        for entry in entries:
+            cve_data = entry.get("cve", {})
+            cve = cve_data.get("id", "")
+
+            descriptions = cve_data.get("descriptions", [])
+            description = next(
+                (
+                    item.get("value", "")
+                    for item in descriptions
+                    if item.get("lang") == "en"
+                ),
+                "",
+            )
+
+            metrics = cve_data.get("metrics", {})
+            cvss = None
+            severity = ""
+
+            for metric_name in (
+                "cvssMetricV40",
+                "cvssMetricV31",
+                "cvssMetricV30",
+                "cvssMetricV2",
+            ):
+                values = metrics.get(metric_name, [])
+                if values:
+                    cvss_data = values[0].get("cvssData", {})
+                    cvss = cvss_data.get("baseScore")
+                    severity = (
+                        cvss_data.get("baseSeverity", "")
+                        or values[0].get("baseSeverity", "")
+                    )
+                    break
+
+            references = cve_data.get("references", [])
+            source_url = (
+                f"https://nvd.nist.gov/vuln/detail/{cve}"
+            )
+
+            cpes = []
+            for config in cve_data.get("configurations", []):
+                for node in config.get("nodes", []):
+                    for match in node.get("cpeMatch", []):
+                        criteria = match.get("criteria")
+                        if criteria:
+                            cpes.append(criteria)
+
+            record = normalize(
+                cve=cve,
+                title=cve,
+                description=description,
+                source="NVD",
+                source_url=source_url,
+                published=(
+                    cve_data.get("lastModified")
+                    or cve_data.get("published")
+                ),
+                cvss=cvss,
+                severity=severity,
+                products=", ".join(cpes[:15]),
+            )
+
+            record["references"] = [
+                ref.get("url")
+                for ref in references[:10]
+                if ref.get("url")
+            ]
+
+            record["nvd_status"] = cve_data.get(
+                "vulnStatus", "Não informado"
+            )
+
+            records.append(record)
+
+        start_index += len(entries)
+
+        print(
+            f"[NVD] Página processada: "
+            f"{start_index}/{total_results}"
         )
 
-        cpes = []
-        for config in cve_data.get("configurations", []):
-            for node in config.get("nodes", []):
-                for match in node.get("cpeMatch", []):
-                    criteria = match.get("criteria")
-                    if criteria:
-                        cpes.append(criteria)
+        if start_index < total_results:
+            # Limites oficiais: aproximadamente 50/30s com chave
+            # e 5/30s sem chave.
+            time.sleep(0.7 if api_key else 6.5)
 
-        record = normalize(
-            cve=cve,
-            title=cve,
-            description=description,
-            source="NVD",
-            source_url=source_url,
-            published=(
-                cve_data.get("lastModified")
-                or cve_data.get("published")
-            ),
-            cvss=cvss,
-            severity=severity,
-            products=", ".join(cpes[:15]),
-        )
-
-        record["references"] = [
-            ref.get("url")
-            for ref in references[:10]
-            if ref.get("url")
-        ]
-        record["nvd_status"] = cve_data.get(
-            "vulnStatus", "Não informado"
-        )
-
-        records.append(record)
-
+    print(f"[NVD] Registros coletados: {len(records)}")
     return records
-
 
 def collect_ghsa():
     url = (
@@ -666,17 +720,22 @@ def main():
 
     current = merge_records(records)
 
-    old_data = load_json(HISTORY, {"items": []})
-    history = {}
+old_data = load_json(HISTORY, {"items": []})
+history = {}
 
-    for item in old_data.get("items", []):
-        key = item.get("cve") or item.get("id")
-        last_seen = parse_date(item.get("last_seen"))
+retention_limit = NOW - dt.timedelta(days=RETENTION_DAYS)
 
-        if key and last_seen and (
-            NOW - last_seen
-        ).days < RETENTION_DAYS:
-            history[key] = item
+for item in old_data.get("items", []):
+    key = item.get("cve") or item.get("id")
+    last_seen = parse_date(item.get("last_seen"))
+
+    # Mantém somente registros vistos nos últimos 365 dias.
+    if (
+        key
+        and last_seen
+        and retention_limit <= last_seen <= NOW
+    ):
+        history[key] = item
 
     for item in current:
         key = item.get("cve") or item.get("id")
