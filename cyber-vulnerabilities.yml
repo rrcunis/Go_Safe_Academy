@@ -1,0 +1,82 @@
+
+name: Cyber Vulnerabilities
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 10 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cyber-vulnerabilities
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Obter repositório
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Preparar Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Coletar e priorizar vulnerabilidades
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API }}
+        run: python update_vulnerabilities.py
+
+      - name: Publicar JSON, histórico e relatório HTML
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          git config user.name "Go Safe Vulnerability Bot"
+          git config user.email "actions@users.noreply.github.com"
+
+          git add data/vulnerabilities.json
+          git add data/vulnerabilities-history.json
+          git add reports/vulnerabilities.html
+
+          if git diff --cached --quiet; then
+            echo "[INFO] Nenhuma alteração nos relatórios."
+            exit 0
+          fi
+
+          git commit -m "vulnerabilities: atualização automática"
+
+          for attempt in 1 2 3; do
+            echo "[INFO] Publicação: tentativa ${attempt}/3"
+
+            git fetch origin "$GITHUB_REF_NAME"
+
+            if ! git rebase FETCH_HEAD; then
+              git rebase --abort || true
+              echo "::error::Conflito no rebase."
+              exit 1
+            fi
+
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then
+              echo "[OK] Relatórios publicados."
+              exit 0
+            fi
+
+            sleep 3
+          done
+
+          echo "::error::Falha na publicação após três tentativas."
+          exit 1
+
+      - name: Disponibilizar relatório HTML
+        uses: actions/upload-artifact@v4
+        with:
+          name: cyber-vulnerabilities-report
+          path: reports/vulnerabilities.html
+          retention-days: 30
