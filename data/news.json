@@ -1,6 +1,20 @@
 {
-  "updated_at": "2026-11-30T19:49:53.601425+00:00",
+  "updated_at": "2026-12-01T16:56:43.751422+00:00",
   "window_hours": 24,
-  "items": [],
-  "notice": "Nenhuma notícia recente atendeu aos critérios de relevância e confirmação."
+  "items": [
+    {
+      "title": "Os tempos, estão mudando: uma olhada no teste de terceiros em evolução na era da IA agente",
+      "summary": "Testes de produtos de segurança de terceiros tornam-se críticos à medida que capacidades de IA agente avançam e janelas de exploração diminuem, com a Talos propondo modelo de garantia contínua e independente.",
+      "category": "AMEAÇAS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/the-times-they-are-a-changing-a-look-at-evolving-third-party-testing-in-the-agentic-ai-era/",
+      "published": "2026-12-01T11:00:00+00:00",
+      "image": "https://storage.ghost.io/c/af/a0/afa04ee3-414f-4481-8d23-7e7c146f192e/content/images/2026/11/on_the_radar-1.jpg",
+      "verification": "fonte institucional/primária",
+      "confirmation_sources": [
+        "Cisco Talos"
+      ]
+    }
+  ],
+  "notice": null
 }
