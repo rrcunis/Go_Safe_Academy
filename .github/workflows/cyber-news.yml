@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - name: Buscar, filtrar e traduzir notícias
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_NEMOTRON_API }}
