@@ -128,25 +128,63 @@ def normalize(
 
 
 def collect_kev():
+    snapshot_path = Path("data/cisa-kev-snapshot.json")
+
     url = (
         "https://www.cisa.gov/sites/default/files/feeds/"
         "known_exploited_vulnerabilities.json"
     )
 
+    # Consulta completa do catálogo.
     data = request_json(url)
-    cutoff = NOW - dt.timedelta(hours=WINDOW_HOURS)
+
+    vulnerabilities = data.get("vulnerabilities", [])
+    if not isinstance(vulnerabilities, list):
+        raise ValueError("Formato inesperado no catálogo CISA KEV.")
+
+    # Carrega o último snapshot.
+    snapshot = load_json(snapshot_path, {
+        "schema_version": 1,
+        "items": {}
+    })
+
+    previous_items = snapshot.get("items", {})
+    current_items = {}
     records = []
 
-    for item in data.get("vulnerabilities", []):
-        date_added = item.get("dateAdded", "")
+    first_run = not previous_items
+    checked_at = NOW.isoformat()
+    cutoff_date = (NOW - dt.timedelta(hours=24)).date()
 
-        # A CISA fornece dateAdded somente como YYYY-MM-DD.
-        added = parse_date(date_added)
+    for item in vulnerabilities:
+        cve = item.get("cveID")
+        date_added = item.get("dateAdded")
 
-        if not added or added < cutoff:
+        if not cve or not date_added:
             continue
 
-        cve = item.get("cveID", "")
+        current_items[cve] = {
+            "date_added": date_added,
+            "vendor": item.get("vendorProject", ""),
+            "product": item.get("product", ""),
+        }
+
+        # Primeira execução: usa a data disponível pela CISA.
+        if first_run:
+            try:
+                added_date = dt.date.fromisoformat(date_added)
+            except ValueError:
+                continue
+
+            is_new = added_date >= cutoff_date
+        else:
+            # Execuções seguintes: detecta CVEs inexistentes
+            # no snapshot anterior.
+            is_new = cve not in previous_items
+
+        if not is_new:
+            continue
+
         product = (
             f'{item.get("vendorProject", "")} '
             f'{item.get("product", "")}'
@@ -154,7 +192,7 @@ def collect_kev():
 
         record = normalize(
             cve=cve,
-            title=f'{cve}: {product}',
+            title=f"{cve}: {product}",
             description=item.get("shortDescription", ""),
             source="CISA KEV",
             source_url=(
@@ -168,6 +206,12 @@ def collect_kev():
         )
 
         record["date_added"] = date_added
+        record["detected_at"] = checked_at
+        record["detection_method"] = (
+            "Carga inicial por dateAdded"
+            if first_run
+            else "Nova inclusão detectada por comparação de snapshots"
+        )
         record["due_date"] = item.get("dueDate", "")
         record["ransomware"] = item.get(
             "knownRansomwareCampaignUse", "Unknown"
@@ -175,7 +219,31 @@ def collect_kev():
 
         records.append(record)
 
+    # Atualiza o snapshot após consulta e processamento válidos.
+    new_snapshot = {
+        "schema_version": 1,
+        "source": "CISA KEV",
+        "catalog_version": data.get("catalogVersion"),
+        "catalog_date_released": data.get("dateReleased"),
+        "last_checked_at": checked_at,
+        "last_successful_check_at": checked_at,
+        "items": current_items,
+    }
+
+    snapshot_path.parent.mkdir(parents=True, exist_ok=True)
+
+    temporary_path = snapshot_path.with_suffix(".tmp")
+    temporary_path.write_text(
+        json.dumps(new_snapshot, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    temporary_path.replace(snapshot_path)
+
+    print(f"[CISA KEV] Registros no catálogo: {len(current_items)}")
+    print(f"[CISA KEV] Novas inclusões detectadas: {len(records)}")
+
     return records
+
 
 def collect_nvd():
     cutoff = NOW - dt.timedelta(hours=WINDOW_HOURS)
