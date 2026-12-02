@@ -1,166 +1,166 @@
 {
-  "updated_at": "2026-12-01T08:34:56.545810+00:00",
+  "updated_at": "2026-12-02T06:57:25.124479+00:00",
   "items": [
     {
-      "title": "USB2Shell Linux Kernel Flaw Lets Malicious USB Devices Gain Root Access Without Login",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "VULNERABILIDADES",
+      "title": "Microsoft detalha ataque de ISP assistido por IA que comprometeu três servidores peer em 13 minutos",
+      "summary": "A Microsoft divulgou detalhes de uma “intrusão rápida e adaptativa” em um provedor de serviços de Internet (ISP) não especificado que envolveu o uso de uma plataforma de testes de segurança nativa de inteligência artificial (IA) chamada CyberStrikeAI. “As técn",
+      "category": "INCIDENTES",
       "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/usb2shell-linux-kernel-flaw-lets.html",
-      "published": "2026-12-01T07:38:25+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi7X-zrY0bLnE_ci7Lfsf8Y9jTiEE93Ag7nVkYbpvWde1bWD7sC1uiLP9iDlqvs1WjeCHVlYdsbgNYc3AqhoD08REuJU94_B07zzV3BsAQMkFIyRlx6bMS4bcGvW199raK_CA8nskN2NLypx_lSTM4TozMof6iwNxLk8eBNY6cUSSE0V49q4e1N2aappN0/s1600/usb.png"
+      "url": "https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html",
+      "published": "2026-12-02T06:22:12+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhhMTC6GoMGs9f2H8jgdBIP_vj6GiPGhlzg5xVRasYDoxiVXEAooE3BR7IxndN50ZH4G6dZ-o1_ihKBJPNcGSgLikD4NdqFRMTLF4zLXfAR3FSs9rbSIYaobeGv9TEmjy-dGKll2D8OueZoGcaEcWpm4ZZnCeOeZSFjBkUR1SlLr2TgCVeaFpDoMSuOD60D/s1600/ms-ai.jpg"
     },
     {
-      "title": "Anthropic Delays the Training of Its Latest AI Model Over Safety Concerns",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "CLOUD & IA",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/anthropic-delays-the-training-of-its-latest-ai-model-over-safety-concerns/",
-      "published": "2026-12-01T06:56:20+00:00",
+      "title": "Atores de ameaças usam estrutura assistida por IA para atingir sistemas Linux",
+      "summary": "Saiba como os ataques assistidos por IA aceleraram as invasões de servidores Linux e como os defensores podem detectar, conter e mitigar atividades semelhantes. A postagem Atores de ameaças usam estrutura assistida por IA para atingir sistemas Linux apareceu p",
+      "category": "AMEAÇAS",
+      "source": "Microsoft Security",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+      "published": "2026-12-01T22:34:57+00:00",
       "image": ""
     },
     {
-      "title": "Hackers Breach Canada's Military Export Permit System in Suspected AI-Assisted Attack",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "INCIDENTES",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html",
-      "published": "2026-12-01T06:26:48+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiuqNvzyG8EMb9y8dfQ6r3_UZ4Cn4uxU49w2sxcKzTf_WNXFY83OxFd10cvvYbwfENTgADaonT0B1jQlyqBGqXAMqNB4RvPb4DyFOa76OCM1RBdwW8fc6ydL-Jn1nN4WjtmVzC_etlvN4FszJPYXNIE7apZvJ9CsGPAr2dGqTC-oVZp37h2ozVhmzX2Iy8/s1600/canada.jpg"
-    },
-    {
-      "title": "Hackers Breach Canada's Military Export Permit System in Suspected AI-Assisted Attack - The Hacker News",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "INCIDENTES",
-      "source": "The Hacker News",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOeHI4VjdDMFA5MUZoUDQ1ekdCTzBpRWZjeUFQNlNBR1l0MVJEUTZmMmY2a2gyV013VkpaM0M2UlpkR01wbXFReGlMSi1PVFg4cmFEU3pGcUZ0ODNQODdneXJLU01IZDhUVlROcjNYaC0yZ241SzRSSmcyOHJrVUtMYWN3VQ?oc=5",
-      "published": "2026-12-01T06:26:00+00:00",
-      "image": ""
-    },
-    {
-      "title": "Hackers Target Critical WP Rocket Flaw Allowing Unauthenticated Remote Code Execution",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "title": "O bug do Docker Sandboxes pode vazar chaves da API AI por meio de atualizações maliciosas",
+      "summary": "Uma vulnerabilidade no Docker Sandboxes, uma ferramenta para executar agentes de codificação de IA em ambientes isolados, poderia vazar chaves de API dos desenvolvedores para um invasor que distribuísse atualizações maliciosas para kits de agentes de terceiros",
       "category": "VULNERABILIDADES",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html",
-      "published": "2026-12-01T06:20:22+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgQ8Gqcc-LJKQiuJzZ0y2tjBe9-S3iARnuDjopG63cfJniLMOvn0fBJiy9g4lkDvEhFXvTHHmrzIIM_jd6lfNV4Bo8pnD6o_TYPdrioKdsXxb1raPl36nwRbdWbliVmxsTjlCW-qF-hXcokJs0xv6BV2QdsgzXJ9Ep_jDVYPJ4mVn7Um1h48yu8kxz7qF0D/s1600/wp-rocket.png"
-    },
-    {
-      "title": "Hackers Exploit Rejetto HFS to Target Check Point Servers as CISA Flags Two Flaws",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "VULNERABILIDADES",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html",
-      "published": "2026-12-01T05:10:24+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhduix_BoU74-W3_CAP_JZj6x8gpCgJE_PasM8nMrlWGeyS3Ocuo5QuJZdIO6LWWbAUP-kZI9rWUzBBwQefs8if9RGkKf1mrTCcKTUg403Nisnr5ro7KkqTHLkG1bqiPqGcrpx5St7lwhJ1Qg37Cd16AAOedrK33dMuwM4oIwHO6C_9ZJfXWdQqXQfmuUPf/s1600/cisa.png"
-    },
-    {
-      "title": "Hackers Exploit Rejetto HFS to Target Check Point Servers as CISA Flags Two Flaws - The Hacker News",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "VULNERABILIDADES",
-      "source": "The Hacker News",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPekNWWGtNWmpUcnZvcDV0bFlaQzRMdjFJc2F4TVhjbEEtblpuRHpkX3ZFZWxWeVNWQm4zRGJCSXNmWGwwNFl5MnJZZ21IeGxNZTkxN2U2dm0yaDgzZVRFek5SVDUzZjJoUkZHdEVlc0RrTG5Xd0JSWnRjVi1EWUdfZnlB?oc=5",
-      "published": "2026-12-01T05:10:00+00:00",
-      "image": ""
-    },
-    {
-      "title": "Claude AI Finds Quantum Attack on ML-KEM and ML-DSA Math, but It Is Far From Practical",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "INCIDENTES",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/anthropics-ai-discovers-new-attack-on.html",
-      "published": "2026-12-01T02:29:47+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjM_0wvLhQvwoXi6OAlaPQ2ZAQ8yab8KxfcdC_4ZDasZ0GZoQxhbxXF1UGDZihcvavgB7n6PwDMUSs89a3ILRaGmMFPI-RuG_gEqNIOKsWtQTNjdR7tF9Lc5lXyMxuG_HBzDb5cffN1DADnDpUQlget24nPeQhNrwDRzQl9z1QFnJX0QB1wIwUUT8pbyAs/s1600/Anthropic.png"
-    },
-    {
-      "title": "New Google Authenticator update locks iOS 27 users out of accounts",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "DEFESA",
       "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/google-authenticator-app-crashes-on-ios-blocks-access-to-2fa-codes/",
-      "published": "2026-11-30T23:16:29+00:00",
+      "url": "https://www.bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/",
+      "published": "2026-12-01T21:59:05+00:00",
       "image": ""
     },
     {
-      "title": "Proofpoint's Varonis Bet Hinges on Taming AI Agents",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "CLOUD & IA",
-      "source": "Dark Reading",
-      "url": "https://www.darkreading.com/cloud-security/proofpoint-s-varonis-bet-hinges-on-taming-ai-agents",
-      "published": "2026-11-30T23:02:20+00:00",
-      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/blt634b295db59f5c55/6ae0fd3853ec236cfd97d242/Email_flood-juststock-GettyImages-2156140935.jpg?width=720&quality=80&disable=upscale"
-    },
-    {
-      "title": "Android Fraud Toolkit Puts 182 Banks in Crosshairs",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "title": "Canadá detecta ameaças de IA às redes governamentais",
+      "summary": "As autoridades planejam fechamentos preventivos de sites à medida que ataques habilitados por IA visando sistemas governamentais surgem no Canadá e em outros países.",
       "category": "AMEAÇAS",
       "source": "Dark Reading",
-      "url": "https://www.darkreading.com/mobile-security/android-fraud-toolkit-182-banks-crosshairs",
-      "published": "2026-11-30T22:09:52+00:00",
-      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/blt1c7408624f105460/6b0deae55c0104092ad54fed/mobile_HappyEva_shutterstock.jpg?width=720&quality=80&disable=upscale"
+      "url": "https://www.darkreading.com/cyber-risk/canada-ai-threats-government-networks",
+      "published": "2026-12-01T21:33:10+00:00",
+      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/bltf9abed01b4391201/6b0f31bc1c4dde58ed056596/canadacyber_ADragan_shutterstock.jpg?width=720&quality=80&disable=upscale"
     },
     {
-      "title": "Turnitin confirms student data exposed in education platform breach",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "AMEAÇAS",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/turnitin-confirms-student-data-exposed-in-education-platform-breach/",
-      "published": "2026-11-30T21:26:26+00:00",
-      "image": ""
-    },
-    {
-      "title": "The CISO's Evolving Role: From Risk to Resilience",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "DEFESA",
-      "source": "Dark Reading",
-      "url": "https://www.darkreading.com/cybersecurity-operations/ciso-evolving-role-risk-resilience",
-      "published": "2026-11-30T20:48:18+00:00",
-      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/bltfda6190451ba3b07/6b0dbf55d60f222af60686a7/leadership1800_Maskot_GettyImages.jpg?width=720&quality=80&disable=upscale"
-    },
-    {
-      "title": "German drugstore dm discloses Bazaarvoice customer data breach",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "INCIDENTES",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/german-drugstore-dm-discloses-bazaarvoice-customer-data-breach/",
-      "published": "2026-11-30T20:18:59+00:00",
-      "image": ""
-    },
-    {
-      "title": "'React2Keys' Campaign Plunders Org Credentials via React2Shell",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "VULNERABILIDADES",
-      "source": "Dark Reading",
-      "url": "https://www.darkreading.com/application-security/react2keys-campaign-credentials-react2shell",
-      "published": "2026-11-30T19:36:32+00:00",
-      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/blt7d5689e35f4a9126/6b0dd16bfa9b8385baebfa50/silver_key_ring-Nicolae_Popescu-GettyImages-2228662222.jpg?width=720&quality=80&disable=upscale"
-    },
-    {
-      "title": "The Importance of Open Source for Securing AI Workloads: KubeCon 2026 Highlights",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "title": "Aplicativos falsos de 2FA e IA na Microsoft Store escondem backdoors",
+      "summary": "Aplicativos falsos do Windows disfarçados de ferramentas de autenticação de dois fatores e um upscaler de imagem de IA estiveram disponíveis na Microsoft Store entre setembro e novembro. [...]",
       "category": "CLOUD & IA",
-      "source": "Dark Reading",
-      "url": "https://www.darkreading.com/cloud-security/open-source-secure-ai-workloads-kubecon-2026",
-      "published": "2026-11-30T19:15:23+00:00",
-      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/bltbc87c7aea9cee5f4/6b0dc9ab87abd8072d25fcbb/cloud_AI_-_BlackJack3D_-2204619012.jpg?width=720&quality=80&disable=upscale"
-    },
-    {
-      "title": "pCloud Says Hackers Accessed Encrypted Password Manager Data",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "INCIDENTES",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/pcloud-says-hackers-accessed-encrypted-password-manager-data/",
-      "published": "2026-11-30T18:55:41+00:00",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-2fa-and-ai-apps-on-microsoft-store-hide-backdoors/",
+      "published": "2026-12-01T20:35:25+00:00",
       "image": ""
     },
     {
-      "title": "‘4HTTP2SHELL’ Cacti Vulnerability Exploited in Attacks",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "title": "Reino Unido investiga suspeita de ataque cibernético alimentado por IA ao departamento de pensões",
+      "summary": "O Departamento de Trabalho e Pensões (DWP) do Reino Unido foi comprometido na semana passada num ataque cibernético que provavelmente contou com ferramentas de inteligência artificial. [...]",
+      "category": "INCIDENTES",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/uk-probes-suspected-ai-powered-cyberattack-on-pensions-department/",
+      "published": "2026-12-01T19:59:41+00:00",
+      "image": ""
+    },
+    {
+      "title": "Canadá diz que ataque baseado em IA violou seu sistema de licenças de exportação",
+      "summary": "O governo federal do Canadá desativou seu sistema New Export Controls Online (NEXCOL) depois que hackers o violaram usando ferramentas baseadas em IA. [...]",
+      "category": "INCIDENTES",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system/",
+      "published": "2026-12-01T18:07:57+00:00",
+      "image": ""
+    },
+    {
+      "title": "Microsoft nomeada líder no primeiro Gartner® Magic Quadrant™ para sistemas integrados de centros de operações de segurança",
+      "summary": "Estamos honrados com o fato de a Microsoft ter sido nomeada Líder no primeiro Gartner® Magic Quadrant™ para Sistemas Integrados de Centros de Operações de Segurança. A postagem Microsoft nomeada líder no primeiro Gartner® Magic Quadrant™ para sistemas integrad",
+      "category": "DEFESA",
+      "source": "Microsoft Security",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/microsoft-named-a-leader-in-the-first-ever-gartner-magic-quadrant-for-integrated-security-operations-center-systems/",
+      "published": "2026-12-01T17:00:00+00:00",
+      "image": ""
+    },
+    {
+      "title": "WhatsApp forçará os usuários do iPhone a atualizar o iOS à medida que ataques de malware baseados em sites se espalham",
+      "summary": "O WhatsApp de propriedade da Meta pediu na segunda-feira aos usuários do Apple iOS que atualizassem seus dispositivos para a versão mais recente após a descoberta de malware sendo usado para infectar iPhones vulneráveis ​​​​executando versões mais antigas do s",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html",
+      "published": "2026-12-01T16:50:26+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi6dE-AjuGs-UdwHKDhcCN7o_SgBGCEy9ikVpRu5SrzuOGUgL4nYFRrPjG4bk1UBufl9i-q5Kev7GQxxPncBGZQyrfFY9t3rHc0DiwZdOV9sayWT9H2GMJd3hAQKpBntSCCODa1BnC4atW8G50quVj7VYiI98iwyzDVrj2KP5xDzlQZO2Y83_Pw-ByypaTd/s1600/whatsapp-ios-exploit.jpg"
+    },
+    {
+      "title": "Google e Anthropic AI encontraram uma falha UEFI de 18 anos que pode ignorar a inicialização segura",
+      "summary": "Modelos de IA do Google e da Anthropic encontraram independentemente uma falha crítica no código de inicialização de rede do EDK II meses antes de sua divulgação em outubro, disseram as duas empresas em relatos publicados na semana passada e na segunda-feira. ",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html",
+      "published": "2026-12-01T16:31:45+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhayhBPUoGoNXbnUtL3rWKAyN3DzPoNzA3cPWdGNJjmUsvq5i6il1wlM93UM3NxcsKav5XwRx3ci1nPHRonAs8dN2q05dgclyd9TCL_DHrEmdEeAkPZiMmuI2JdpcH7DOhHwXkwe97yIHmeB0U7Q4Df7QZEiBpEEVDSYkU9if6N2GaTNabSXWLr3bLsMl8/s1600/uefi.png"
+    },
+    {
+      "title": "O Google permite que os usuários optem por não participar do treinamento de IA nas atividades de pesquisa sem desativar o histórico de pesquisa",
+      "summary": "O Google está lançando uma nova configuração de privacidade que permite impedir que sua atividade de pesquisa seja usada para treinar seus modelos generativos de IA sem ter que desligar totalmente o histórico de pesquisa. [...]",
+      "category": "CLOUD & IA",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/google/google-lets-users-opt-out-of-ai-training-on-search-activity-without-disabling-search-history/",
+      "published": "2026-12-01T16:10:33+00:00",
+      "image": ""
+    },
+    {
+      "title": "Adversário pró-Irã constrói plataforma de ataque para atingir os sistemas hídricos dos EUA",
+      "summary": "A CyberAv3ngers mudou as operações de ataque, desde a desfiguração de monitores industriais até a tomada de controle de sistemas OT que executam PLCs de vários fornecedores.",
+      "category": "INCIDENTES",
+      "source": "Dark Reading",
+      "url": "https://www.darkreading.com/threat-intelligence/iran-adversary-attack-us-water-systems",
+      "published": "2026-12-01T15:42:30+00:00",
+      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/blte29bce22d81d4bda/6b0ed5643e773292e5ce84b3/Water(1800)_roibu_Alamy.jpg?width=720&quality=80&disable=upscale"
+    },
+    {
+      "title": "Falha no Docker Sandboxes permite que atualizações maliciosas do kit de agente de IA roubem chaves de API dos desenvolvedores",
+      "summary": "Uma falha no Docker Sandboxes, que executa agentes de codificação de IA dentro de máquinas virtuais isoladas, significava que um kit de agente de terceiros poderia roubar as chaves de API que o produto foi projetado para manter fora do alcance do agente. Após ",
+      "category": "INCIDENTES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html",
+      "published": "2026-12-01T15:40:23+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPzdvVOdLgMkzNrI24pZZ6afE1wDuq7x4HyWxygGBJtS4GcL6Bb3z1RtvDdrFyfRRLbCUh4SveQeZ6Q8bF06-AS9PrKpLRZtaOe0d3E5xuqkuVhu6dEzxMwHSOkDD4C3L8MjBbqzTqaERg5AFdh7ZZYRZowJGMEvxVuQvG5OQibyW3W0I-ROJ5CCU1btc/s1600/docker-api.jpg"
+    },
+    {
+      "title": "Por que o Service Desk deve repensar a verificação de identidade",
+      "summary": "A clonagem de voz e os deepfakes alimentados por IA estão tornando os métodos tradicionais de verificação de identidade cada vez menos confiáveis ​​para os service desks de TI. A Specops Software explica como a verificação obrigatória de identidade e controles",
+      "category": "INCIDENTES",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/why-the-service-desk-must-rethink-identity-verification/",
+      "published": "2026-12-01T15:01:11+00:00",
+      "image": ""
+    },
+    {
+      "title": "Maior empresa de energia do Japão, JERA, hackeada, operações não afetadas",
+      "summary": "A JERA, a maior empresa de geração de energia do Japão, divulgou uma violação de dados no fim de semana depois que invasores violaram seus sistemas e roubaram dados. [...]",
+      "category": "INCIDENTES",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/japans-largest-power-company-jera-confirms-breach-operations-unaffected/",
+      "published": "2026-12-01T14:18:36+00:00",
+      "image": ""
+    },
+    {
+      "title": "A violação de dados do easyDNS afeta as informações do cliente",
+      "summary": "As informações expostas incluem chaves AWS, nomes, detalhes de contato, dados de faturamento limitados e hashes de senha de e-mail. A postagem A violação de dados do easyDNS afeta as informações do cliente apareceu pela primeira vez na SecurityWeek.",
+      "category": "INCIDENTES",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/easydns-data-breach-impacts-customer-information/",
+      "published": "2026-12-01T13:37:38+00:00",
+      "image": ""
+    },
+    {
+      "title": "Vulnerabilidade Typo3 CMS explorada em ataques",
+      "summary": "Ele permite que invasores obtenham o caminho de armazenamento dos arquivos carregados por meio de formulários, potencialmente levando a ataques XSS. A postagem Vulnerabilidade Typo3 CMS explorada em ataques apareceu pela primeira vez em SecurityWeek.",
       "category": "VULNERABILIDADES",
       "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/4http2shell-cacti-vulnerability-exploited-in-attacks/",
-      "published": "2026-11-30T18:38:45+00:00",
+      "url": "https://www.securityweek.com/typo3-cms-vulnerability-exploited-in-attacks/",
+      "published": "2026-12-01T13:27:50+00:00",
+      "image": ""
+    },
+    {
+      "title": "Em meio a rumores de criptografia, Anthropic revela ataque encontrado por IA em PQC",
+      "summary": "O ataque quântico encontrado pela IA à matemática por trás do ML-KEM e do ML-DSA é teórico, mas os criptógrafos dizem que é um sinal de alerta. A postagem Em meio a rumores de criptografia, Anthropic revela ataque encontrado por IA em PQC apareceu pela primeir",
+      "category": "INCIDENTES",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/amid-encryption-rumors-anthropic-reveals-ai-found-attack-on-pqc/",
+      "published": "2026-12-01T13:17:08+00:00",
       "image": ""
     }
   ]
