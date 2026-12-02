@@ -36,6 +36,7 @@ jobs:
       - name: Coletar e priorizar vulnerabilidades
         env:
           NVD_API_KEY: ${{ secrets.NVD_API }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python update_vulnerabilities.py
 
       - name: Publicar JSON, histórico e relatório HTML
