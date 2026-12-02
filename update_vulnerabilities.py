@@ -689,7 +689,6 @@ def render_html(records, source_status):
 
     return "".join(parts)
 
-
 def main():
     records = []
     source_status = {}
@@ -713,30 +712,34 @@ def main():
             )
             print(f"[AVISO] {name}: {exc}")
 
-    if not any(value.startswith("OK") for value in source_status.values()):
+    if not any(
+        value.startswith("OK") for value in source_status.values()
+    ):
         raise SystemExit(
             "Todas as fontes falharam. Histórico anterior preservado."
         )
 
     current = merge_records(records)
 
-old_data = load_json(HISTORY, {"items": []})
-history = {}
+    # Carrega o histórico existente.
+    old_data = load_json(HISTORY, {"items": []})
+    history = {}
 
-retention_limit = NOW - dt.timedelta(days=RETENTION_DAYS)
+    retention_limit = NOW - dt.timedelta(days=RETENTION_DAYS)
 
-for item in old_data.get("items", []):
-    key = item.get("cve") or item.get("id")
-    last_seen = parse_date(item.get("last_seen"))
+    # Remove registros cuja última identificação ultrapassou 365 dias.
+    for item in old_data.get("items", []):
+        key = item.get("cve") or item.get("id")
+        last_seen = parse_date(item.get("last_seen"))
 
-    # Mantém somente registros vistos nos últimos 365 dias.
-    if (
-        key
-        and last_seen
-        and retention_limit <= last_seen <= NOW
-    ):
-        history[key] = item
+        if (
+            key
+            and last_seen
+            and retention_limit <= last_seen <= NOW
+        ):
+            history[key] = item
 
+    # Atualiza ou inclui as vulnerabilidades da execução atual.
     for item in current:
         key = item.get("cve") or item.get("id")
         previous = history.get(key)
@@ -745,7 +748,9 @@ for item in old_data.get("items", []):
             previous.get("first_seen", NOW.isoformat())
             if previous else NOW.isoformat()
         )
+
         item["last_seen"] = NOW.isoformat()
+
         item["status"] = (
             previous.get("status", "Em acompanhamento")
             if previous else "Novo"
@@ -753,6 +758,7 @@ for item in old_data.get("items", []):
 
         history[key] = item
 
+    # Prepara diretórios.
     OUT.parent.mkdir(parents=True, exist_ok=True)
     HISTORY.parent.mkdir(parents=True, exist_ok=True)
     REPORT.parent.mkdir(parents=True, exist_ok=True)
@@ -772,31 +778,38 @@ for item in old_data.get("items", []):
         "source_status": source_status,
     }
 
-    OUT.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    history_payload = {
+        "updated_at": NOW.isoformat(),
+        "retention_days": RETENTION_DAYS,
+        "items": list(history.values()),
+    }
 
-    HISTORY.write_text(
-        json.dumps(
-            {
-                "updated_at": NOW.isoformat(),
-                "retention_days": RETENTION_DAYS,
-                "items": list(history.values()),
-            },
-            ensure_ascii=False,
-            indent=2,
-        ) + "\n",
-        encoding="utf-8",
-    )
-
-    REPORT.write_text(
-        render_html(current, source_status),
-        encoding="utf-8",
-    )
+    # Escrita atômica: evita deixar JSON parcialmente gravado.
+    for path, content in (
+        (
+            OUT,
+            json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+        ),
+        (
+            HISTORY,
+            json.dumps(
+                history_payload,
+                ensure_ascii=False,
+                indent=2,
+            ) + "\n",
+        ),
+        (
+            REPORT,
+            render_html(current, source_status),
+        ),
+    ):
+        temporary = path.with_suffix(path.suffix + ".tmp")
+        temporary.write_text(content, encoding="utf-8")
+        temporary.replace(path)
 
     print(f"[OK] Alertas atuais: {len(current)}")
     print(f"[OK] Histórico: {len(history)} registros")
+    print(f"[OK] Retenção: {RETENTION_DAYS} dias")
     print(f"[OK] Relatório: {REPORT}")
 
 
