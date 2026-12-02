@@ -3,6 +3,11 @@ name: Cyber Vulnerabilities
 
 on:
   workflow_dispatch:
+
+  push:
+    branches:
+      - feat/news-validation-controls
+
   schedule:
     - cron: "0 10 * * *"
 
