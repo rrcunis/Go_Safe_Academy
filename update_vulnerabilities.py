@@ -254,7 +254,7 @@ def collect_nvd():
     if api_key:
         headers["apiKey"] = api_key
 
-    base_url = "https://services.nvd.nist.gov/rest/json/cves/2.0/"
+    base_url = "https://services.nvd.nist.gov/rest/json/cves/2.0"
     page_size = 2000
     start_index = 0
     total_results = None
@@ -275,19 +275,26 @@ def collect_nvd():
             try:
                 data = request_json(url, headers)
                 break
-            except urllib.error.HTTPError as exc:
-                if exc.code not in (403, 429, 500, 502, 503, 504):
-                    raise
+    except urllib.error.HTTPError as exc:
+    response_body = exc.read().decode(
+        "utf-8", errors="replace"
+    )
 
-                if attempt == 3:
-                    raise
+    print(f"[NVD] URL consultada: {url}")
+    print(f"[NVD] HTTP: {exc.code}")
+    print(f"[NVD] Resposta: {response_body[:1500]}")
 
-                wait = 5 * (2 ** attempt)
-                print(
-                    f"[NVD] HTTP {exc.code}. "
-                    f"Nova tentativa em {wait}s."
-                )
-                time.sleep(wait)
+    if exc.code not in (403, 429, 500, 502, 503, 504):
+        raise RuntimeError(
+            f"NVD HTTP {exc.code}: {response_body[:1500]}"
+        ) from exc
+
+    if attempt == 3:
+        raise
+
+    wait = 5 * (2 ** attempt)
+    print(f"[NVD] Nova tentativa em {wait}s.")
+    time.sleep(wait)
 
             except (urllib.error.URLError, TimeoutError):
                 if attempt == 3:
