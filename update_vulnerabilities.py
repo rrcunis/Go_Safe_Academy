@@ -264,8 +264,8 @@ def collect_nvd():
 
     while total_results is None or start_index < total_results:
         params = urllib.parse.urlencode({
-            "lastModStartDate": start,
-            "lastModEndDate": end,
+            "pubStartDate": start,
+            "pubEndDate": end,
             "resultsPerPage": page_size,
             "startIndex": start_index,
         })
