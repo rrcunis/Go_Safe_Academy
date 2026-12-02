@@ -246,16 +246,15 @@ def collect_kev():
 
 def collect_nvd():
     cutoff = NOW - dt.timedelta(hours=WINDOW_HOURS)
-    start = cutoff.strftime("%Y-%m-%dT%H:%M:%S.000")
-    end = NOW.strftime("%Y-%m-%dT%H:%M:%S.000")
-
+    start = cutoff.strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    end = NOW.strftime("%Y-%m-%dT%H:%M:%S.000Z")
     api_key = os.getenv("NVD_API_KEY")
     headers = {}
 
     if api_key:
         headers["apiKey"] = api_key
 
-    base_url = "https://services.nvd.nist.gov/rest/json/cves/2.0"
+    base_url = "https://services.nvd.nist.gov/rest/json/cves/2.0/"
     page_size = 2000
     start_index = 0
     total_results = None
