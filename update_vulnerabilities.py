@@ -402,13 +402,17 @@ def collect_ghsa():
         "&sort=published&direction=desc"
     )
 
-    data = request_json(
-        url,
-        {
-            "Accept": "application/vnd.github+json",
-            "X-GitHub-Api-Version": "2022-11-28",
-        },
-    )
+    token = os.getenv("GITHUB_TOKEN")
+
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+
+    data = request_json(url, headers)
 
     cutoff = NOW - dt.timedelta(hours=WINDOW_HOURS)
     records = []
