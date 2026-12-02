@@ -244,10 +244,12 @@ def collect_kev():
 
     return records
 
+
 def collect_nvd():
     cutoff = NOW - dt.timedelta(hours=WINDOW_HOURS)
     start = cutoff.strftime("%Y-%m-%dT%H:%M:%S.000Z")
     end = NOW.strftime("%Y-%m-%dT%H:%M:%S.000Z")
+
     api_key = os.getenv("NVD_API_KEY")
     headers = {}
 
@@ -270,38 +272,40 @@ def collect_nvd():
 
         url = f"{base_url}?{params}"
 
-        # Retry para erros temporários e limitação de requisições.
         for attempt in range(4):
             try:
+                print(f"[NVD] Consultando: {url}")
                 data = request_json(url, headers)
                 break
-    except urllib.error.HTTPError as exc:
-    response_body = exc.read().decode(
-        "utf-8", errors="replace"
-    )
 
-    print(f"[NVD] URL consultada: {url}")
-    print(f"[NVD] HTTP: {exc.code}")
-    print(f"[NVD] Resposta: {response_body[:1500]}")
+            except urllib.error.HTTPError as exc:
+                response_body = exc.read().decode(
+                    "utf-8", errors="replace"
+                )
 
-    if exc.code not in (403, 429, 500, 502, 503, 504):
-        raise RuntimeError(
-            f"NVD HTTP {exc.code}: {response_body[:1500]}"
-        ) from exc
+                print(f"[NVD] HTTP: {exc.code}")
+                print(f"[NVD] Resposta: {response_body[:1500]}")
 
-    if attempt == 3:
-        raise
+                if exc.code not in (403, 429, 500, 502, 503, 504):
+                    raise RuntimeError(
+                        f"NVD HTTP {exc.code}: "
+                        f"{response_body[:1500]}"
+                    ) from exc
 
-    wait = 5 * (2 ** attempt)
-    print(f"[NVD] Nova tentativa em {wait}s.")
-    time.sleep(wait)
-
-            except (urllib.error.URLError, TimeoutError):
                 if attempt == 3:
                     raise
 
                 wait = 5 * (2 ** attempt)
-                print(f"[NVD] Falha temporária. Nova tentativa em {wait}s.")
+                print(f"[NVD] Nova tentativa em {wait}s.")
+                time.sleep(wait)
+
+            except (urllib.error.URLError, TimeoutError) as exc:
+                if attempt == 3:
+                    raise
+
+                wait = 5 * (2 ** attempt)
+                print(f"[NVD] Falha temporária: {exc}")
+                print(f"[NVD] Nova tentativa em {wait}s.")
                 time.sleep(wait)
 
         if total_results is None:
@@ -348,9 +352,6 @@ def collect_nvd():
                     break
 
             references = cve_data.get("references", [])
-            source_url = (
-                f"https://nvd.nist.gov/vuln/detail/{cve}"
-            )
 
             cpes = []
             for config in cve_data.get("configurations", []):
@@ -365,7 +366,7 @@ def collect_nvd():
                 title=cve,
                 description=description,
                 source="NVD",
-                source_url=source_url,
+                source_url=f"https://nvd.nist.gov/vuln/detail/{cve}",
                 published=(
                     cve_data.get("lastModified")
                     or cve_data.get("published")
@@ -395,8 +396,6 @@ def collect_nvd():
         )
 
         if start_index < total_results:
-            # Limites oficiais: aproximadamente 50/30s com chave
-            # e 5/30s sem chave.
             time.sleep(0.7 if api_key else 6.5)
 
     print(f"[NVD] Registros coletados: {len(records)}")
