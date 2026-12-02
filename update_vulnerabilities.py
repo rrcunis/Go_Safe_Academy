@@ -367,10 +367,7 @@ def collect_nvd():
                 description=description,
                 source="NVD",
                 source_url=f"https://nvd.nist.gov/vuln/detail/{cve}",
-                published=(
-                    cve_data.get("lastModified")
-                    or cve_data.get("published")
-                ),
+                published=cve_data.get("published"),
                 cvss=cvss,
                 severity=severity,
                 products=", ".join(cpes[:15]),
