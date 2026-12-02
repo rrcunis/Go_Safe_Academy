@@ -41,6 +41,7 @@ jobs:
           git config user.name "Go Safe Vulnerability Bot"
           git config user.email "actions@users.noreply.github.com"
 
+          git add data/cisa-kev-snapshot.json
           git add data/vulnerabilities.json
           git add data/vulnerabilities-history.json
           git add reports/vulnerabilities.html
