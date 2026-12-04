@@ -133,3 +133,5 @@ jobs:
           html_body: file://reports/vulnerabilities.html
           attachments: reports/vulnerabilities.html
           priority: high
+
+# Teste controlado de envio Gmail SMTP
