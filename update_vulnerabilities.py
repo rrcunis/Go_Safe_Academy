@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Go Safe Academy — Cyber Vulnerabilities (consolidado).
 
-Coleta somente CVEs publicadas nas últimas 24 horas; usa CISA KEV,
-NVD API 2.0 com fallback para o feed JSON 2.0 Recent e GitHub Advisories.
+Coleta CVEs publicadas nas últimas 24 horas usando CISA KEV,
+NVD Recent Feed e GitHub Security Advisories.
 Mantém histórico por 365 dias e gera relatório HTML.
 """
 import datetime as dt
@@ -320,17 +320,9 @@ def collect_nvd_feed():
 
 
 def collect_nvd():
-    try:
-        records = collect_nvd_api()
-        print(f"[NVD] API 2.0: {len(records)} registros")
-        return records, "API 2.0"
-    except Exception as api_error:
-        print(f"[NVD] API indisponível ({api_error}); tentando feed Recent.")
-        try:
-            records = collect_nvd_feed()
-            return records, "Feed JSON 2.0 Recent (fallback)"
-        except Exception as feed_error:
-            raise RuntimeError(f"API falhou: {api_error}; feed falhou: {feed_error}") from feed_error
+    records = collect_nvd_feed()
+    print(f"[NVD] Recent Feed: {len(records)} registros")
+    return records, "NVD Recent Feed"
 
 
 def collect_ghsa():
