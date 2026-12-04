@@ -1,166 +1,166 @@
 {
-  "updated_at": "2026-12-03T11:38:53.786713+00:00",
+  "updated_at": "2026-12-04T07:57:57.193121+00:00",
   "items": [
     {
-      "title": "UK announces ransomware payment ban for public sector orgs",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "title": "Hackers exploram nova vulnerabilidade do Acronis Backup à solta",
+      "summary": "A Acronis lançou hotfixes para uma vulnerabilidade explorada ativamente em seu cPanel, WebHost Manager (WHM) e extensão de backup Plesk. [...]",
+      "category": "VULNERABILIDADES",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/",
+      "published": "2026-12-04T07:37:14+00:00",
+      "image": ""
+    },
+    {
+      "title": "Reino Unido proibirá hospitais, escolas e infraestruturas críticas de pagarem gangues de ransomware",
+      "summary": "O governo do Reino Unido anunciou planos para impedir que entidades do sector público e fornecedores de infra-estruturas nacionais críticas (CNI) paguem gangues de ransomware, numa tentativa de combater o crime cibernético e cortar a motivação financeira que s",
       "category": "AMEAÇAS",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/uk-will-ban-public-sector-orgs-from-paying-ransomware-gangs/",
-      "published": "2026-12-03T11:33:14+00:00",
-      "image": ""
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/uk-to-ban-hospitals-schools-and.html",
+      "published": "2026-12-04T07:08:57+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgZQqU6b1iqH4-VsBg1RwK7oAiQBbY9bg-TBfZK5xFCoEUTtqwgYYjvaCtKNs6gysNk3vwi_-G7mzsNXWhlaaN331jcfPby9oHoTpFThFyk31cgbxd9EQ47L6LdIzZgEBmVOXSr4T_szYFQiBKK4lw-Yvo0UnT62kwwhyXwNeT4hYyPDrBCkeplDkK2exgL/s1600/uk-ransomware.png"
     },
     {
-      "title": "Countering AI with AI: Reconstructing UAT-10147’s observed operational attack chain",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "VULNERABILIDADES",
-      "source": "Cisco Talos",
-      "url": "https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/",
-      "published": "2026-12-03T11:00:00+00:00",
-      "image": "https://storage.ghost.io/c/af/a0/afa04ee3-414f-4481-8d23-7e7c146f192e/content/images/2026/11/fig0.jpg"
-    },
-    {
-      "title": "HPE Patches Critical Flaws in Central On-Premises Platform",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "VULNERABILIDADES",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/hpe-patches-critical-flaws-in-central-on-premises-platform/",
-      "published": "2026-12-03T10:54:19+00:00",
-      "image": ""
-    },
-    {
-      "title": "Android’s December 2026 Updates Patch Vulnerabilities, Improve Protections",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "VULNERABILIDADES",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/androids-december-2026-updates-patch-vulnerabilities-improve-protections/",
-      "published": "2026-12-03T10:32:11+00:00",
-      "image": ""
-    },
-    {
-      "title": "Microsoft: November Windows updates break Autodesk cloud sync",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "VULNERABILIDADES",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-november-windows-11-updates-break-autodesk-cloud-sync/",
-      "published": "2026-12-03T10:20:08+00:00",
-      "image": ""
-    },
-    {
-      "title": "Critical vBulletin Flaw Gets Public Exploit for Unauthenticated Remote Code Execution",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "title": "Hackers têm como alvo o plug-in de backup Acronis para cPanel e WHM em campanha de exploração ativa",
+      "summary": "A Agência de Segurança Cibernética e de Infraestrutura dos EUA (CISA) adicionou na quinta-feira uma falha de segurança de alta gravidade que afeta o plugin Acronis Backup para cPanel e WebHost Manager (WHM) e a extensão Acronis Backup para Plesk para Linux ao ",
       "category": "VULNERABILIDADES",
       "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html",
-      "published": "2026-12-03T09:33:45+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi3apRNyYb2cMBgnQafGkG3Oh2wKZJhXG1AwHGS6XWck6pPGKIUdPXSrXJL6DVTdUZyc8-bBoaHwJPVlrQPsDDYDA-7WuQ3kvVNR2josD3T-3QNkYMVtrpmAKyJ6JqxwMhRDX61FVyiPGTcAcak1oJjeFAT3ny2wz2-ZdZoCWuAVM51EvZqJbPfLwDhAGo/s1600/vbulletin.jpg"
+      "url": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html",
+      "published": "2026-12-04T04:19:14+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjDD6BdNH7e2q5jexDQ9WE-T-hPAQsYtBrNnGBKgXv1ycsAAiVN-z_nnAZBbB-nMR5ZUKg5eBqjjWFZVNdh9EGuXwZ4Ejte0DXrW4eaVNoCjZlV49XWsu51RIvWi7HtviL7amVWF4kLk8ZfxZmH0g3HoZ0d3E0lgGwHLgCrmxHGFpY31BnSvxQo3C0bImTF/s1600/ACRONIS-CPANEL.jpg"
     },
     {
-      "title": "Critical vBulletin Flaw Gets Public Exploit for Unauthenticated Remote Code Execution - The Hacker News",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "title": "Hackers visam o plug-in de backup Acronis para cPanel e WHM em campanha de exploração ativa - The Hacker News",
+      "summary": "Hackers visam o plug-in de backup Acronis para cPanel e WHM em campanha de exploração ativa The Hacker News",
       "category": "VULNERABILIDADES",
       "source": "The Hacker News",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9aZ19MUy0zVzhZVmxkeEgxUDhYNlBub3ZYWS1RVFFxTTRnTGIwdDUxQ1U0MlBQRTl1U1BWQ2lXbjhTMzVmSVJJZmMzckV3cDh4T1FNRFVpMlBjS1l6OWV4ejlCZTVuZUZOQ1R4WGVWQnlhMDA3Wjg5X2NBelV3dTA?oc=5",
-      "published": "2026-12-03T09:33:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOaGstQ1lNaS1sSTdubFRycm9oSHo2aG44M1FyM3FJMnlWeTFIelVkQ1lzaEk4dVR3SUlmeEpNdTNnRDh1cHdLQzB6QXNGR1BZWWpHUGxCMkJvendrVi00STg0c3RPU29LTWdnbWF5Y0R4SXFmdnM3cVpUOGxVOEVoUQ?oc=5",
+      "published": "2026-12-04T04:19:00+00:00",
       "image": ""
     },
     {
-      "title": "Aikido Security’s Valuation Climbs to $4B With $370M Funding Round",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "DEFESA",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/aikido-securitys-valuation-climbs-to-4b-with-370m-funding-round/",
-      "published": "2026-12-03T09:29:48+00:00",
-      "image": ""
-    },
-    {
-      "title": "Port of Rotterdam Authority discloses data breach after cyberattack",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "title": "DoorDash divulga violação de dados causada por ataque cibernético alimentado por IA",
+      "summary": "DoorDash está notificando os usuários sobre uma violação de dados depois que os agentes da ameaça usaram ferramentas automatizadas de IA para violar os sistemas da empresa e roubar informações dos clientes. [...]",
       "category": "AMEAÇAS",
       "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/port-of-rotterdam-authority-investigates-data-breach-exposing-employee-info/",
-      "published": "2026-12-03T09:08:34+00:00",
+      "url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
+      "published": "2026-12-04T01:08:48+00:00",
       "image": ""
     },
     {
-      "title": "Cyberattacks on Ghanaian Banks Spark Fears of 'AI Swarms'",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "title": "Empresas de água enfrentam experiência e financiam secas enquanto reguladores debatem soluções",
+      "summary": "Os recentes ataques aos sistemas de água e esgotos estão a pressionar os responsáveis ​​governamentais para que atuem, mas é provável que os conhecimentos e o financiamento desesperadamente necessários demorem a chegar.",
       "category": "INCIDENTES",
       "source": "Dark Reading",
-      "url": "https://www.darkreading.com/cyberattacks-data-breaches/cyberattacks-ghanaian-bank-ai-swarms",
-      "published": "2026-12-03T09:00:00+00:00",
-      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/blt68257ec1bf17bf37/6b103fcae912e1cac138ae95/Ghana_currency-RODWORKS-Getty.jpg?width=720&quality=80&disable=upscale"
+      "url": "https://www.darkreading.com/ics-ot-security/water-utilities-face-expertise-funding-drought",
+      "published": "2026-12-03T22:51:31+00:00",
+      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/bltb0f38534a7fbde65/6b09fb329a352d89bff89079/industrial-water-system-Contributor_4045-shutterstock.jpg?width=720&quality=80&disable=upscale"
     },
     {
-      "title": "Autonomous AI Hacker Targets Perplexity, Reportedly Breaches Two Other Companies",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "title": "Consolas de jogos e smartwatches espreitam em redes críticas",
+      "summary": "Um novo estudo encontrou dezenas de milhares de dispositivos de consumo em redes de TO e de saúde, criando potenciais pontos de entrada para invasores.",
       "category": "INCIDENTES",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html",
-      "published": "2026-12-03T08:56:46+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjAXfwWAk-QjLC3-8FMnL09cIHWm3Hjr7tMfDDrIxW_s2PuiLg8bUVH6HhvisSETLUiHGUtpO3q00H-JbSvehjL74HtkL32rtF_cgt6WO_y1mLjib2Ce6ykBmZXvwM1bhcu6ksHbv2wnFEigzuLf3ANdwbQMjeqUhXmAwxlxxoqtZNhQkU0sWvIeZFV3fY5/s1600/Perplexity-ai.jpg"
+      "source": "Dark Reading",
+      "url": "https://www.darkreading.com/ics-ot-security/game-consoles-smartwatches-critical-networks",
+      "published": "2026-12-03T22:27:31+00:00",
+      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/blt45b48c80b89cdea8/6b11d34784aab383e2fc07d3/gaming_issaro_prakalung_shutterstock.jpg?width=720&quality=80&disable=upscale"
     },
     {
-      "title": "Autonomous AI Hacker Targets Perplexity, Reportedly Breaches Two Other Companies - The Hacker News",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "INCIDENTES",
-      "source": "The Hacker News",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE0wSWVaREVvcHcwblp4VkE2YnZJbUU3MXNHTUxqTEJDN3Q2MHdTZEt2WlNiRzl4QjJsMVhLazhNNUR3ajF2eHBCY3RCOEhxTGhuS1JzeGdzOGdDNl9NcjVxRzhGTmhzb3RZQU9IY2ZBTnpzUERXT0ZKcjUzMGk?oc=5",
-      "published": "2026-12-03T08:56:00+00:00",
-      "image": ""
-    },
-    {
-      "title": "NSA Urges Immediate Post-Quantum Migration After Undisclosed AI Cryptography Discoveries",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "AMEAÇAS",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html",
-      "published": "2026-12-03T07:03:36+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjDZJVNwZN3up4JMVl8DkpLz0hYj_iebr6J4am14ryyyWWiFLihY2M_2QpHygQ3XMao68MPO-wzjIzyZlua1e88JG1UQJHNoezfJ1sT1atx9sNTK2NDneCXbRZ3c1gvG4FiizP8BTRDb5OTwtjCt1iwKZpchGIRRQVSemypxBPISWZkn5Hrg0I2Dt2iAUo/s1600/nsa.jpg"
-    },
-    {
-      "title": "Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "VULNERABILIDADES",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html",
-      "published": "2026-12-03T06:44:42+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjz053Z0j1HYC3U-JjMjpcBPw3dwvu6Rxw5xCzBEP4dwm9gXC2z0POpJ3amAYFi7vByABF6d-JdnNHu7mHjZOHx_UPvqxQEoKva9ncXlynDcCwQu1HHyhxXQvS5uejhDMiy3ZpPM5Q_QLZAKWsnCzzj6q2Lb_Bz1AATxCjXIM9JFsktjwgW2NdIu81qX5T4/s1600/teamcity.jpg"
-    },
-    {
-      "title": "Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication - The Hacker News",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "INCIDENTES",
-      "source": "The Hacker News",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOME5hdGkwSXV4a3VfRXdmWFJZSzNTcE9vYno5dkhVVGlrYVFzQ09xUWM3SU1vYm1Ld0VleHExOFRkUk9hNUItOGJqSlNhS2ZQeG56R1Q0Q2U4endUazVfdWJWSmJubHN3MDdlSjlGUEZMVUxLWFVsd2JXUlBWd2wxN1JB?oc=5",
-      "published": "2026-12-03T06:44:00+00:00",
-      "image": ""
-    },
-    {
-      "title": "Iran-Linked Hackers Escalate Campaign Targeting U.S. and U.K. Water and Energy Systems",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "AMEAÇAS",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html",
-      "published": "2026-12-03T05:44:47+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi04wGsOJTMIwKTOmQH5by1t0x9TzcdnaQ6X6eYV332OTXq7HI5GbANSatMxd73imbuFQsIFFY0epLe4_3ePSzAYbTM6WoAHWrgBJs5kAMuHWua3M-HcD_N21k5KcC2xB_wAwP15R9WV4KEGasR5SYKxOyUPmhcqBpuEAexCTg4FyngLQSXov-ajiwVufKk/s1600/iran-hackers.png"
-    },
-    {
-      "title": "Unpacking the SoftwareOK attack chain: A Python RAT and native backdoor",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "INCIDENTES",
-      "source": "Microsoft Security",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/",
-      "published": "2026-12-03T02:34:26+00:00",
-      "image": ""
-    },
-    {
-      "title": "Osaic Wealth data breach impacts personal info of 3.3 million people",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "title": "American Bar Association combate ataque cibernético alimentado por IA",
+      "summary": "A American Bar Association (ABA) retirou seu site do ar em resposta ao que descreve como atividade maliciosa alimentada por IA, e a interrupção dura agora mais de uma semana. [...]",
       "category": "INCIDENTES",
       "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/osaic-wealth-data-breach-impacts-personal-info-of-33-million-people/",
-      "published": "2026-12-02T22:32:39+00:00",
+      "url": "https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/",
+      "published": "2026-12-03T21:39:06+00:00",
+      "image": ""
+    },
+    {
+      "title": "A falha crítica do vBulletin permite que invasores executem comandos sem fazer login",
+      "summary": "Uma falha crítica de execução remota de código no software do fórum vBulletin permite que invasores não autenticados executem funções PHP ou comandos do sistema operacional com uma única solicitação ao servidor vulnerável. [...]",
+      "category": "INCIDENTES",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/",
+      "published": "2026-12-03T21:04:26+00:00",
+      "image": ""
+    },
+    {
+      "title": "O que perdemos: 1Password violada através da conta GitHub",
+      "summary": "Neste vídeo, os editores da Dark Reading discutem algumas das notícias que não tiveram a oportunidade de cobrir, incluindo uma série de violações de alto perfil contra redes do governo dos EUA.",
+      "category": "INCIDENTES",
+      "source": "Dark Reading",
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/what-we-missed-1password-breached-via-github-account",
+      "published": "2026-12-03T20:50:06+00:00",
+      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/blt19d196d95deb3a21/6b11e8a2d745ef3997767537/databreach-Just_Super-Getty-1472024368.jpg?width=720&quality=80&disable=upscale"
+    },
+    {
+      "title": "Falha crítica do Linux de 21 anos permite que hackers contornem regras de firewall IPv6",
+      "summary": "Uma vulnerabilidade crítica do kernel Linux que remonta a quase 21 anos pode permitir que invasores remotos contornem as regras de firewall usando pacotes IPv6 especialmente criados. [...]",
+      "category": "VULNERABILIDADES",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/",
+      "published": "2026-12-03T19:21:39+00:00",
+      "image": ""
+    },
+    {
+      "title": "Falha crítica no kernel Linux de 21 anos permite que invasores contornem firewalls com pacotes IPv6 criados",
+      "summary": "Uma falha crítica no rastreamento de conexão Netfilter do kernel Linux pode permitir que um invasor remoto envie tráfego IPv6 criado através de regras de firewall com estado para serviços que essas regras pretendem bloquear. O bug, rastreado como CVE-2026-1392",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html",
+      "published": "2026-12-03T18:23:43+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhyzkqit10wnjIYN9r2jj3RvuNP8d3isRXMgr9nPD-ZHV4W_5vCTzlNQkaQsAhR06lHw_YlmKeO0KqY0oGn7DHRFMRo-6CHfN5W__7a-SvOr-c5lvNoRphlpAEyIgqcy3Ba29CZbhwMa5KtaMEDqhd0KmKqb_yITC88XTz5cXPoA8c-l07zKmZ1HXw2_ds/s1600/linux-hack.jpg"
+    },
+    {
+      "title": "ThreatsDay: ataques de IA atingem mais de 100 empresas, exploração de raiz de GPU, hackers hackeiam hackers e mais 17 histórias",
+      "summary": "Leva meses para construir a confiança de uma empresa. Leva alguns minutos para um bot encontrar um servidor vulnerável. Os criminosos estão ganhando dinheiro em ambas as velocidades, e as histórias desta semana mostram como eles fazem isso de maneira diferente",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html",
+      "published": "2026-12-03T17:45:35+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhhtVfNUl91zB3QEu8A2vK-bLtDmIVSYtumiIGKH2HmMY4albxVGbd4rOYpZ7BTpFHpIylel6YUHN-DcSLJlrLD9a6_LdKPm6qYZ-FbMAGLHJcbeAGli2vE3apXn1xIh5FGtWWyTdNLL3sHLWRsUGnNmykfNnH4mQW2MYJ0DD3PUKBLySs4SugiNAGUBKBX/s1600/threatsday-dec.jpg"
+    },
+    {
+      "title": "ThreatsDay: ataques de IA atingem mais de 100 empresas, exploração de raiz de GPU, hackers hackeiam hackers e mais 17 histórias - The Hacker News",
+      "summary": "ThreatsDay: ataques de IA atingem mais de 100 empresas, exploração de raiz de GPU, hackers hackeiam hackers + mais 17 histórias The Hacker News",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPWVdSNUdzRHpNd3A4X010XzNWTi1DdjJiRG5xbHFfTkJjTVZkUllsekFnLUk1bk5PSUNyYmlSVkczVzVqSWU2S3ZGWk5VMTJSRjVvVXRxNDFHdzU3WFNHSVo4VjZRaVFJVWtERV90dFBvcHd6QVlyRThmcklMTDJ2a2NOVE4?oc=5",
+      "published": "2026-12-03T17:45:00+00:00",
+      "image": ""
+    },
+    {
+      "title": "Falha crítica do CODESYS permite que hackers assumam o controle de controladores industriais sem senha",
+      "summary": "Uma falha crítica no CODESYS Control, o software de tempo de execução usado em controladores lógicos programáveis ​​(PLCs) de muitos fabricantes, permite que um invasor execute código em um controlador sem senha e sem ação do usuário. O único requisito é o ace",
+      "category": "INCIDENTES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html",
+      "published": "2026-12-03T17:43:10+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEix8Ig7r0TqBGEuWxq9zvl9R_J_6uk11m1PtHoA8dUTyszn_U7G7rrWmvfdeKln900CYbjGFh_oJ4KFr_YObq87Ype9_9uA0SMA-FRJO31xec54M6nrzdK901ZFRlE6y6751ohY3J5wfxz2oEmPVGP2ckobpP0Sh5mRlbfAUyrpJaPHvXgzqkmYoP9MpQY/s1600/plc2shell.jpg"
+    },
+    {
+      "title": "8 pacotes PyPI maliciosos usam dependências do Python como chaves para desbloquear malware oculto",
+      "summary": "Descobriu-se que uma campanha “ativa e em evolução” direcionada ao repositório Python Package Index (PyPI) emprega uma nova técnica chamada DevGating, que usa as dependências Python da vítima como uma chave para desbloquear a carga útil. A campanha, segundo a ",
+      "category": "AMEAÇAS",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html",
+      "published": "2026-12-03T17:24:41+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgjsKZXZf1fBFdpwOjOmxFOto4WQ2oR_dMCxfX7A4q2E8F718AOsm-afRDHWZIDVlYKrFBsGtwDsYe7UUtfOHxF5VhaFxkKq4XlRwBIudqUeESVOOIL_y9DVp8wLcUDX-opYZczM_dAMGnHZsqLKVqm2X4WomHof2gks_3Isn557fZYrZCScVDDXjYsphHM/s1600/pypi.png"
+    },
+    {
+      "title": "Servidores MCP falsos no GitHub visam usuários de Claude e Cursor com malware para roubo de criptografia",
+      "summary": "Servidores MCP maliciosos no GitHub executam um ladrão e um sequestrador de área de transferência no Windows no momento em que um agente de codificação de IA os inicia, informou a empresa de segurança de aplicativos Apiiro na semana passada. Os servidores se a",
+      "category": "AMEAÇAS",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html",
+      "published": "2026-12-03T17:04:49+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPXboQzgJndDBASR9_y_dpp9gVyWZ4H8SymCSkjDVfuS0Oflz5YRkEjrqNewUTt6_K6qNlrFrxxhosUaMCwz_s2wEp4VViPAyyPpi5mjYouV_0YaHGBwRGux7RtUn5hnflQ3hkDKOCZn4odU6fWKdtgFh1PRLi2dgMSwLuOpx4NcJwQZQzZQ3wsQ1Uxwk/s1600/mcp-ai.png"
+    },
+    {
+      "title": "O que há de novo na segurança da Microsoft: dezembro de 2026",
+      "summary": "O In the Loop deste mês concentra-se em suas implicações práticas para equipes de segurança, endpoint e identidade. A postagem Novidades na segurança da Microsoft: dezembro de 2026 apareceu pela primeira vez no Blog de segurança da Microsoft.",
+      "category": "DEFESA",
+      "source": "Microsoft Security",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/03/whats-new-in-microsoft-security-december-2026/",
+      "published": "2026-12-03T17:00:00+00:00",
       "image": ""
     }
   ]
