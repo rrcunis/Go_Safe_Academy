@@ -1,0 +1,1 @@
+Teste controlado de envio do relatório Cyber Vulnerabilities pelo Gmail SMTP.
