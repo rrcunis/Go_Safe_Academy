@@ -97,7 +97,7 @@ jobs:
           retention-days: 30
 
       - name: Validar configuração do Gmail
-	if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.send_email) || (github.event_name == 'push' &&             	contains(github.event.head_commit.message, '[send-vuln-report]'))
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.send_email) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[send-vuln-report]'))
         shell: bash
         env:
           SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
@@ -118,7 +118,7 @@ jobs:
           echo "[OK] Credenciais presentes e relatório HTML disponível."
 
       - name: Enviar relatório HTML pelo Gmail
-	if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.send_email) || (github.event_name == 'push' && 	contains(github.event.head_commit.message, '[send-vuln-report]'))
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.send_email) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[send-vuln-report]'))
         uses: dawidd6/action-send-mail@v6
         with:
           server_address: smtp.gmail.com
