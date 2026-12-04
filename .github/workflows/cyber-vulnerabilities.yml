@@ -3,12 +3,19 @@ name: Cyber Vulnerabilities
 
 on:
   workflow_dispatch:
+    inputs:
+      send_email:
+        description: "Enviar relatório por e-mail nesta execução manual"
+        required: true
+        type: boolean
+        default: false
 
   push:
     branches:
       - feat/news-validation-controls
 
   schedule:
+    # 07:00 em Brasília = 10:00 UTC
     - cron: "0 10 * * *"
 
 permissions:
@@ -86,4 +93,43 @@ jobs:
         with:
           name: cyber-vulnerabilities-report
           path: reports/vulnerabilities.html
+          if-no-files-found: error
           retention-days: 30
+
+      - name: Validar configuração do Gmail
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.send_email)
+        shell: bash
+        env:
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
+        run: |
+          set -euo pipefail
+
+          if [[ -z "$SMTP_USERNAME" || -z "$SMTP_APP_PASSWORD" ]]; then
+            echo "::error::Secrets SMTP_USERNAME ou SMTP_APP_PASSWORD não configurados."
+            exit 1
+          fi
+
+          if [[ ! -s reports/vulnerabilities.html ]]; then
+            echo "::error::Relatório HTML ausente ou vazio."
+            exit 1
+          fi
+
+          echo "[OK] Credenciais presentes e relatório HTML disponível."
+
+      - name: Enviar relatório HTML pelo Gmail
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.send_email)
+        uses: dawidd6/action-send-mail@v6
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.SMTP_USERNAME }}
+          password: ${{ secrets.SMTP_APP_PASSWORD }}
+          from: ${{ secrets.SMTP_USERNAME }}
+          to: ricardo.cunis@gmail.com
+          subject: "Go Safe Academy - Cyber Vulnerabilities"
+          body: "Segue em anexo o relatório diário de vulnerabilidades das últimas 24 horas."
+          html_body: file://reports/vulnerabilities.html
+          attachments: reports/vulnerabilities.html
+          priority: high
