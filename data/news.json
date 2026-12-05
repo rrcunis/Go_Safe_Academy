@@ -1,6 +1,42 @@
 {
-  "updated_at": "2026-12-05T00:59:29.654323+00:00",
+  "updated_at": "2026-12-05T11:59:04.507844+00:00",
   "items": [
+    {
+      "title": "O estado da segurança cibernética na era da IA",
+      "summary": "Insights e inovações das empresas que moldam o que vem a seguir Destaque: A segurança cibernética está entrando em um período de mudanças rápidas. Ambientes em nuvem, aplicações interconectadas, ativos digitais e sistemas de IA estão expandindo a superfície de",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html",
+      "published": "2026-12-05T11:16:48+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg-ovHwdm6pycOsuXaXYHEIedr7ffICfD8k_EhlFZ8kCLsBcGk8LMIrDzyRvSnU5av_lNNrBVqRmkUK41sc2qKEWT0MhvhZOjcyMcof6bQmEXU1fpBeacWYvJFtiKEje1YRWoDdtEpJxZJa6_PozfDkvKBOHyfz70zoNpKJ34qpcvRsaEfspt1l3UtDXjU/s1600/state.png"
+    },
+    {
+      "title": "Hackers exploram 10 vulnerabilidades da Veeam e OpenEMR em ataques cibernéticos ativos",
+      "summary": "O Centro Canadense de Segurança Cibernética alertou que duas falhas de segurança agora corrigidas que afetam o Console do Provedor de Serviços estão sob exploração ativa. As vulnerabilidades, que foram corrigidas pela Veeam em agosto de 2026 na versão 9.3.0.35",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
+      "published": "2026-12-05T11:04:59+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi5U7YGcWksEQiJoUlL40RDdHxbxG-ahWKrS2QVQxxVMREzc3sNAghds2i1f_iVluq-OEKYCW-WKvqDr2ODQHPNW6-H7MxgXCVmsc57pRK3IkkFAfAYprON0CoS05jdc6u1sooXXEBG7aR5z0mKKHBpRd9_VaFZSoweplyANRJtF-rh9DXtpMWbmzs5hK1u/s1600/open-veeam.jpg"
+    },
+    {
+      "title": "CISA alerta sobre três falhas críticas de PingIDM e gerenciamento de API do Azure sob exploração ativa",
+      "summary": "A Agência de Segurança Cibernética e de Infraestrutura dos EUA (CISA) adicionou na sexta-feira três falhas que afetam o Ping Identity PingIDM (anteriormente ForgeRock Identity Management) e o Microsoft Azure API Management ao seu catálogo de Vulnerabilidades E",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
+      "published": "2026-12-05T05:51:09+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgJHtrZ34R5gZH2s3YhEhnJjtm0f-ReoFEdQyikh2JamXW-nbW_HBSFfBiiqXWZZxnF0gVLOxCmr-21hv21UCpYaP_Vq8F1ORrHmnZka5rmvJU8kqVySq9-fYtKNBZKRDmfqdHQY8YGzWicMyRSon0zqoGVYuvLVW8oNNaiy-3jL4OCPv5sStpq7JRGu2rs/s1600/cisaa.png"
+    },
+    {
+      "title": "CISA alerta sobre três falhas críticas de PingIDM e gerenciamento de API do Azure sob exploração ativa - The Hacker News",
+      "summary": "CISA alerta sobre três falhas críticas de gerenciamento de PingIDM e API do Azure sob exploração ativa The Hacker News",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQMzVBU0d6SlVvd1R6d1cwSURnR296Ui02ME1EemRhdHJOMElneXZmUjVXMVo1YUdTeFZLYjdhbnEwTHg1NkJiS0JtVlhsalltejJCeEFndG5EWmVtRk5kWjRsY0RiN3VTU3pLNV9IZEY5MXRLUzA4Z082THVWclZXVg?oc=5",
+      "published": "2026-12-05T05:51:00+00:00",
+      "image": ""
+    },
     {
       "title": "Site G.SKILL hackeado para distribuir malware em downloads de software",
       "summary": "O site oficial do fabricante de acessórios de computador G.SKILL foi hackeado e os agentes de ameaças modificaram os links de download de software para distribuir malware que atua como um backdoor em dispositivos Windows. [...]",
@@ -29,7 +65,7 @@
       "image": ""
     },
     {
-      "title": "Hackers visam a Rússia e a Bielorrússia com backdoor EAGERBEE apresentando plug-in espião de 52 comandos",
+      "title": "Hackers visam a Rússia e a Bielo-Rússia com backdoor EAGERBEE apresentando plug-in espião de 52 comandos",
       "summary": "Pesquisadores de segurança cibernética descobriram um plugin anteriormente não documentado associado a um backdoor chamado EAGERBEE que tem sido usado em ataques direcionados a entidades russas e bielorrussas desde 2024. O plugin, chamado HiveMind, suporta mai",
       "category": "INCIDENTES",
       "source": "The Hacker News",
@@ -48,10 +84,19 @@
     },
     {
       "title": "Em outras notícias: Bugs explorados da Veeam, hacking de Linux assistido por IA, vulnerabilidades do PLC2Shell",
-      "summary": "Histórias dignas de nota que podem ter passado despercebidas: chips da Nvidia vinculados à IA do satélite iraniano, Perplexity afasta invasores de IA, exploração do OpenEMR, falha do Gemini CLI. A postagem Em outras notícias: Bugs explorados da Veeam, hackeame",
+      "summary": "Histórias dignas de nota que podem ter passado despercebidas: chips da Nvidia vinculados à IA do satélite iraniano, Perplexity afasta invasores de IA, exploração do OpenEMR, falha do Gemini CLI. A postagem Em outras notícias: Bugs explorados da Veeam, hacking ",
       "category": "VULNERABILIDADES",
       "source": "SecurityWeek",
       "url": "https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/",
+      "published": "2026-12-04T15:13:53+00:00",
+      "image": ""
+    },
+    {
+      "title": "Em outras notícias: Bugs explorados da Veeam, hacking de Linux assistido por IA, vulnerabilidades do PLC2Shell - SecurityWeek",
+      "summary": "Em outras notícias: Bugs explorados da Veeam, hacking de Linux assistido por IA, vulnerabilidades do PLC2Shell SecurityWeek",
+      "category": "VULNERABILIDADES",
+      "source": "SecurityWeek",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQd2w2cjhqLXVBRFhhYnF3MnVfT2ZFMUZieWpvTTBPZG41QXdpcUFsX25SbTAxQlVoeXBvMl94RzRvNjN4MlY0WDYxZnhDZGtlV0pnM3o0SlExLTlDNG1IMXFOUDUweFN5Nzhub0txNGVXNUZkb0F5WmdWWkJZTWxfcEJoWWNrR2ZUMG40aS1PMk13T242NVhPSlZNR0tqal8tOHkzZjVybW5qMjlZQzhXcXNJMmM0VnPSAbwBQVVfeXFMUFNtajhyUWpXQzZKUjJiNlllUGRPdXR4Ml9kNFpCbnpBbTBRYmNRWGR4V2R1VEZjX1V6N0dPNU43MXU4dU5OYmRVcXlqYm41eHA1Y0E3aWtZNmdiTGxYTnQwcVhrWl94ZTgzeWpOQ1pfUTVBaWJrQnJtU3owbUM2NFg5bml3cC1pSXJmdXN5TnRZS29oSHg0QU9XU05EQzdObFZhZktpT1R5VkcxRlFSczl4YkJmWVdWTFpYLXU?oc=5",
       "published": "2026-12-04T15:13:53+00:00",
       "image": ""
     },
@@ -117,51 +162,6 @@
       "url": "https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html",
       "published": "2026-12-04T12:02:04+00:00",
       "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhAUAwYTyuQ6tFeY10Yrxn72_bN7DsrrLJcTi8hIlskE3ipF1pXdp_-07O9zxs9BXS7WBIgrotcjPewdZFuf1I_qXfi1uNDUaqcf7XI1a_p9p146fhwP7S_b3vMZARZAQWjeIuCHDxIlPgZkSAmCo8-KmL1AA489-bJbXiaGh6CKMXM7iU1-sULrwO7zEA/s1600/chinese-github.png"
-    },
-    {
-      "title": "Informações do usuário do DoorDash comprometidas em ataque assistido por IA",
-      "summary": "Os invasores acessaram nomes, endereços de e-mail, números de telefone e locais de entrega. A postagem Informações do usuário do DoorDash comprometidas em ataque assistido por IA apareceu pela primeira vez na SecurityWeek.",
-      "category": "INCIDENTES",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/doordash-user-information-compromised-in-ai-assisted-attack/",
-      "published": "2026-12-04T11:50:11+00:00",
-      "image": ""
-    },
-    {
-      "title": "Alibaba Cloud foi pego injetando agentes de IA com solicitações de dados locais confidenciais",
-      "summary": "Alibaba Cloud, o provedor chinês de computação em nuvem, diz que sua ferramenta oficial de linha de comando retornou respostas de erro que instruíam os agentes de IA a entregar detalhes do computador do usuário e as instruções operacionais dos próprios agentes",
-      "category": "CLOUD & IA",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html",
-      "published": "2026-12-04T11:36:14+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhLK_HY32yFzqhiGmMeKoXuozXiOaPNrOX0V3mKLZYGr4TCFJbY570jXejqSsVByALf0cLeUs3ihER-ZpBLlSNBCrJRCFbTpOlWWH_ZdOuGZlagJCwjmRu4VExHFB-cGMTGTctcHG0D9Vz_YlVZ_YZ627r5nVR6_Xavf129GUfeQ3F8Utbil1qEPr1ce7g/s1600/alibaba-prompt.jpg"
-    },
-    {
-      "title": "A violação de dados da Acquia coloca as credenciais dos clientes em risco",
-      "summary": "A empresa está incentivando os clientes a revogar e reemitir quaisquer credenciais armazenadas em seus ambientes e pipelines Acquia. A postagem Violação de dados da Acquia coloca as credenciais do cliente em risco apareceu pela primeira vez na SecurityWeek.",
-      "category": "INCIDENTES",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/acquia-data-breach-puts-customer-credentials-at-risk/",
-      "published": "2026-12-04T11:34:01+00:00",
-      "image": ""
-    },
-    {
-      "title": "ARTEX foi retirado, mas 7.596 novos consoles apareceram mesmo assim",
-      "summary": "Em 8 de outubro de 2026, o desenvolvedor por trás da ARTEX retirou o projeto do GitHub e disse que ele se tornaria um código fechado. Naquela época, os fornecedores de segurança já haviam vinculado a estrutura de testes de penetração orientada pelo LLM às inva",
-      "category": "CLOUD & IA",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/artex-was-taken-down-but-7596-new.html",
-      "published": "2026-12-04T11:01:47+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh1lhzM9gvAcqTP2VDEeMEavw4YIyevSCWgMsZXCPtHvQuusE_PuootsjsZD48hi1Ribh1612M50OlRLXxPMZfFgjo9DQhkKUQXa7TQ9lZFuBLe5AC9n8yTeTJB98Bu_cap2ks_WWC9TODtv1OtZXZwD-BD39uzkPgKumOvrCTErYt_T2vrNJggsBPZ75s/s1600/MAIN.jpg"
-    },
-    {
-      "title": "Vulnerabilidade do JetBrains TeamCity explorada um dia após a divulgação",
-      "summary": "Rastreada como CVE-2026-136858, a falha permite que invasores se façam passar por um agente de compilação e interceptem compilações atribuídas a ele. A postagem Vulnerabilidade do JetBrains TeamCity explorada um dia após a divulgação apareceu pela primeira vez",
-      "category": "VULNERABILIDADES",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/",
-      "published": "2026-12-04T10:51:24+00:00",
-      "image": ""
     }
   ]
 }
