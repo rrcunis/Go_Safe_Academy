@@ -1,6 +1,42 @@
 {
-  "updated_at": "2026-12-05T11:59:04.507844+00:00",
+  "updated_at": "2026-12-05T20:31:28.853343+00:00",
   "items": [
+    {
+      "title": "Chefe da espionagem britânica alerta sobre os “riscos catastróficos” da IA ​​e as interrupções cibernéticas que estão por vir",
+      "summary": "Ela incentivou os desenvolvedores a abrirem seus laboratórios e tecnologias para testes e manterem os humanos envolvidos em todas as decisões importantes. A postagem Chefe espião britânico alerta sobre 'riscos catastróficos' e interrupções cibernéticas da IA ​",
+      "category": "DEFESA",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/british-spy-chief-warns-of-ais-catastrophic-risks-and-cyber-disruption-ahead/",
+      "published": "2026-12-05T18:48:22+00:00",
+      "image": ""
+    },
+    {
+      "title": "FBI alerta que hackers estão usando IA autônoma para atacar governos e infraestruturas críticas",
+      "summary": "Os hackers estão usando estruturas autônomas de inteligência artificial (IA) para atacar organizações governamentais, policiais e de infraestrutura crítica em todo o mundo, alertou hoje o Federal Bureau of Investigation (FBI) dos EUA. As campanhas estão em and",
+      "category": "INCIDENTES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html",
+      "published": "2026-12-05T17:28:53+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiY4OONl7PoCaw_4ZU7ft1xIr3ZQ4e1Xzbw4vigJ9jlY_IVIuqX1R4E2WCwnJdSuL6x4v8rfx9r3OQ7AqXJB1cpPd3LyoGhv2eNbO7oDkgTfUbLtO7DKKloy42hRX36XOIrRfcpfOor86dKMbLA9XL8Hiu4RjBPeMS4dQJ22Db78KSZqy9xOe8eOtINGw4/s1600/fbi-ai.png"
+    },
+    {
+      "title": "FBI alerta que hackers estão usando IA autônoma para atacar infraestruturas governamentais e críticas - The Hacker News",
+      "summary": "FBI alerta que hackers estão usando IA autônoma para atacar governos e infraestruturas críticas The Hacker News",
+      "category": "INCIDENTES",
+      "source": "The Hacker News",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOTUMxR1FiemVYRzl6UXZhcy0zT3JzaGtWUUowN19SX25xRjhrVzh4TWJOT0hRYk1FTzdxN1JFZGROdmlPZ2REQk5mNWFYZ1pRempycXM4TTFDOVpRdUJDWUdoWU9INHJGRk9CZUE1TlJGUXloeWhjaTM3cFJ4SG9sX3d2NA?oc=5",
+      "published": "2026-12-05T17:28:00+00:00",
+      "image": ""
+    },
+    {
+      "title": "GL.iNet admite o uso de shells reversos em roteadores durante resposta a violações",
+      "summary": "A GL.iNet confirmou que iniciou conexões reversas com roteadores de clientes enquanto respondia a uma violação de segurança em novembro, usando um endereço IP que os pesquisadores de segurança haviam sinalizado anteriormente como suspeito. [...]",
+      "category": "INCIDENTES",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
+      "published": "2026-12-05T15:05:15+00:00",
+      "image": ""
+    },
     {
       "title": "O estado da segurança cibernética na era da IA",
       "summary": "Insights e inovações das empresas que moldam o que vem a seguir Destaque: A segurança cibernética está entrando em um período de mudanças rápidas. Ambientes em nuvem, aplicações interconectadas, ativos digitais e sistemas de IA estão expandindo a superfície de",
@@ -11,6 +47,15 @@
       "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg-ovHwdm6pycOsuXaXYHEIedr7ffICfD8k_EhlFZ8kCLsBcGk8LMIrDzyRvSnU5av_lNNrBVqRmkUK41sc2qKEWT0MhvhZOjcyMcof6bQmEXU1fpBeacWYvJFtiKEje1YRWoDdtEpJxZJa6_PozfDkvKBOHyfz70zoNpKJ34qpcvRsaEfspt1l3UtDXjU/s1600/state.png"
     },
     {
+      "title": "O estado da segurança cibernética na era da IA ​​- The Hacker News",
+      "summary": "O estado da segurança cibernética na era da IA ​​The Hacker News",
+      "category": "CLOUD & IA",
+      "source": "The Hacker News",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOX1BiTjlwdWREU2JFcXVqSmR2Y0FSeGd1bm1oZ1ZxUkt1eG1KODZCVkowUkxRZGFXQkNZSWFody1JVHpwNzdNTGg4aXRwVjRwNUtkdHlfb3ZUV0txWU5jVkNfSDdWbHVwOWRnenRVaWdMZm15NFAzeVltVDFXOERNX3dMcDY?oc=5",
+      "published": "2026-12-05T11:16:00+00:00",
+      "image": ""
+    },
+    {
       "title": "Hackers exploram 10 vulnerabilidades da Veeam e OpenEMR em ataques cibernéticos ativos",
       "summary": "O Centro Canadense de Segurança Cibernética alertou que duas falhas de segurança agora corrigidas que afetam o Console do Provedor de Serviços estão sob exploração ativa. As vulnerabilidades, que foram corrigidas pela Veeam em agosto de 2026 na versão 9.3.0.35",
       "category": "VULNERABILIDADES",
@@ -18,6 +63,15 @@
       "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
       "published": "2026-12-05T11:04:59+00:00",
       "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi5U7YGcWksEQiJoUlL40RDdHxbxG-ahWKrS2QVQxxVMREzc3sNAghds2i1f_iVluq-OEKYCW-WKvqDr2ODQHPNW6-H7MxgXCVmsc57pRK3IkkFAfAYprON0CoS05jdc6u1sooXXEBG7aR5z0mKKHBpRd9_VaFZSoweplyANRJtF-rh9DXtpMWbmzs5hK1u/s1600/open-veeam.jpg"
+    },
+    {
+      "title": "Hackers exploram 10 vulnerabilidades da Veeam e OpenEMR em ataques cibernéticos ativos - The Hacker News",
+      "summary": "Hackers exploram 10 vulnerabilidades da Veeam e OpenEMR em ataques cibernéticos ativos The Hacker News",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNVk5kVUtPR0lBM0hzallpZDV2cUdzSE5hOGJHdHV1TTE2VHF6TW50TXRzY2FhZ0FoTG5yb3U4bXZ4dG1BYnRzelIwOXN6RmFuWDMtY2lNcUFENGlqMDJkbDVsVW04MGlSQzA4WXFLcEU0WlkzZEZ1Skp2RFVFT1BHTA?oc=5",
+      "published": "2026-12-05T11:04:00+00:00",
+      "image": ""
     },
     {
       "title": "CISA alerta sobre três falhas críticas de PingIDM e gerenciamento de API do Azure sob exploração ativa",
@@ -65,7 +119,25 @@
       "image": ""
     },
     {
-      "title": "Hackers visam a Rússia e a Bielo-Rússia com backdoor EAGERBEE apresentando plug-in espião de 52 comandos",
+      "title": "Como os modelos de fronteira mudam tudo e nada na segurança cibernética",
+      "summary": "Explorar os paradoxos de como o avanço da inteligência artificial mudará a face da segurança cibernética. Em meio a todas as mudanças, os fundamentos permanecem os mesmos.",
+      "category": "CLOUD & IA",
+      "source": "Dark Reading",
+      "url": "https://www.darkreading.com/cyber-risk/how-frontier-models-change-everything-nothing-about-cybersecurity",
+      "published": "2026-12-04T18:59:17+00:00",
+      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/blt8e3ea29edd5343d4/6b1462d0bf3c09806c1064a9/crossroads-gremlin-Getty2289528312.jpg?width=720&quality=80&disable=upscale"
+    },
+    {
+      "title": "Guia de um cético em segurança para especulação de modelo de fronteira",
+      "summary": "Uma análise equilibrada de algumas das maiores alegações cibernéticas sobre os mais recentes modelos de inteligência artificial: Mais problemas surgirão, mas não entre em pânico.",
+      "category": "CLOUD & IA",
+      "source": "Dark Reading",
+      "url": "https://www.darkreading.com/cyber-risk/security-skeptic-guide-frontier-model-speculation",
+      "published": "2026-12-04T18:15:04+00:00",
+      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/bltf3e675fe52a40e7e/6b145e6442ff3198155276f6/skeptic-ArmandBurger-Getty2067745860.jpg?width=720&quality=80&disable=upscale"
+    },
+    {
+      "title": "Hackers visam a Rússia e a Bielorrússia com backdoor EAGERBEE apresentando plug-in espião de 52 comandos",
       "summary": "Pesquisadores de segurança cibernética descobriram um plugin anteriormente não documentado associado a um backdoor chamado EAGERBEE que tem sido usado em ataques direcionados a entidades russas e bielorrussas desde 2024. O plugin, chamado HiveMind, suporta mai",
       "category": "INCIDENTES",
       "source": "The Hacker News",
@@ -90,78 +162,6 @@
       "url": "https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/",
       "published": "2026-12-04T15:13:53+00:00",
       "image": ""
-    },
-    {
-      "title": "Em outras notícias: Bugs explorados da Veeam, hacking de Linux assistido por IA, vulnerabilidades do PLC2Shell - SecurityWeek",
-      "summary": "Em outras notícias: Bugs explorados da Veeam, hacking de Linux assistido por IA, vulnerabilidades do PLC2Shell SecurityWeek",
-      "category": "VULNERABILIDADES",
-      "source": "SecurityWeek",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQd2w2cjhqLXVBRFhhYnF3MnVfT2ZFMUZieWpvTTBPZG41QXdpcUFsX25SbTAxQlVoeXBvMl94RzRvNjN4MlY0WDYxZnhDZGtlV0pnM3o0SlExLTlDNG1IMXFOUDUweFN5Nzhub0txNGVXNUZkb0F5WmdWWkJZTWxfcEJoWWNrR2ZUMG40aS1PMk13T242NVhPSlZNR0tqal8tOHkzZjVybW5qMjlZQzhXcXNJMmM0VnPSAbwBQVVfeXFMUFNtajhyUWpXQzZKUjJiNlllUGRPdXR4Ml9kNFpCbnpBbTBRYmNRWGR4V2R1VEZjX1V6N0dPNU43MXU4dU5OYmRVcXlqYm41eHA1Y0E3aWtZNmdiTGxYTnQwcVhrWl94ZTgzeWpOQ1pfUTVBaWJrQnJtU3owbUM2NFg5bml3cC1pSXJmdXN5TnRZS29oSHg0QU9XU05EQzdObFZhZktpT1R5VkcxRlFSczl4YkJmWVdWTFpYLXU?oc=5",
-      "published": "2026-12-04T15:13:53+00:00",
-      "image": ""
-    },
-    {
-      "title": "Vibe hacking: IA reduz o padrão para consertadores e invasores",
-      "summary": "O “vibe hacking” assistido por IA está tornando mais fácil para as pessoas modificarem seus dispositivos, realizarem pesquisas de segurança e realizarem ataques cibernéticos. A Gen Digital examina como a IA está reduzindo as barreiras técnicas ao hacking e a i",
-      "category": "INCIDENTES",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/vibe-hacking-ai-lowers-the-bar-for-tinkerers-and-attackers/",
-      "published": "2026-12-04T15:00:10+00:00",
-      "image": ""
-    },
-    {
-      "title": "Hackers usam 820 vídeos do YouTube para espalhar malware com tema Roblox",
-      "summary": "Uma campanha direcionada a usuários do Roblox promoveu extensões maliciosas do Chrome por meio de centenas de vídeos do YouTube, levando os espectadores a baixar extensões que entregavam malware para roubo de informações. [...]",
-      "category": "AMEAÇAS",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-use-820-youtube-videos-to-spread-roblox-themed-malware/",
-      "published": "2026-12-04T14:15:23+00:00",
-      "image": ""
-    },
-    {
-      "title": "A pressão aumenta para a migração PQC à medida que a IA encontra rachaduras na armadura criptográfica",
-      "summary": "Agências governamentais dos EUA, empresas de tecnologia e especialistas em segurança cibernética alertam sobre novas fraquezas nos padrões de criptografia generalizados, embora os detalhes permaneçam obscuros.",
-      "category": "CLOUD & IA",
-      "source": "Dark Reading",
-      "url": "https://www.darkreading.com/cybersecurity-operations/us-post-quantum-encryption-warning-ai-cracks-armor",
-      "published": "2026-12-04T14:14:58+00:00",
-      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/blta1290a8592d6a570/6b11b242c9e8619dbc3f961f/AI-hands-keyboard-quantum-crypto-Taris_Tonsa-shutterstock.jpg?width=720&quality=80&disable=upscale"
-    },
-    {
-      "title": "Reações da indústria aos avisos de criptografia orientada por IA: feedback na sexta-feira",
-      "summary": "Especialistas comentaram sobre o apelo da NSA para acelerar a transição pós-quântica, a pesquisa da Anthropic e a agilidade criptográfica. A postagem Reações da indústria aos avisos de criptografia orientada por IA: feedback na sexta-feira apareceu pela primei",
-      "category": "DEFESA",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/industry-reactions-to-ai-driven-encryption-warnings-feedback-friday/",
-      "published": "2026-12-04T13:18:36+00:00",
-      "image": ""
-    },
-    {
-      "title": "Reações da indústria aos avisos de criptografia orientada por IA: Feedback sexta-feira - SecurityWeek",
-      "summary": "Reações da indústria aos avisos de criptografia orientada por IA: Feedback sexta-feira SecurityWeek",
-      "category": "DEFESA",
-      "source": "SecurityWeek",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNZ0dxdnU0OHRYcXJsTzl2ZmY0cHlFN1JLY3d5WTRGN0xieGRkU1cwLTR6ajlCOW50V05IVVFXTzBtdjl6M2xRdnhGM2xnTXFyRkh4NWZScGR5YVp2Z3V4MGJzYTB0Rk9GV1dRdEM5bENOSlVQSmpsUGpTQzJlc3VYdmJERFMtR3dOMk1mM0djSVMyamFKel9TTXFZM2xOQdIBowFBVV95cUxPalNtZ1F1emhFRVRYWHN4SWlWYkIyaTQ3cVpYWkUyTm9ORXM5bFJNcjlPSmdwSmNqcThhYU91RF9GcVFzRTZlYUdKNWlJZURfNUZDWjd3MkJ1dG9jbWhfYWxsNWQxMFFuV2ttYlViejZONFBfWjYxMnp2ODVib1pwYWRlUFpiZmNubjF0YkhKMllCdmFiY2hUaGxwbmt0WDItVzJj?oc=5",
-      "published": "2026-12-04T13:18:36+00:00",
-      "image": ""
-    },
-    {
-      "title": "Bugs do software de saúde OpenEMR explorados para roubo de credenciais",
-      "summary": "Os atores da ameaça começaram a explorar múltiplas vulnerabilidades no sistema de registros eletrônicos de saúde OpenEMR de código aberto 24 horas após sua divulgação pública. [...]",
-      "category": "VULNERABILIDADES",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/",
-      "published": "2026-12-04T13:05:24+00:00",
-      "image": ""
-    },
-    {
-      "title": "O histórico de commits do GitHub expõe 80.409 comandos de espionagem de hackers que falam chinês",
-      "summary": "Um conjunto de intrusões recentemente divulgado que usava o GitHub para comando e controle (C2) expôs uma campanha mais ampla de espionagem cibernética que está ativa há pouco mais de dois anos, revelou uma análise do histórico de commits do GitHub. Operação S",
-      "category": "INCIDENTES",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html",
-      "published": "2026-12-04T12:02:04+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhAUAwYTyuQ6tFeY10Yrxn72_bN7DsrrLJcTi8hIlskE3ipF1pXdp_-07O9zxs9BXS7WBIgrotcjPewdZFuf1I_qXfi1uNDUaqcf7XI1a_p9p146fhwP7S_b3vMZARZAQWjeIuCHDxIlPgZkSAmCo8-KmL1AA489-bJbXiaGh6CKMXM7iU1-sULrwO7zEA/s1600/chinese-github.png"
     }
   ]
 }
