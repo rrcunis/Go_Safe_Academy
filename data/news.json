@@ -1,6 +1,15 @@
 {
-  "updated_at": "2026-12-05T20:31:28.853343+00:00",
+  "updated_at": "2026-12-06T02:23:22.487655+00:00",
   "items": [
+    {
+      "title": "Mixpanel divulga nova violação de segurança que afeta os clientes",
+      "summary": "A plataforma analítica Mixpanel divulgou um novo incidente de segurança depois que agentes de ameaças exploraram uma vulnerabilidade em software de terceiros para obter acesso não autorizado aos seus sistemas. [...]",
+      "category": "VULNERABILIDADES",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/",
+      "published": "2026-12-05T20:33:30+00:00",
+      "image": ""
+    },
     {
       "title": "Chefe da espionagem britânica alerta sobre os “riscos catastróficos” da IA ​​e as interrupções cibernéticas que estão por vir",
       "summary": "Ela incentivou os desenvolvedores a abrirem seus laboratórios e tecnologias para testes e manterem os humanos envolvidos em todas as decisões importantes. A postagem Chefe espião britânico alerta sobre 'riscos catastróficos' e interrupções cibernéticas da IA ​",
@@ -137,7 +146,7 @@
       "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/bltf3e675fe52a40e7e/6b145e6442ff3198155276f6/skeptic-ArmandBurger-Getty2067745860.jpg?width=720&quality=80&disable=upscale"
     },
     {
-      "title": "Hackers visam a Rússia e a Bielorrússia com backdoor EAGERBEE apresentando plug-in espião de 52 comandos",
+      "title": "Hackers visam a Rússia e a Bielo-Rússia com backdoor EAGERBEE apresentando plug-in espião de 52 comandos",
       "summary": "Pesquisadores de segurança cibernética descobriram um plugin anteriormente não documentado associado a um backdoor chamado EAGERBEE que tem sido usado em ataques direcionados a entidades russas e bielorrussas desde 2024. O plugin, chamado HiveMind, suporta mai",
       "category": "INCIDENTES",
       "source": "The Hacker News",
@@ -152,15 +161,6 @@
       "source": "The Hacker News",
       "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQWFc4d3pwVGZuZ2tiV0J2MG9pb1hTMHAwWS1WMDJHNVF4anE2ZjlMNEs4Z3BTOGVoWFlYdlo0SzhXdzNJelVHZHlFQWROWTY4cUdxSGFCYmFTNmc3emtmZU0yWGpvOURPelFRNGFaMkw1UjZqd1JTd0swRVJ3N2xfTXJjdw?oc=5",
       "published": "2026-12-04T16:16:00+00:00",
-      "image": ""
-    },
-    {
-      "title": "Em outras notícias: Bugs explorados da Veeam, hacking de Linux assistido por IA, vulnerabilidades do PLC2Shell",
-      "summary": "Histórias dignas de nota que podem ter passado despercebidas: chips da Nvidia vinculados à IA do satélite iraniano, Perplexity afasta invasores de IA, exploração do OpenEMR, falha do Gemini CLI. A postagem Em outras notícias: Bugs explorados da Veeam, hacking ",
-      "category": "VULNERABILIDADES",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/",
-      "published": "2026-12-04T15:13:53+00:00",
       "image": ""
     }
   ]
