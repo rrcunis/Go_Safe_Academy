@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-06T20:32:38.703575+00:00",
+  "updated_at": "2026-12-07T02:35:08.637273+00:00",
   "items": [
+    {
+      "title": "O honeypot ArtexPot explora falhas da ARTEX AI para hackear invasores",
+      "summary": "Um honeypot de código aberto chamado ArtexPot vira o jogo na estrutura de pentesting ARTEX AI, explorando uma falha na plataforma para “hackear” e comprometer o ambiente do invasor. [...]",
+      "category": "VULNERABILIDADES",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/",
+      "published": "2026-12-06T21:27:55+00:00",
+      "image": ""
+    },
+    {
+      "title": "Liberty Mutual investiga violação de dados após hackers enviarem e-mails a clientes",
+      "summary": "A Liberty Mutual está investigando uma violação de dados envolvendo um fornecedor terceirizado depois que um novo grupo de extorsão de dados conhecido como Redwire começou a enviar e-mails aos clientes, alegando ter roubado e vazado suas informações pessoais. ",
+      "category": "INCIDENTES",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/",
+      "published": "2026-12-06T21:01:30+00:00",
+      "image": ""
+    },
     {
       "title": "Principal grupo financeiro atingido por ataque cibernético, coloca sistemas off-line",
       "summary": "O Principal Financial Group sofreu uma violação de segurança que levou a empresa a colocar todos os seus sistemas offline, causando interrupções no serviço aos clientes nos últimos dias. [...]",
@@ -143,24 +161,6 @@
       "source": "BleepingComputer",
       "url": "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/",
       "published": "2026-12-04T21:56:42+00:00",
-      "image": ""
-    },
-    {
-      "title": "Milhões de PLCs em risco devido a 40 novos bugs do CODESYS",
-      "summary": "Vulnerabilidades em controladores lógicos programáveis ​​(PLCs) podem expor máquinas críticas para a segurança a ataques, e a aplicação de patches não é uma solução simples.",
-      "category": "VULNERABILIDADES",
-      "source": "Dark Reading",
-      "url": "https://www.darkreading.com/ics-ot-security/millions-plcs-risk-40-codesys-bugs",
-      "published": "2026-12-04T20:39:25+00:00",
-      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/blt47b5184e7fe8f437/6b131828dd731effcf53e4a9/PLC-piyaset-Getty.jpg?width=720&quality=80&disable=upscale"
-    },
-    {
-      "title": "Falha crítica do JetBrains TeamCity explorada para sequestrar agentes de construção",
-      "summary": "Os hackers têm como alvo o JetBrains TeamCity On-Premises em ataques que exploram uma vulnerabilidade crítica rastreada como CVE-2026-136858 para sequestrar agentes de construção. [...]",
-      "category": "VULNERABILIDADES",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
-      "published": "2026-12-04T19:18:19+00:00",
       "image": ""
     }
   ]
