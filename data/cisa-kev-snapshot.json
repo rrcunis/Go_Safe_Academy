@@ -1,11 +1,31 @@
 {
   "schema_version": 1,
   "source": "CISA KEV",
-  "catalog_version": "2026.12.03",
-  "catalog_date_released": "2026-12-03T17:50:29.3601Z",
-  "last_checked_at": "2026-12-04T12:52:25.983015+00:00",
-  "last_successful_check_at": "2026-12-04T12:52:25.983015+00:00",
+  "catalog_version": "2026.12.08",
+  "catalog_date_released": "2026-12-08T17:37:16.9325Z",
+  "last_checked_at": "2026-12-08T18:33:18.286338+00:00",
+  "last_successful_check_at": "2026-12-08T18:33:18.286338+00:00",
   "items": {
+    "CVE-2026-145693": {
+      "date_added": "2026-12-07",
+      "vendor": "Microsoft",
+      "product": "Exchange Server"
+    },
+    "CVE-2026-139934": {
+      "date_added": "2026-12-04",
+      "vendor": "Microsoft",
+      "product": "Azure API Management (APIM)"
+    },
+    "CVE-2026-80325": {
+      "date_added": "2026-12-04",
+      "vendor": "Ping Identity",
+      "product": "PingIDM"
+    },
+    "CVE-2026-80326": {
+      "date_added": "2026-12-04",
+      "vendor": "Ping Identity",
+      "product": "PingIDM"
+    },
     "CVE-2026-87887": {
       "date_added": "2026-12-03",
       "vendor": "Acronis",
