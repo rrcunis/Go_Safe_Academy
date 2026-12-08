@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Go Safe Academy — Cyber Vulnerabilities (consolidado).
 
-Coleta CVEs publicadas nas últimas 24 horas usando CISA KEV,
-NVD Recent Feed e GitHub Security Advisories.
-Mantém histórico por 365 dias e gera relatório HTML.
+Coleta CVEs publicadas nas últimas 24 horas usando CISA KEV, NVD Recent Feed e GitHub Security Advisories.
+Traduz descrições com NVIDIA Nemotron, mantém histórico por 365 dias e gera relatório HTML.
 """
 import datetime as dt
 import gzip
@@ -28,9 +27,12 @@ OUT = Path("data/vulnerabilities.json")
 HISTORY = Path("data/vulnerabilities-history.json")
 SNAPSHOT = Path("data/cisa-kev-snapshot.json")
 REPORT = Path("reports/vulnerabilities.html")
+EDITION_FILE = Path("data/vulnerability-edition.json")
+BRASILIA_TZ = dt.timezone(dt.timedelta(hours=-3), name="BRT")
 
 UA = "GoSafeAcademy-CyberVulnerabilities/2.0"
-NVD_API = "https://services.nvd.nist.gov/rest/json/cves/2.0"
+NEMOTRON_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
+NEMOTRON_MODEL = "nvidia/nemotron-3.5-lightning-30b-a3b"
 NVD_RECENT = "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-recent.json.gz"
 CISA_KEV = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
 GHSA_API = "https://api.github.com/advisories"
@@ -270,39 +272,6 @@ def nvd_item(entry):
     return record
 
 
-def collect_nvd_api():
-    start = (NOW - dt.timedelta(hours=WINDOW_HOURS)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
-    end = NOW.strftime("%Y-%m-%dT%H:%M:%S.999Z")
-    key = os.getenv("NVD_API_KEY")
-    headers = {"apiKey": key} if key else {}
-    page_size, start_index, total, records = 2000, 0, None, []
-
-    while total is None or start_index < total:
-        query = urllib.parse.urlencode({
-            "pubStartDate": start, "pubEndDate": end,
-            "resultsPerPage": page_size, "startIndex": start_index,
-        })
-        url = f"{NVD_API}?{query}"
-        print(f"[NVD API] Consultando página startIndex={start_index}")
-        data = request_json_retry(url, headers, "NVD API")
-        if not isinstance(data, dict) or not isinstance(data.get("vulnerabilities"), list):
-            raise ValueError("Resposta NVD API inválida")
-        if total is None:
-            total = int(data.get("totalResults", 0))
-            print(f"[NVD API] Total: {total}")
-        entries = data["vulnerabilities"]
-        if not entries:
-            break
-        for entry in entries:
-            record = nvd_item(entry)
-            if record:
-                records.append(record)
-        start_index += len(entries)
-        print(f"[NVD API] Paginação: {start_index}/{total}")
-        if start_index < total:
-            time.sleep(0.7 if key else 6.5)
-    return records
-
 
 def collect_nvd_feed():
     print(f"[NVD FEED] Baixando {NVD_RECENT}")
@@ -462,7 +431,152 @@ def build_history(current):
     return sorted(history.values(), key=lambda x: x.get("last_seen", ""), reverse=True)
 
 
-def render_html(records, statuses, history_count):
+
+def next_edition():
+    """Retorna NNN-MM-AAAA; só consome a sequência quando haverá envio."""
+    local_now = NOW.astimezone(BRASILIA_TZ)
+    month_key = local_now.strftime("%m-%Y")
+    state = load_json(EDITION_FILE, {})
+    sequence = int(state.get("sequence", 0)) if state.get("month") == month_key else 0
+    send_email = os.getenv("SEND_EMAIL", "false").strip().lower() == "true"
+    next_sequence = sequence + 1
+    edition = f"{next_sequence:03d}-{month_key}"
+    new_state = {"month": month_key, "sequence": next_sequence, "edition": edition}
+    # Em execução sem e-mail, apenas mostra a próxima edição e mantém a sequência atual.
+    # O arquivo é criado com sequência zero na primeira homologação para permitir o git add.
+    persisted_state = new_state if send_email else (
+        state if state.get("month") == month_key else {
+            "month": month_key, "sequence": 0, "edition": f"000-{month_key}"
+        }
+    )
+    return edition, persisted_state
+
+
+def _extract_json_object(text):
+    text = str(text or "").strip()
+    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.I)
+    start, end = text.find("{"), text.rfind("}")
+    if start < 0 or end <= start:
+        raise ValueError("Nemotron não retornou objeto JSON válido")
+    return json.loads(text[start:end + 1])
+
+
+def translate_descriptions(records):
+    """Traduz descrições únicas em lotes; não permite publicar traduções incompletas."""
+    grouped = {}
+    for item in records:
+        original = str(item.get("description") or "").strip()
+        if not original:
+            item["description"] = "Descrição não informada na fonte."
+            item["description_language"] = "pt-BR"
+            continue
+        grouped.setdefault(original, []).append(item)
+
+    if not grouped:
+        print("[NEMOTRON] Nenhuma descrição disponível para tradução.")
+        return 0
+
+    api_key = os.getenv("NVIDIA_NEMOTRON_API")
+    if not api_key:
+        raise RuntimeError("Secret NVIDIA_NEMOTRON_API não foi disponibilizado ao workflow.")
+
+    unique_items = list(grouped.items())
+    total_batches = (len(unique_items) + 7) // 8
+    translated_count = 0
+
+    for offset in range(0, len(unique_items), 8):
+        batch = unique_items[offset:offset + 8]
+        prompt_data = [{"id": str(index), "text": original}
+                       for index, (original, _) in enumerate(batch)]
+        prompt = (
+            "Traduza integralmente para português brasileiro (PT-BR) todas as descrições técnicas abaixo. "
+            "Preserve nomes de produtos, funções, versões, CVE IDs, siglas, comandos, URLs, indicadores "
+            "técnicos, valores CVSS e o sentido original. Não resuma, não omita frases e não acrescente fatos. "
+            "Retorne exclusivamente um objeto JSON válido no formato "
+            '{"translations":[{"id":"0","text":"tradução integral"}]}. '
+            "Inclua exatamente uma tradução para cada id. Entradas: "
+            + json.dumps(prompt_data, ensure_ascii=False)
+        )
+        body = json.dumps({
+            "model": NEMOTRON_MODEL,
+            "messages": [
+                {"role": "system", "content": "Você é tradutor técnico de cibersegurança. Traduza fielmente e responda com JSON válido."},
+                {"role": "user", "content": prompt},
+            ],
+            "temperature": 0.1,
+            "max_tokens": 16384,
+            "stream": False,
+        }, ensure_ascii=False).encode("utf-8")
+        request = urllib.request.Request(
+            NEMOTRON_URL,
+            data=body,
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+                "User-Agent": UA,
+            },
+            method="POST",
+        )
+
+        last_error = None
+        for attempt in range(RETRIES):
+            try:
+                with urllib.request.urlopen(request, timeout=180) as response:
+                    result = json.loads(response.read().decode("utf-8"))
+                choice = result["choices"][0]
+                if choice.get("finish_reason") == "length":
+                    raise ValueError("Nemotron atingiu o limite de tokens; lote precisa ser reduzido.")
+                content = choice["message"].get("content", "")
+                parsed = _extract_json_object(content)
+                translations = parsed.get("translations")
+                if not isinstance(translations, list):
+                    raise ValueError("Resposta Nemotron sem lista translations.")
+                mapping = {
+                    str(entry.get("id")): str(entry.get("text", "")).strip()
+                    for entry in translations if isinstance(entry, dict)
+                }
+                if len(mapping) != len(batch) or any(
+                    not mapping.get(str(index)) for index in range(len(batch))
+                ):
+                    raise ValueError("Resposta Nemotron incompleta: faltam traduções.")
+
+                for index, (original, associated_records) in enumerate(batch):
+                    translated_text = mapping[str(index)]
+                    for item in associated_records:
+                        item["description_original"] = original
+                        item["description"] = translated_text
+                        item["description_language"] = "pt-BR"
+                translated_count += len(batch)
+                print(f"[NEMOTRON] Lote {offset // 8 + 1}/{total_batches}: {len(batch)} descrições traduzidas.")
+                break
+            except urllib.error.HTTPError as exc:
+                details = exc.read().decode("utf-8", errors="replace")[:800]
+                last_error = RuntimeError(f"NVIDIA Nemotron HTTP {exc.code}: {details}")
+                retryable = exc.code in (408, 425, 429, 500, 502, 503, 504)
+                print(f"[NEMOTRON] lote {offset // 8 + 1}, tentativa {attempt + 1}/{RETRIES}: {last_error}")
+                if not retryable or attempt == RETRIES - 1:
+                    raise last_error from exc
+            except (urllib.error.URLError, TimeoutError, OSError, KeyError, IndexError,
+                    TypeError, ValueError, json.JSONDecodeError) as exc:
+                last_error = exc
+                print(f"[NEMOTRON] lote {offset // 8 + 1}, tentativa {attempt + 1}/{RETRIES}: {exc}")
+                if attempt == RETRIES - 1:
+                    raise RuntimeError(f"Falha na tradução Nemotron: {last_error}") from exc
+            time.sleep(3 * (2 ** attempt))
+
+    print(f"[NEMOTRON] Descrições únicas traduzidas integralmente: {translated_count}")
+    return translated_count
+
+
+def format_published(value):
+    parsed = parse_date(value)
+    if not parsed:
+        return "Não informado"
+    return parsed.astimezone(BRASILIA_TZ).strftime("%d/%m/%Y %H:%M")
+
+
+def render_html(records, statuses, history_count, edition):
     labels = {
         "P1": "P1 — CRÍTICA: ação imediata",
         "P2": "P2 — ALTA: prioridade elevada",
@@ -474,11 +588,11 @@ def render_html(records, statuses, history_count):
     out = [
         "<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'>",
         "<meta name='viewport' content='width=device-width,initial-scale=1'>",
-        "<title>Go Safe Academy — Cyber Vulnerabilities</title></head>",
+        "<title>Go Safe — Cyber Vulnerabilities</title></head>",
         "<body style='font-family:Arial,sans-serif;background:#f3f5f8;color:#202b3c;padding:20px'>",
         "<main style='max-width:1100px;margin:auto;background:white;padding:24px'>",
-        "<h1>Go Safe Academy — Cyber Vulnerabilities</h1>",
-        f"<p>Gerado em {NOW.strftime('%d/%m/%Y %H:%M UTC')}. Janela: 24 horas. "
+        f"<h1>Go Safe — Cyber Vulnerabilities</h1><h2>Edição: {html.escape(edition)}</h2>",
+        f"<p>Gerado em {NOW.astimezone(BRASILIA_TZ).strftime('%d/%m/%Y %H:%M')}. Janela: 24 horas. "
         f"Histórico: {history_count} registros; retenção: 365 dias.</p><h2>Resumo</h2><ul>",
     ]
     for p, label in labels.items():
@@ -492,9 +606,18 @@ def render_html(records, statuses, history_count):
         out.append(f"<h2 style='color:{colors[p]}'>{html.escape(label)}</h2>")
         for item in group:
             title = item.get("cve") or item.get("title", "Vulnerabilidade")
-            out.append(f"<section style='border:1px solid #dce2ea;padding:16px;margin:12px 0'><h3>{html.escape(title)} — {html.escape(item.get('title','')[:180])}</h3>")
+            title_text = f"{title} — {item.get('title', '')[:180]}".strip(" —")
+            cve_id = str(item.get("cve") or "")
+            source_url = (f"https://nvd.nist.gov/vuln/detail/{cve_id}"
+                          if re.fullmatch(r"CVE-\d{4}-\d{4,}", cve_id, flags=re.I)
+                          else item.get("source_url") or "")
+            if source_url:
+                title_html = f"<a href='{html.escape(source_url, quote=True)}' rel='noopener noreferrer'>{html.escape(title_text)}</a>"
+            else:
+                title_html = html.escape(title_text)
+            out.append(f"<section style='border:1px solid #dce2ea;padding:16px;margin:12px 0'><h3>{title_html}</h3>")
             fields = [
-                ("Publicação", item.get("published")), ("Fonte(s)", ", ".join(item.get("sources", []))),
+                ("Publicação", format_published(item.get("published"))), ("Fonte(s)", ", ".join(item.get("sources", []))),
                 ("CVSS", item.get("cvss")), ("Severidade", item.get("severity")),
                 ("Produtos", item.get("products")), ("Versões", item.get("versions")),
                 ("Exploração ativa", item.get("exploited")), ("Descrição", item.get("description")),
@@ -504,8 +627,6 @@ def render_html(records, statuses, history_count):
             for name, value in fields:
                 if value is not None and value != "":
                     out.append(f"<p><b>{html.escape(name)}:</b> {html.escape(str(value))}</p>")
-            if item.get("source_url"):
-                out.append(f"<p><a href='{html.escape(item['source_url'], quote=True)}' rel='noopener noreferrer'>Abrir fonte</a></p>")
             for ref in item.get("references", [])[:10]:
                 if isinstance(ref, str) and ref.startswith("https://"):
                     out.append(f"<p><a href='{html.escape(ref, quote=True)}' rel='noopener noreferrer'>Referência adicional</a></p>")
@@ -544,8 +665,11 @@ def main():
         raise SystemExit("Todas as fontes falharam. Dados publicados anteriormente preservados.")
 
     current = merge_records(records)
+    translate_descriptions(current)
+    edition, edition_state = next_edition()
     history = build_history(current)
     payload = {
+        "edition": edition,
         "generated_at": NOW.isoformat(),
         "window_hours": WINDOW_HOURS,
         "history_retention_days": RETENTION_DAYS,
@@ -554,13 +678,16 @@ def main():
         "source_status": statuses,
     }
     history_payload = {"updated_at": NOW.isoformat(), "retention_days": RETENTION_DAYS, "items": history}
-    report = render_html(current, statuses, len(history))
+    report = render_html(current, statuses, len(history), edition)
 
     # Publicação somente após finalizar coleta, merge, histórico e HTML.
     atomic_json(OUT, payload)
     atomic_json(HISTORY, history_payload)
+    if edition_state is not None:
+        atomic_json(EDITION_FILE, edition_state)
     atomic_text(REPORT, report)
 
+    print(f"[OK] Edição: {edition}")
     print(f"[OK] Alertas atuais (24h): {len(current)}")
     print(f"[OK] Histórico: {len(history)} | retenção: {RETENTION_DAYS} dias")
     print(f"[OK] Relatório HTML: {REPORT}")

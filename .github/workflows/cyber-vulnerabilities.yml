@@ -1,4 +1,3 @@
-
 name: Cyber Vulnerabilities
 
 on:
@@ -9,13 +8,8 @@ on:
         required: true
         type: boolean
         default: false
-
-  push:
-    branches:
-      - feat/news-validation-controls
-
   schedule:
-    # 07:00 em Brasília = 10:00 UTC
+    # 07:00 em Brasília (UTC-3) = 10:00 UTC
     - cron: "0 10 * * *"
 
 permissions:
@@ -28,7 +22,6 @@ concurrency:
 jobs:
   monitor:
     runs-on: ubuntu-latest
-
     steps:
       - name: Obter repositório
         uses: actions/checkout@v5
@@ -40,85 +33,87 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Coletar e priorizar vulnerabilidades
-        env:
-          NVD_API_KEY: ${{ secrets.NVD_API }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python update_vulnerabilities.py
+      - name: Validar sintaxe Python
+        run: python -m py_compile update_vulnerabilities.py
 
-      - name: Publicar JSON, histórico e relatório HTML
-        shell: bash
+      - name: Validar Secret NVIDIA
+        env:
+          NVIDIA_NEMOTRON_API: ${{ secrets.NVIDIA_NEMOTRON_API }}
         run: |
           set -euo pipefail
-
-          git config user.name "Go Safe Vulnerability Bot"
-          git config user.email "actions@users.noreply.github.com"
-
-          git add data/cisa-kev-snapshot.json
-          git add data/vulnerabilities.json
-          git add data/vulnerabilities-history.json
-          git add reports/vulnerabilities.html
-
-          if git diff --cached --quiet; then
-            echo "[INFO] Nenhuma alteração nos relatórios."
-            exit 0
+          if [[ -z "$NVIDIA_NEMOTRON_API" ]]; then
+            echo "::error::Secret NVIDIA_NEMOTRON_API não configurado."
+            exit 1
           fi
+          echo "[OK] Secret NVIDIA disponível."
 
-          git commit -m "vulnerabilities: atualização automática"
-
-          for attempt in 1 2 3; do
-            echo "[INFO] Publicação: tentativa ${attempt}/3"
-
-            git fetch origin "$GITHUB_REF_NAME"
-
-            if ! git rebase FETCH_HEAD; then
-              git rebase --abort || true
-              echo "::error::Conflito no rebase."
-              exit 1
-            fi
-
-            if git push origin "HEAD:$GITHUB_REF_NAME"; then
-              echo "[OK] Relatórios publicados."
-              exit 0
-            fi
-
-            sleep 3
-          done
-
-          echo "::error::Falha na publicação após três tentativas."
-          exit 1
-
-      - name: Disponibilizar relatório HTML
-        uses: actions/upload-artifact@v4
-        with:
-          name: cyber-vulnerabilities-report
-          path: reports/vulnerabilities.html
-          if-no-files-found: error
-          retention-days: 30
+      - name: Coletar, traduzir e gerar relatório
+        env:
+          NVIDIA_NEMOTRON_API: ${{ secrets.NVIDIA_NEMOTRON_API }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SEND_EMAIL: ${{ github.event_name == 'schedule' || inputs.send_email == true }}
+        run: python update_vulnerabilities.py
 
       - name: Validar configuração do Gmail
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.send_email) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[send-vuln-report]'))
-        shell: bash
+        if: ${{ github.event_name == 'schedule' || inputs.send_email == true }}
         env:
           SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
           SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
         run: |
           set -euo pipefail
-
           if [[ -z "$SMTP_USERNAME" || -z "$SMTP_APP_PASSWORD" ]]; then
             echo "::error::Secrets SMTP_USERNAME ou SMTP_APP_PASSWORD não configurados."
             exit 1
           fi
-
           if [[ ! -s reports/vulnerabilities.html ]]; then
             echo "::error::Relatório HTML ausente ou vazio."
             exit 1
           fi
-
           echo "[OK] Credenciais presentes e relatório HTML disponível."
 
+      - name: Ler número da edição
+        id: edition
+        if: ${{ github.event_name == 'schedule' || inputs.send_email == true }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          edition=$(python -c "import json; print(json.load(open('data/vulnerabilities.json', encoding='utf-8'))['edition'])")
+          echo "value=$edition" >> "$GITHUB_OUTPUT"
+          echo "[OK] Edição: $edition"
+
+      # Persiste histórico/contador antes do SMTP. Assim, uma falha de envio não reutiliza a edição.
+      - name: Publicar JSON, histórico, edição e relatório HTML
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "Go Safe Vulnerabilities Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/vulnerabilities.json data/vulnerabilities-history.json data/cisa-kev-snapshot.json data/vulnerability-edition.json reports/vulnerabilities.html
+          if git diff --cached --quiet; then
+            echo "[INFO] Nenhuma alteração para publicar."
+          else
+            git commit -m "vulnerabilities: atualização diária"
+            for attempt in 1 2 3; do
+              git fetch origin "$GITHUB_REF_NAME"
+              if ! git rebase FETCH_HEAD; then
+                git rebase --abort || true
+                echo "::error::Conflito durante rebase da publicação."
+                exit 1
+              fi
+              if git push origin "HEAD:$GITHUB_REF_NAME"; then
+                echo "[OK] Dados e edição publicados."
+                break
+              fi
+              if [[ "$attempt" -eq 3 ]]; then
+                echo "::error::Falha ao publicar após três tentativas."
+                exit 1
+              fi
+              sleep 3
+            done
+          fi
+
       - name: Enviar relatório HTML pelo Gmail
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.send_email) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[send-vuln-report]'))
+        if: ${{ github.event_name == 'schedule' || inputs.send_email == true }}
         uses: dawidd6/action-send-mail@v6
         with:
           server_address: smtp.gmail.com
@@ -128,10 +123,16 @@ jobs:
           password: ${{ secrets.SMTP_APP_PASSWORD }}
           from: ${{ secrets.SMTP_USERNAME }}
           to: ricardo.cunis@gmail.com
-          subject: "Go Safe Academy - Cyber Vulnerabilities"
-          body: "Segue em anexo o relatório diário de vulnerabilidades das últimas 24 horas."
+          subject: "Go Safe — Cyber Vulnerabilities | Edição: ${{ steps.edition.outputs.value }}"
+          body: "Go Safe — Cyber Vulnerabilities | Edição: ${{ steps.edition.outputs.value }}"
           html_body: file://reports/vulnerabilities.html
           attachments: reports/vulnerabilities.html
           priority: high
 
-# Teste controlado de envio Gmail SMTP
+      - name: Disponibilizar relatório HTML
+        uses: actions/upload-artifact@v4
+        with:
+          name: cyber-vulnerabilities-report
+          path: reports/vulnerabilities.html
+          if-no-files-found: error
+          retention-days: 30
