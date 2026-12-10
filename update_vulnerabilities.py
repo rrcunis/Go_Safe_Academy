@@ -32,7 +32,7 @@ BRASILIA_TZ = dt.timezone(dt.timedelta(hours=-3), name="BRT")
 
 UA = "GoSafeAcademy-CyberVulnerabilities/2.0"
 NEMOTRON_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
-NEMOTRON_MODEL = "nvidia/nemotron-3.5-lightning-30b-a3b"
+NEMOTRON_MODEL = "nvidia/nemotron-3-nano-30b-a3b"
 NVD_RECENT = "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-recent.json.gz"
 CISA_KEV = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
 GHSA_API = "https://api.github.com/advisories"
@@ -460,114 +460,214 @@ def _extract_json_object(text):
         raise ValueError("Nemotron não retornou objeto JSON válido")
     return json.loads(text[start:end + 1])
 
-
 def translate_descriptions(records):
-    """Traduz descrições únicas em lotes; não permite publicar traduções incompletas."""
+    """Traduz somente descrições; falhas preservam o original e não bloqueiam a publicação."""
     grouped = {}
+
     for item in records:
         original = str(item.get("description") or "").strip()
+
         if not original:
             item["description"] = "Descrição não informada na fonte."
             item["description_language"] = "pt-BR"
+            item["description_translation_status"] = "Não aplicável — descrição ausente"
             continue
+
         grouped.setdefault(original, []).append(item)
 
     if not grouped:
-        print("[NEMOTRON] Nenhuma descrição disponível para tradução.")
+        print("[NEMOTRON] Nenhuma descrição disponível.")
         return 0
 
     api_key = os.getenv("NVIDIA_NEMOTRON_API")
+
     if not api_key:
-        raise RuntimeError("Secret NVIDIA_NEMOTRON_API não foi disponibilizado ao workflow.")
+        print("[NEMOTRON] Secret indisponível; preservando descrições originais.")
+        for original, associated in grouped.items():
+            for item in associated:
+                item["description_translation_status"] = (
+                    "Pendente — Secret indisponível"
+                )
+                item["description_language"] = "original"
+        return 0
 
-    unique_items = list(grouped.items())
-    total_batches = (len(unique_items) + 7) // 8
     translated_count = 0
+    pending_count = 0
 
-    for offset in range(0, len(unique_items), 8):
-        batch = unique_items[offset:offset + 8]
-        prompt_data = [{"id": str(index), "text": original}
-                       for index, (original, _) in enumerate(batch)]
+    def mark_pending(batch, reason):
+        nonlocal pending_count
+
+        for original, associated in batch:
+            for item in associated:
+                item["description"] = original
+                item["description_language"] = "original"
+                item["description_translation_status"] = (
+                    f"Pendente — original preservado ({reason})"
+                )
+                pending_count += 1
+
+    def translate_batch(batch, label):
+        nonlocal translated_count
+
+        prompt_data = [
+            {"id": str(index), "text": original}
+            for index, (original, _) in enumerate(batch)
+        ]
+
         prompt = (
-            "Traduza integralmente para português brasileiro (PT-BR) todas as descrições técnicas abaixo. "
-            "Preserve nomes de produtos, funções, versões, CVE IDs, siglas, comandos, URLs, indicadores "
-            "técnicos, valores CVSS e o sentido original. Não resuma, não omita frases e não acrescente fatos. "
-            "Retorne exclusivamente um objeto JSON válido no formato "
+            "Traduza integralmente para português brasileiro (PT-BR) "
+            "somente as descrições abaixo. Preserve nomes de produtos, "
+            "versões, CVE IDs, siglas, comandos, URLs e valores técnicos. "
+            "Não resuma, não omita frases e não acrescente fatos. "
+            "Retorne exclusivamente JSON válido no formato "
             '{"translations":[{"id":"0","text":"tradução integral"}]}. '
             "Inclua exatamente uma tradução para cada id. Entradas: "
             + json.dumps(prompt_data, ensure_ascii=False)
         )
+
         body = json.dumps({
             "model": NEMOTRON_MODEL,
             "messages": [
-                {"role": "system", "content": "Você é tradutor técnico de cibersegurança. Traduza fielmente e responda com JSON válido."},
-                {"role": "user", "content": prompt},
+                {
+                    "role": "system",
+                    "content": (
+                        "Você é tradutor técnico de cibersegurança. "
+                        "Traduza fielmente para PT-BR e retorne somente JSON válido."
+                    )
+                },
+                {"role": "user", "content": prompt}
             ],
             "temperature": 0.1,
-            "max_tokens": 16384,
-            "stream": False,
+            "max_tokens": 8192,
+            "stream": False
         }, ensure_ascii=False).encode("utf-8")
-        request = urllib.request.Request(
-            NEMOTRON_URL,
-            data=body,
-            headers={
-                "Authorization": f"Bearer {api_key}",
-                "Content-Type": "application/json",
-                "Accept": "application/json",
-                "User-Agent": UA,
-            },
-            method="POST",
-        )
 
-        last_error = None
+        last_error = "falha não especificada"
+        token_limit = False
+
         for attempt in range(RETRIES):
+            request = urllib.request.Request(
+                NEMOTRON_URL,
+                data=body,
+                headers={
+                    "Authorization": f"Bearer {api_key}",
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                    "User-Agent": UA
+                },
+                method="POST"
+            )
+
             try:
                 with urllib.request.urlopen(request, timeout=180) as response:
                     result = json.loads(response.read().decode("utf-8"))
+
                 choice = result["choices"][0]
+
                 if choice.get("finish_reason") == "length":
-                    raise ValueError("Nemotron atingiu o limite de tokens; lote precisa ser reduzido.")
+                    token_limit = True
+                    raise ValueError("Resposta truncada pelo limite de tokens.")
+
                 content = choice["message"].get("content", "")
                 parsed = _extract_json_object(content)
                 translations = parsed.get("translations")
+
                 if not isinstance(translations, list):
-                    raise ValueError("Resposta Nemotron sem lista translations.")
+                    raise ValueError("Resposta sem lista translations.")
+
                 mapping = {
                     str(entry.get("id")): str(entry.get("text", "")).strip()
-                    for entry in translations if isinstance(entry, dict)
+                    for entry in translations
+                    if isinstance(entry, dict)
                 }
+
                 if len(mapping) != len(batch) or any(
-                    not mapping.get(str(index)) for index in range(len(batch))
+                    not mapping.get(str(index))
+                    for index in range(len(batch))
                 ):
-                    raise ValueError("Resposta Nemotron incompleta: faltam traduções.")
+                    token_limit = True
+                    raise ValueError("Resposta incompleta ou truncada.")
 
-                for index, (original, associated_records) in enumerate(batch):
-                    translated_text = mapping[str(index)]
-                    for item in associated_records:
+                for index, (original, associated) in enumerate(batch):
+                    translated = mapping[str(index)]
+
+                    for item in associated:
                         item["description_original"] = original
-                        item["description"] = translated_text
+                        item["description"] = translated
                         item["description_language"] = "pt-BR"
+                        item["description_translation_status"] = (
+                            "Traduzida — PT-BR"
+                        )
+
                 translated_count += len(batch)
-                print(f"[NEMOTRON] Lote {offset // 8 + 1}/{total_batches}: {len(batch)} descrições traduzidas.")
-                break
+                print(f"[NEMOTRON] {label}: {len(batch)} descrições traduzidas.")
+                return
+
             except urllib.error.HTTPError as exc:
-                details = exc.read().decode("utf-8", errors="replace")[:800]
-                last_error = RuntimeError(f"NVIDIA Nemotron HTTP {exc.code}: {details}")
-                retryable = exc.code in (408, 425, 429, 500, 502, 503, 504)
-                print(f"[NEMOTRON] lote {offset // 8 + 1}, tentativa {attempt + 1}/{RETRIES}: {last_error}")
-                if not retryable or attempt == RETRIES - 1:
-                    raise last_error from exc
-            except (urllib.error.URLError, TimeoutError, OSError, KeyError, IndexError,
-                    TypeError, ValueError, json.JSONDecodeError) as exc:
-                last_error = exc
-                print(f"[NEMOTRON] lote {offset // 8 + 1}, tentativa {attempt + 1}/{RETRIES}: {exc}")
-                if attempt == RETRIES - 1:
-                    raise RuntimeError(f"Falha na tradução Nemotron: {last_error}") from exc
-            time.sleep(3 * (2 ** attempt))
+                details = exc.read().decode(
+                    "utf-8", errors="replace"
+                )[:800]
 
-    print(f"[NEMOTRON] Descrições únicas traduzidas integralmente: {translated_count}")
+                last_error = f"HTTP {exc.code}: {details}"
+
+                token_limit = exc.code in (400, 413) and any(
+                    term in details.lower()
+                    for term in ("token", "context", "length", "too large", "maximum")
+                )
+
+                retryable = exc.code in (
+                    408, 425, 429, 500, 502, 503, 504
+                )
+
+                print(f"[NEMOTRON] {label}: {last_error}")
+
+                if not retryable:
+                    break
+
+            except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                last_error = str(exc)
+                print(f"[NEMOTRON] {label}: {last_error}")
+
+            except (
+                KeyError, IndexError, TypeError,
+                ValueError, json.JSONDecodeError
+            ) as exc:
+                last_error = str(exc)
+                print(f"[NEMOTRON] {label}: {last_error}")
+                break
+
+            if attempt < RETRIES - 1:
+                time.sleep(3 * (2 ** attempt))
+
+        # Reduz o lote pela metade em falhas de tamanho ou resposta incompleta.
+        if len(batch) > 1 and (token_limit or last_error):
+            midpoint = len(batch) // 2
+
+            print(
+                f"[NEMOTRON] Reduzindo {label}: "
+                f"{len(batch)} para {midpoint} + {len(batch) - midpoint}."
+            )
+
+            translate_batch(batch[:midpoint], f"{label}.a")
+            translate_batch(batch[midpoint:], f"{label}.b")
+        else:
+            mark_pending(batch, last_error)
+
+    unique_items = list(grouped.items())
+
+    for offset in range(0, len(unique_items), 8):
+        batch_number = offset // 8 + 1
+        translate_batch(
+            unique_items[offset:offset + 8],
+            f"lote {batch_number}"
+        )
+
+    print(
+        f"[NEMOTRON] Resultado: {translated_count} traduzidas; "
+        f"{pending_count} preservadas no original."
+    )
+
     return translated_count
-
 
 def format_published(value):
     parsed = parse_date(value)
@@ -621,6 +721,7 @@ def render_html(records, statuses, history_count, edition):
                 ("CVSS", item.get("cvss")), ("Severidade", item.get("severity")),
                 ("Produtos", item.get("products")), ("Versões", item.get("versions")),
                 ("Exploração ativa", item.get("exploited")), ("Descrição", item.get("description")),
+                ("Status da tradução", item.get("description_translation_status", "Não informado")),
                 ("Correção/mitigação", item.get("remediation")),
                 ("Ação recomendada", item.get("recommended_action")), ("Hunting", item.get("hunting")),
             ]
