@@ -1,15 +1,44 @@
 {
   "edition": "001-12-2026",
-  "generated_at": "2026-12-11T13:29:39.232014+00:00",
+  "generated_at": "2026-12-11T20:07:06.416162+00:00",
   "window_hours": 24,
   "history_retention_days": 365,
   "counts": {
     "P1": 0,
-    "P2": 4,
-    "P3": 7,
-    "P4": 30
+    "P2": 7,
+    "P3": 6,
+    "P4": 21
   },
   "items": [
+    {
+      "id": "CVE-2026-67532",
+      "cve": "CVE-2026-67532",
+      "title": "FrontMCP: Transparent JWT Issuer and Audience Validation Bypass in `@frontmcp/auth` and `@frontmcp/sdk`",
+      "description": "### Summary\n\n`verifyTransparentToken()` in `@frontmcp/auth` v1.4.0 extracts the `iss` claim from the unverified JWT payload and appends it to the issuer allowlist passed to `jose`'s `jwtVerify`. This makes the issuer check a tautology — a token's own claimed issuer is always accepted — allowing any token signed by a configured JWKS key to authenticate regardless of its actual issuer. Additionally, the `session:verify` flow in `@frontmcp/sdk` performs no `aud` claim validation after a successful transparent-mode verification, enabling cross-service token reuse. Both flaws are remotely exploitable by a low-privileged attacker and together allow complete authentication bypass on any MCP/HTTP route protected by transparent auth mode.\n\n### Details\n\n**Flaw 1 — Issuer validation bypass (`libs/auth/src/jwks/jwks.service.ts:112–118`)**\n\n`verifyTransparentToken()` decodes the JWT payload *before* any cryptographic verification and adds the decoded `iss` claim to the `issuer` array supplied to `jwtVerify`:\n\n```ts\n// libs/auth/src/jwks/jwks.service.ts:112-118\nconst draftPayload = decodeJwtPayloadSafe(token);\nconst JWKS = createLocalJWKSet(jwks);\nconst { payload, protectedHeader } = await jwtVerify(token, JWKS, {\n  issuer: [normalizeIssuer(p.issuerUrl)].concat(\n    (draftPayload?.['iss'] ? [draftPayload['iss']] : []) as string[],\n  ),\n});\n```\n\nBecause `token.iss` is always in the set `{configuredIssuer, token.iss}`, the issuer constraint is trivially satisfied for any token that passes signature verification. An attacker who holds a JWT signed by the JWKS key (e.g. a legitimate token issued to them by the same IdP for a different service) can set an arbitrary `iss` value and have it accepted by the victim service.\n\n**Flaw 2 — Missing audience validation (`libs/sdk/src/auth/flows/session.verify.flow.ts:414–443`)**\n\nAfter `verifyTransparentToken()` returns `ok: true`, the `session:verify` flow only checks the `scope` claim; the `aud` claim is never validated:\n\n```ts\n// libs/sdk/src/auth/flows/session.verify.flow.ts:414-443\nif (result.ok) {\n  this.state.set({ jwtPayload: result.payload });\n  // Check required scopes (RFC 6750 §3.1) ...\n  ...\n  return;\n}\n```\n\nThis means a legitimate token issued for service A (audience `https://service-a.example`) is accepted unchanged by service B.\n\n**Taint data-flow path:**\n\n1. `libs/sdk/src/scope/flows/http.request.flow.ts:209` — HTTP request enters auth gate via `scope.runFlow('session:verify', { request })`.\n2. `libs/sdk/src/auth/flows/session.verify.flow.ts:209` — attacker-controlled `Authorization` header is read.\n3. `libs/sdk/src/auth/flows/session.verify.flow.ts:225` — bearer token extracted.\n4. `libs/sdk/src/auth/flows/session.verify.flow.ts:392–403` — transparent-mode branch invokes `jwks.verifyTransparentToken()`.\n5. `libs/auth/src/jwks/jwks.service.ts:112–118` — payload `iss` added to issuer allowlist (**sink 1, issuer bypass**).\n6. `libs/sdk/src/auth/flows/session.verify.flow.ts:414–443` — scope checked, `aud` ignored (**sink 2, audience bypass**).\n7. `libs/sdk/src/auth/flows/session.verify.flow.ts:492–499` — `kind: 'authorized'` returned.\n\n**Recommended patch:**\n\nRemove the `draftPayload`-derived issuer from the allowlist and enforce audience validation in `session:verify`:\n\n```diff\n--- a/libs/auth/src/jwks/jwks.service.ts\n+++ b/libs/auth/src/jwks/jwks.service.ts\n-        const draftPayload = decodeJwtPayloadSafe(token);\n         const JWKS = createLocalJWKSet(jwks);\n         const { payload, protectedHeader } = await jwtVerify(token, JWKS, {\n-          issuer: [normalizeIssuer(p.issuerUrl)].concat(\n-            (draftPayload?.['iss'] ? [draftPayload['iss']] : []) as string[],\n-          ),\n+          issuer: normalizeIssuer(p.issuerUrl),\n         });\n```\n\n```diff\n--- a/libs/sdk/src/auth/flows/session.verify.flow.ts\n+++ b/libs/sdk/src/auth/flows/session.verify.flow.ts\n     if (result.ok) {\n       this.state.set({ jwtPayload: result.payload });\n+      const expectedAudience =\n+        (authOption",
+      "source": "GitHub Security Advisories",
+      "source_url": "https://github.com/advisories/GHSA-hvvp-67p3-j379",
+      "published": "2026-12-11T17:53:21+00:00",
+      "cvss": 8.1,
+      "severity": "HIGH",
+      "products": "Não informado na fonte",
+      "versions": "Consultar versões afetadas na fonte original",
+      "exploited": "Não confirmado",
+      "remediation": "Não informado na fonte",
+      "verification": "Registro obtido diretamente da fonte consultada",
+      "stack_match": [
+        "Docker"
+      ],
+      "priority": "P2",
+      "recommended_action": "Priorizar validação do produto/versão e correção conforme advisory do fabricante.",
+      "hunting": "Pesquisar CVE-2026-67532 em firewall, EDR, servidores e telemetria; correlacionar IPs, processos e contas.",
+      "ghsa": "GHSA-hvvp-67p3-j379",
+      "sources": [
+        "GitHub Security Advisories"
+      ],
+      "first_seen": "2026-12-11T20:07:06.416162+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
+      "status": "Novo"
+    },
     {
       "id": "CVE-2026-133289",
       "cve": "CVE-2026-133289",
@@ -35,10 +64,8 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
@@ -66,10 +93,8 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
@@ -97,10 +122,37 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
+      "status": "Novo"
+    },
+    {
+      "id": "CVE-2026-85998",
+      "cve": "CVE-2026-85998",
+      "title": "sdns: CD-bit query poisons shared cache - Bogus records served to validating (CD=0) clients",
+      "description": "### Summary\n\nA validating sdns instance (dnssec = \"on\") does not isolate the DNSSEC validation state of cached data across the CD (Checking Disabled) bit. A single query with CD=1 for a Bogus (validation-failing) name causes sdns to cache the unvalidated answer and then serve it as NOERROR to subsequent CD=0 queries — which, per DNSSEC, must receive SERVFAIL.\n\nThe effect is a DNSSEC downgrade / cache-poisoning primitive: on any resolver shared by more than one client, a client that sends CD=1 (or an attacker able to send queries to the resolver) can suppress DNSSEC validation for other clients who did not ask for it.\n\n### Affected version\n\n- Confirmed on sdns 1.7.2 (tested via the c1982/sdns:1.7.2 image).\n\n### PoC\n\nMinimal validating config sdns.conf:\n\n```\nbind = \":53\"\ndnssec = \"on\"\n# root trust anchors auto-bootstrap on first start\n```\n\nStart a fresh instance (cold cache):\n```\ndocker run --rm -d --name sdns \\\n-p 127.0.0.1:1053:53/udp -p 127.0.0.1:1053:53/tcp \\\n-v \"$PWD/sdns.conf:/sdns.conf:ro\" c1982/sdns:1.7.2\nsleep 6   # let trust anchors bootstrap\n```\n\nTest domain: dnssec-failed.org (Verisign's deliberately-Bogus DNSSEC test zone; brokendnssec.net reproduces identically).\n\nBaseline — cold cache, CD=0 (proves sdns validates):\n```\ndig @127.0.0.1 -p 1053 dnssec-failed.org A +noall +comment\n# → status: SERVFAIL      ✅ correctly rejects Bogus\n```\n\nPoisoning — fresh cold cache, CD=1 first, then CD=0:\n```\n# recreate the container to guarantee a cold cache, then:\ndig @127.0.0.1 -p 1053 dnssec-failed.org A +cd  +noall +comment   # attacker/opt-out query\n# → status: NOERROR       (expected: CD=1 suppresses SERVFAIL for THIS client)\n\ndig @127.0.0.1 -p 1053 dnssec-failed.org A       +noall +comment   # victim, validating\n# → status: NOERROR       ❌ BUG: must be SERVFAIL\n```\n\n## Expected vs actual\n\n| Query (same cold cache) | Expected | sdns 1.7.2 actual |\n|---|---|---|\n| CD=0, Bogus name | SERVFAIL | SERVFAIL ✅ |\n| CD=1, Bogus name (poison) | NOERROR (answer returned to this client) | NOERROR ✅ |\n| CD=0, Bogus name (victim, after CD=1) | **SERVFAIL** | **NOERROR** ❌ |\n\nThe victim's answer is served from cache (countdown TTL, no re-validation).\n\n## Comparison — Knot Resolver 6.4.0 (correct behavior)\n\nIdentical procedure, same test domains:\n\n| Query | Knot 6.4.0 |\n|---|---|\n| CD=1 (poison) | NOERROR (answer to the CD client) |\n| CD=0 (victim) | **SERVFAIL** ✅ |\n\n\nKnot validates regardless of CD, stores the Bogus verdict with the cache entry, returns the data only to the CD client, and still SERVFAILs validating clients. That's the target behavior.\n\n\n### Impact\n- Security impact: defeats DNSSEC validation for validating clients. A Bogus answer (e.g. forged/tampered records that fail validation) accepted via CD=1 becomes cached and is then handed to CD=0 clients as if valid.\n- Preconditions: the ability to send queries to the resolver (any client of a shared/open resolver), and a target name that is Bogus. No on-path position beyond being a client of the resolver is required.\n- Roughly High in shared-resolver deployments; I'd suggest something like CVSS:3.1 AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N (integrity of DNS answers for third-party clients), adjust to your model.",
+      "source": "GitHub Security Advisories",
+      "source_url": "https://github.com/advisories/GHSA-g5mh-6738-qgh9",
+      "published": "2026-12-11T17:58:38+00:00",
+      "cvss": 7.5,
+      "severity": "HIGH",
+      "products": "Não informado na fonte",
+      "versions": "Consultar versões afetadas na fonte original",
+      "exploited": "Não confirmado",
+      "remediation": "Não informado na fonte",
+      "verification": "Registro obtido diretamente da fonte consultada",
+      "stack_match": [
+        "Docker"
+      ],
+      "priority": "P2",
+      "recommended_action": "Priorizar validação do produto/versão e correção conforme advisory do fabricante.",
+      "hunting": "Pesquisar CVE-2026-85998 em firewall, EDR, servidores e telemetria; correlacionar IPs, processos e contas.",
+      "ghsa": "GHSA-g5mh-6738-qgh9",
+      "sources": [
+        "GitHub Security Advisories"
+      ],
+      "first_seen": "2026-12-11T20:07:06.416162+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
@@ -128,10 +180,37 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
+      "status": "Novo"
+    },
+    {
+      "id": "CVE-2026-85710",
+      "cve": "CVE-2026-85710",
+      "title": "middleware-if-unless: Route Cache Collision Enables Authentication Middleware Bypass",
+      "description": "### Summary\n\nThe `fastHashEndpoints()` function in `middleware-if-unless` v1.6.0 (`index.js:20–34`) computes router cache keys using only the endpoint array's length, first element, and last element. Two arrays that share the same length, first, and last endpoints but differ in any middle element produce an identical cache key. When a consuming application calls `auth.unless()` twice under the same factory instance with such colliding arrays, the second call retrieves the stale router built for the first call. In the `unless` mode this causes the middleware wrapper to invoke `next()` instead of the protected middleware for routes that should be guarded, achieving a full authentication bypass over the network without any credentials.\n\n### Details\n\n**Vulnerable function — `index.js:20–34`**\n\n```js\nfunction fastHashEndpoints (endpoints) {\n  if (!Array.isArray(endpoints) || endpoints.length === 0) return ''\n\n  let hash = endpoints.length.toString()\n  const first = endpoints[0]\n  const last = endpoints[endpoints.length - 1]\n\n  hash += '|' + (typeof first === 'string' ? first : (first.url || '') + (first.methods ? first.methods.join(',') : ''))\n  hash += '|' + (typeof last === 'string' ? last : (last.url || '') + (last.methods ? last.methods.join(',') : ''))\n\n  return hash\n}\n```\n\nThe function produces the string `\"3|/health|/status\"` for both `['/health', '/admin', '/status']` and `['/health', '/public', '/status']`, colliding on the middle element.\n\n**Cache lookup and stale router reuse — `index.js:91–92` and `index.js:112`**\n\n```js\nconst cacheKey = fastHashEndpoints(endpoints)\nrouter = cache.get(cacheKey)          // returns stale router on collision\n// ...\ncache.set(cacheKey, router)           // overwrites with stale value; second caller never builds its own router\n```\n\n**Route evaluation against the wrong router — `index.js:132`**\n\n```js\nshouldExecute = router.lookup(req, res)\n```\n\nWhen the cache key collides, `router` was built for the first endpoint array (which listed `/admin` as an exclusion). `router.lookup()` therefore returns a positive match for `GET /admin`, making `shouldExecute = true`.\n\n**Authentication middleware bypass — `index.js:137–141`**\n\n```js\nif ((isIff && shouldExecute) || (!isIff && !shouldExecute)) {\n  return middleware(req, res, next)\n}\nreturn next()     // <- reached for /admin in the second unless() context\n```\n\nBecause `!isIff` (unless mode) and `!shouldExecute` is `false` (stale match is true), the branch resolves to `next()`, skipping the authentication middleware entirely. An unauthenticated request to `/admin` returns HTTP 200 instead of 401.\n\n**Data flow summary**\n\n| Step | Location | Description |\n|------|----------|-------------|\n| 1 | `index.js:154–155` | `middleware.unless(options)` forwards route options into `exec()` |\n| 2 | `index.js:80` | `endpoints` is taken from caller-supplied options |\n| 3 | `index.js:20–33` | `fastHashEndpoints()` computes a collision-prone cache key |\n| 4 | `index.js:91–92` | `cache.get(cacheKey)` returns a stale router for the colliding key |\n| 5 | `index.js:132` | `router.lookup(req, res)` evaluates `req.url` against the wrong router |\n| 6 | `index.js:137–141` | Stale positive match causes `next()` instead of the protected middleware |\n\n### PoC\n\n**Prerequisites**\n\n- Docker installed on the host.\n- The repository cloned with the vulnerable `middleware-if-unless` v1.6.0 source in `repo/` relative to the project root.\n\n**Step 1 — Build the Docker image**\n\n```bash\ndocker build -f vuln-001/Dockerfile -t vuln001-middleware-if-unless .\n```\n\nThe `Dockerfile` uses `node:22-slim`, installs production dependencies from the repo, and starts `server.js`, which registers the following colliding unless calls:\n\n```js\n// server.js (inside the container)\n// Prime cache: hash key = \"3|/health|/status\"\nauth.unless(['/health', '/admin', '/status'])\n\n// Intended policy: only /health, /public, /status excluded from auth.\n// Same cache key — stale router (with /admin excluded) is returne",
+      "source": "GitHub Security Advisories",
+      "source_url": "https://github.com/advisories/GHSA-qh3v-q696-68m4",
+      "published": "2026-12-11T17:59:31+00:00",
+      "cvss": 7.4,
+      "severity": "HIGH",
+      "products": "Não informado na fonte",
+      "versions": "Consultar versões afetadas na fonte original",
+      "exploited": "Não confirmado",
+      "remediation": "Não informado na fonte",
+      "verification": "Registro obtido diretamente da fonte consultada",
+      "stack_match": [
+        "Docker"
+      ],
+      "priority": "P2",
+      "recommended_action": "Priorizar validação do produto/versão e correção conforme advisory do fabricante.",
+      "hunting": "Pesquisar CVE-2026-85710 em firewall, EDR, servidores e telemetria; correlacionar IPs, processos e contas.",
+      "ghsa": "GHSA-qh3v-q696-68m4",
+      "sources": [
+        "GitHub Security Advisories"
+      ],
+      "first_seen": "2026-12-11T20:07:06.416162+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
@@ -157,10 +236,8 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
@@ -186,44 +263,8 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-141126",
-      "cve": "CVE-2026-141126",
-      "title": "CVE-2026-141126",
-      "description": "In Eclipse Hono versions 2.0.0 through 2.7.0, the JDBC based Device Registry does not enforce authentication for its HTTP based Device Registry Management API even when authentication is required by configuration. The registry does not install an authentication handler for the management endpoint. A remote attacker with network access to the endpoint can invoke management operations without credentials, potentially reading, modifying, or deleting tenant, device registration, and credential data and disrupting device connectivity.",
-      "source": "NVD",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141126",
-      "published": "2026-12-10T14:18:21.037000+00:00",
-      "cvss": 9.5,
-      "severity": "CRITICAL",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões afetadas na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro obtido diretamente da fonte consultada",
-      "stack_match": [],
-      "priority": "P3",
-      "recommended_action": "Validar aplicabilidade, exposição e versões; programar correção conforme orientação oficial.",
-      "hunting": "Pesquisar CVE-2026-141126 em firewall, EDR, servidores e telemetria; correlacionar IPs, processos e contas.",
-      "references": [
-        "https://gitlab.eclipse.org/security/cve-assignment/-/work_items/674",
-        "https://gitlab.eclipse.org/security/vulnerability-reports/-/work_items/552"
-      ],
-      "nvd_status": "Received",
-      "last_modified": "2026-12-10T14:18:21.037",
-      "sources": [
-        "NVD"
-      ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
-      "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
@@ -251,10 +292,8 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
@@ -282,10 +321,8 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
@@ -313,41 +350,39 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
-      "id": "CVE-2026-133296",
-      "cve": "CVE-2026-133296",
-      "title": "Microsoft Security Advisory CVE-2026-133296 - ASP.NET Core Denial of Service Vulnerability",
-      "description": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components.\n\nKestrel request-body minimum data rate enforcement for HTTP/2 and HTTP/3 can be evaded by slow streams on a connection, allowing a denial of service.\n\n## Announcement\n\nAnnouncement for this issue can be found at https://github.com/dotnet/announcements/issues/540\n\n## CVSS Details\n\n- **Version:** 3.1\n- **Severity:** Low\n- **Score:** 3.7 (base score)\n- **Vector:** `CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L/E:U/RL:O/RC:C`\n- **Weakness:** CWE-400 (Uncontrolled Resource Consumption)\n\n## Affected Platforms\n\n- **Platforms:** Windows, Linux, macOS\n- **Architectures:** All\n\n## <a name=\"affected-packages\"></a>Affected Packages\n\nThe tables list affected version ranges and fixed package versions. Runtime and standalone deliveries are listed separately.\n\n### .NET 10.0 - affected runtime packages\n\nPackage | Affected version | Patched version\n--- | --- | ---\n[Microsoft.AspNetCore.App.Runtime.win-arm64](https://www.nuget.org/packages/Microsoft.AspNetCore.App.Runtime.win-arm64) | >= 10.0.0, <= 10.0.15 | 10.0.16\n[Microsoft.AspNetCore.App.Runtime.win-x64](https://www.nuget.org/packages/Microsoft.AspNetCore.App.Runtime.win-x64) | >= 10.0.0, <= 10.0.15 | 10.0.16\n[Microsoft.AspNetCore.App.Runtime.win-x86](https://www.nuget.org/packages/Microsoft.AspNetCore.App.Runtime.win-x86) | >= 10.0.0, <= 10.0.15 | 10.0.16\n[Microsoft.AspNetCore.App.Runtime.linux-arm](https://www.nuget.org/packages/Microsoft.AspNetCore.App.Runtime.linux-arm) | >= 10.0.0, <= 10.0.15 | 10.0.16\n[Microsoft.AspNetCore.App.Runtime.linux-arm64](https://www.nuget.org/packages/Microsoft.AspNetCore.App.Runtime.linux-arm64) | >= 10.0.0, <= 10.0.15 | 10.0.16\n[Microsoft.AspNetCore.App.Runtime.linux-musl-arm](https://www.nuget.org/packages/Microsoft.AspNetCore.App.Runtime.linux-musl-arm) | >= 10.0.0, <= 10.0.15 | 10.0.16\n[Microsoft.AspNetCore.App.Runtime.linux-musl-arm64](https://www.nuget.org/packages/Microsoft.AspNetCore.App.Runtime.linux-musl-arm64) | >= 10.0.0, <= 10.0.15 | 10.0.16\n[Microsoft.AspNetCore.App.Runtime.linux-musl-x64](https://www.nuget.org/packages/Microsoft.AspNetCore.App.Runtime.linux-musl-x64) | >= 10.0.0, <= 10.0.15 | 10.0.16\n[Microsoft.AspNetCore.App.Runtime.linux-x64](https://www.nuget.org/packages/Microsoft.AspNetCore.App.Runtime.linux-x64) | >= 10.0.0, <= 10.0.15 | 10.0.16\n[Microsoft.AspNetCore.App.Runtime.osx-arm64](https://www.nuget.org/packages/Microsoft.AspNetCore.App.Runtime.osx-arm64) | >= 10.0.0, <= 10.0.15 | 10.0.16\n[Microsoft.AspNetCore.App.Runtime.osx-x64](https://www.nuget.org/packages/Microsoft.AspNetCore.App.Runtime.osx-x64) | >= 10.0.0, <= 10.0.15 | 10.0.16\n\n### .NET 11.0 - affected runtime packages\n\nPackage | Affected version | Patched version\n--- | --- | ---\n[Microsoft.AspNetCore.App.Runtime.win-arm64](https://www.nuget.org/packages/Microsoft.AspNetCore.App.Runtime.win-arm64) | = 11.0.0 | 11.0.1\n[Microsoft.AspNetCore.App.Runtime.win-x64](https://www.nuget.org/packages/Microsoft.AspNetCore.App.Runtime.win-x64) | = 11.0.0 | 11.0.1\n[Microsoft.AspNetCore.App.Runtime.win-x86](https://www.nuget.org/packages/Microsoft.AspNetCore.App.Runtime.win-x86) | = 11.0.0 | 11.0.1\n[Microsoft.AspNetCore.App.Runtime.linux-arm](https://www.nuget.org/packages/Microsoft.AspNetCore.App.Runtime.linux-arm) | = 11.0.0 | 11.0.1\n[Microsoft.AspNetCore.App.Runtime.linux-arm64](https://www.nuget.org/packages/Microsoft.AspNetCore.App.Runtime.linux-arm64) | = 11.0.0 | 11.0.1\n[Microsoft.AspNetCore.App.Runtime.linux-musl-arm](https://www.nuget.org/packages/Microsoft.AspNetCore.App.Runtime.linux-musl-arm) | = 11.0.0 | 11.0.1\n[Microsoft.AspNetCore.App.Runtime.linux-musl-arm64](https://www.nuget.org/packages/Microsoft.AspNetCore.App.Runtime.linux-musl-arm64) | = 11.0.0 | 11.0.1\n[Microsoft.AspNetCore.App.Runtime.linux-musl-x64](https://www.nuget.org/packages/Microsoft.AspNetCore.Ap",
+      "id": "CVE-2026-85997",
+      "cve": "CVE-2026-85997",
+      "title": "sdns: Ghost-domain attack with prefetch after parent delegation withdrawal",
+      "description": "## Summary\n\nThere appears to be a ghost-domain behavior in SDNS when cache prefetch is enabled.\n\nIn a local Docker lab, after the parent zone had already withdrawn the delegation for `loop.ghostzone.` and was returning `NXDOMAIN` for descendants, SDNS still refreshed the former child-side `NS` RRset from the old child authoritative server and continued returning positive answers below the withdrawn child.\n\nThe key observation is that the refresh/prefetch path did not go back to the parent authority to confirm that `loop.ghostzone.` was still delegated. Instead, SDNS reused the cached nameserver information for `loop.ghostzone.` and sent the refresh query to the former child server.\n\nGenerative AI tools were used for lab automation and report drafting, but the behavior was manually verified in a Docker lab before writing this issue.\n\n## Tested version\n\n```text\nsdns v1.7.2\ngo version: go1.26.5\nplatform: linux/arm64\n```\n\nThe GitHub release/tag checked during the test was:\n\n```text\ntag: v1.7.2\ncommit: 5c33725d7cf8d01a30465fd0db63bf1dbba5f326\nrelease: https://github.com/semihalev/sdns/releases/tag/v1.7.2\n```\n\n## Preconditions and assumptions\n\nThis report is based on a controlled resolver lab, not an Internet-wide claim about all deployments.\n\nThe confirmed reproduction used these conditions:\n\n- SDNS is acting as a recursive resolver with caching enabled.\n- `prefetch` is enabled.\n- DNSSEC validation is disabled for the synthetic test namespace.\n- QNAME minimization is disabled in the lab (`qname_min_level = 0`).\n- The former child authoritative server remains reachable after the parent withdraws the delegation.\n- The former child can delay `NS` responses so that refresh timing crosses the prior lease boundary.\n- The lab uses synthetic root, parent, and child authorities inside one Docker network.\n\nThe attacker model in this lab is not spoofing-only. The attacker controls the former child authoritative server and can cause/observe recursive queries. The parent withdrawal behavior is simulated by the lab parent authority.\n\n## Impact\n\nThe impact is namespace inconsistency after delegation withdrawal:\n\n- The parent zone has withdrawn the child delegation.\n- The parent returns `NXDOMAIN` for names below the removed child.\n- SDNS continues to return positive answers below the removed child.\n- SDNS refreshes the old `loop.ghostzone. NS` RRset from the former child authority.\n\nIn the verified run:\n\n```json\n{\n  \"sdns_version\": \"sdns v1.7.2\\ngo version: go1.26.5\\nplatform: linux/arm64\",\n  \"prefetch_percent\": 25,\n  \"prefetch_metric_delta\": 2.0,\n  \"withdraw_after\": 5.0,\n  \"child_ns_ttl\": 12,\n  \"child_a_ttl\": 12,\n  \"refreshes\": 2,\n  \"ghost_events\": 1,\n  \"ghost_seen\": true,\n  \"parent_nxdomain_seen\": true,\n  \"first_ghost_at\": 24.673,\n  \"success\": true\n}\n```\n\nThis is not a resource-exhaustion report. The issue is stale continued resolution below a no-longer-delegated child zone.\n\n## Lab topology\n\nThe Docker lab has four containers on a private bridge network:\n\n```text\nroot     synthetic root authority              10.58.0.10:53\nparent   authority for ghostzone.              10.58.0.11:53\nchild    former child authority                10.58.0.12:53\nrepro    SDNS recursive resolver + test script 10.58.0.13:53\n```\n\nAuthoritative behavior:\n\n- The root delegates `ghostzone.` to `ns.ghostzone.` at `10.58.0.11`.\n- Before withdrawal, the parent delegates `loop.ghostzone.` to `ns.loop.ghostzone.` at `10.58.0.12` with TTL `4`.\n- After `WITHDRAW_AFTER=5.0` seconds, the parent returns `NXDOMAIN` for descendants below `loop.ghostzone.`.\n- The child continues to answer:\n  - `loop.ghostzone. NS` with TTL `12`\n  - `ns.loop.ghostzone. A` as `10.58.0.12`\n  - `www.loop.ghostzone. A` as `192.0.2.55` with TTL `12`\n- The child deliberately delays some `loop.ghostzone. NS` responses to make the prefetch/refresh race deterministic.\n\n## SDNS configuration used\n\nThe exact SDNS config generated by the harness was:\n\n```toml\nversion = \"1.7.0\"\ndirectory = \"/artifacts/sdns-run\"\n",
       "source": "GitHub Security Advisories",
-      "source_url": "https://github.com/advisories/GHSA-c5hg-8685-jpp7",
-      "published": "2026-12-10T19:15:05+00:00",
-      "cvss": 3.7,
-      "severity": "LOW",
+      "source_url": "https://github.com/advisories/GHSA-mqfw-f48p-2vc8",
+      "published": "2026-12-11T17:54:42+00:00",
+      "cvss": null,
+      "severity": "HIGH",
       "products": "Não informado na fonte",
       "versions": "Consultar versões afetadas na fonte original",
       "exploited": "Não confirmado",
       "remediation": "Não informado na fonte",
       "verification": "Registro obtido diretamente da fonte consultada",
       "stack_match": [
+        "Debian/Ubuntu",
+        "Docker",
         "Microsoft"
       ],
       "priority": "P3",
       "recommended_action": "Validar aplicabilidade, exposição e versões; programar correção conforme orientação oficial.",
-      "hunting": "Pesquisar CVE-2026-133296 em Windows Event Logs, Defender, AD e eventos PowerShell/autenticação.",
-      "ghsa": "GHSA-c5hg-8685-jpp7",
+      "hunting": "Pesquisar CVE-2026-85997 em Windows Event Logs, Defender, AD e eventos PowerShell/autenticação.",
+      "ghsa": "GHSA-mqfw-f48p-2vc8",
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
-      "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "first_seen": "2026-12-11T20:07:06.416162+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
@@ -373,81 +408,8 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-142340",
-      "cve": "CVE-2026-142340",
-      "title": "CVE-2026-142340",
-      "description": "InHand Networks IR302 prior to 3.5.120 and IR305 and IR315 prior to 1.0.130 contain an OS command injection vulnerability in the Portal configuration function that allows authenticated attackers with configuration privileges to execute arbitrary commands as root. Attackers can place $() command substitution in the portal_splash_url parameter, which passes the server-side text validation and is written unquoted into a shell configuration file that is sourced as root when the portal service restarts.",
-      "source": "NVD",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142340",
-      "published": "2026-12-10T14:18:21.180000+00:00",
-      "cvss": 8.6,
-      "severity": "HIGH",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões afetadas na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro obtido diretamente da fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e confirmar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-142340 em firewall, EDR, servidores e telemetria; correlacionar IPs, processos e contas.",
-      "references": [
-        "https://www.inhand.com/wp-content/uploads/2026/12/InHand-PSA-2026-12A_EN.pdf",
-        "https://www.vulncheck.com/advisories/inhand-networks-ir302-ir305-ir315-authenticated-command-injection-via-portal-splash-url"
-      ],
-      "nvd_status": "Received",
-      "last_modified": "2026-12-10T14:18:21.180",
-      "sources": [
-        "NVD"
-      ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
-      "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-143855",
-      "cve": "CVE-2026-143855",
-      "title": "CVE-2026-143855",
-      "description": "Inefficient Algorithmic Complexity vulnerability in dashbitco nimble_csv allows an attacker to exhaust CPU via a CSV row with many quoted fields.\n\nThe row parser that NimbleCSV.define/2 generates in lib/nimble_csv.ex appends each quoted field to the row under construction with ++, which copies the whole row every time. A row with K quoted fields therefore takes O(K²) time: a 240 KB row of 80,000 empty quoted fields takes about 15 seconds to parse, while the same number of unquoted fields takes milliseconds. parse_string/2, parse_stream/2 and parse_enumerable/2 share the row builder, and no option limits the number of fields per row or the line length.\n\nThis issue affects nimble_csv: from 0.1.0 before 1.3.1.",
-      "source": "NVD",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143855",
-      "published": "2026-12-10T14:18:21.407000+00:00",
-      "cvss": 8.2,
-      "severity": "HIGH",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões afetadas na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro obtido diretamente da fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e confirmar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-143855 em firewall, EDR, servidores e telemetria; correlacionar IPs, processos e contas.",
-      "references": [
-        "https://cna.erlef.org/cves/CVE-2026-143855.html",
-        "https://github.com/dashbitco/nimble_csv/commit/57f9346baa056dd43921c74eda23411d7068ab87",
-        "https://github.com/dashbitco/nimble_csv/commit/ab0392469a7018e02a8fd9284e3402b6f8269659",
-        "https://github.com/dashbitco/nimble_csv/security/advisories/GHSA-3v8g-8x3q-x59m",
-        "https://osv.dev/vulnerability/EEF-CVE-2026-143855"
-      ],
-      "nvd_status": "Received",
-      "last_modified": "2026-12-10T14:18:21.407",
-      "sources": [
-        "NVD"
-      ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
-      "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
@@ -473,10 +435,8 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
@@ -502,10 +462,8 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
@@ -531,10 +489,8 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
@@ -560,10 +516,8 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
@@ -589,10 +543,8 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
@@ -618,17 +570,15 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
       "id": "CVE-2026-63185",
       "cve": "CVE-2026-63185",
       "title": "Bracex: Denial of Service via Exponential-Time Backtracking on Unbalanced Braces",
-      "description": "### Summary\n\n`bracex` expands a brace pattern such as `a{1,2}b` into a list of strings (`['a1b', 'a2b']`). The library provides a `limit` option (default `1000`) that controls expansion, including the documented ability to disable it with `limit=0`.\n\nWhen the parser encounters a `{` that does not form a valid group, it rewinds and re-parses the remainder of the string from the next character. Each additional unmatched `{` doubles the work, so an input that is small relative to common request-size limits causes `bracex.expand` and `bracex.iexpand` to consume CPU time without bound (triggered by inputs of approximately 24 bytes).\n\nThe `limit` value does not prevent this behavior: the output is a single string, so the counter is not incremented during the failing re-parses, and no `limit` value (including `0`) constrains them.\n\nAll released versions up to and including 2.6 are affected. The issue appears to predate the `limit` feature (added in 2.0), and `limit` does not address it. Entry points are `bracex.expand`, `bracex.iexpand`, and the command line `python -m bracex`, which runs with `limit=0`.\n\n### Details\n\nThe library maintains an internal counter (`self.count`) and raises `ExpansionLimitException` when it exceeds `limit`. This counter is the sole mechanism bounding the work performed. It is not an accurate measure of the work a call will use, because it counts only produced output strings, not parse attempts.\n\nWhen the parser encounters a `{` that does not form a valid group, it rewinds and re-parses the remainder of the string from the next character:\n\nhttps://github.com/facelessuser/bracex/blob/6d109c55372f0d5086adb7cf84a951cc06391a69/bracex/__init__.py#L235-L238\n\nEach unmatched `{` triggers the same failing reparse, doubling the work for each additional `{`. For a run of N opening braces, the inner parse routine executes `2^(N-1)` times. The counter is not incremented during this work (the output is a single string), so no `limit` value constrains it. Tested calls:\n\n```python3\nbracex.expand('{' * 20)  # ca. 4 seconds\nbracex.expand('{' * 24)  # ca. 1 minute\nbracex.expand('{' * 40)  # does not return within practical time limits\n```\n\nOther inputs containing literals:\n\n- `'a' + '{'*18`\n- `'{a'*18` (`{a{a{a…`)\n- `'x{'*18+'y'`\n- `'{'*18 + '}'`\n\n### PoC\n\nHere is an attempted to provide unit tests for each aspect in a similar style to the repo's other tests. Every test asserts the secure behavior, so each one should fail on `bracex<=2.6` and pass once remediated. Hopefully, this will also be helpful to detect potential regressions in the future.\n\n```sh\npython -m venv .venv && .venv/bin/pip install \"bracex==2.6\" pytest\n.venv/bin/python -m pytest test_security.py -v\n```\n\n```python3\n# test_security.py\nimport bracex\n\n\ndef test_unbalanced_braces_parse_is_not_exponential():\n    \"\"\"\n    Parsing N unmatched '{' must not invoke the parser 2**(N-1) times.\n    A bounded parser is roughly linear in input length.\n    \"\"\"\n\n    EB = bracex.ExpandBrace\n    original = EB.get_sequence\n    calls = [0]\n\n    def counting(self, *args, **kwargs):\n        calls[0] += 1\n        return original(self, *args, **kwargs)\n\n    EB.get_sequence = counting\n    try:\n        n = 16\n        bracex.expand(\"{\" * n)\n        assert calls[0] < 100 * n, calls[0]  # 2**15 == 32768 on a vulnerable build\n    finally:\n        EB.get_sequence = original\n```\n\nOn `bracex==2.6` (CPython 3.14.6), the test fails: parsing `'{' * 16` invokes `get_sequence` 32767 times (roughly `2^(N-1)`), far above the linear bound.\n\n### Impact\n\nThe impact is denial of service. Confidentiality and integrity are not affected.\n\nSince `bracex` is a library, the issue affects any application that passes attacker-controlled input to `expand` or `iexpand`, including glob patterns (directly or via libraries built on `bracex`), file names, configuration values, and request fields. The payload mentioned in this report should fit into any common request size limit: a single ~30-byte request can pin a CPU",
+      "description": "### Summary\n\n`bracex` expands a brace pattern such as `a{1,2}b` into a list of strings (`['a1b', 'a2b']`). The library provides a `limit` option (default `1000`) that controls expansion, including the documented ability to disable it with `limit=0`.\n\nWhen the parser encounters a `{` that does not form a valid group, it rewinds and re-parses the remainder of the string from the next character. Each additional unmatched `{` doubles the work, so an input that is small relative to common request-size limits causes `bracex.expand` and `bracex.iexpand` to consume CPU time without bound (triggered by inputs of approximately 24 bytes).\n\nThe `limit` value does not prevent this behavior: the output is a single string, so the counter is not incremented during the failing re-parses, and no `limit` value (including `0`) constrains them.\n\nAll released versions up to and including 2.6 are affected. The issue appears to predate the `limit` feature (added in 2.0), and `limit` does not address it. Entry points are `bracex.expand`, `bracex.iexpand`, and the command line `python -m bracex`, which runs with `limit=0`.\n\n### Details\n\nThe library maintains an internal counter (`self.count`) and raises `ExpansionLimitException` when it exceeds `limit`. This counter is the sole mechanism bounding the work performed. It is not an accurate measure of the work a call will use, because it counts only produced output strings, not parse attempts.\n\nWhen the parser encounters a `{` that does not form a valid group, it rewinds and re-parses the remainder of the string from the next character:\n\nhttps://github.com/facelessuser/bracex/blob/6d109c55372f0d5086adb7cf84a951cc06391a69/bracex/__init__.py#L235-L238\n\nEach unmatched `{` triggers the same failing reparse, doubling the work for each additional `{`. For a run of N opening braces, the inner parse routine executes `2^(N-1)` times. The counter is not incremented during this work (the output is a single string), so no `limit` value constrains it. Tested calls:\n\n```python3\nbracex.expand('{' * 20)  # ca. 4 seconds\nbracex.expand('{' * 24)  # ca. 1 minute\nbracex.expand('{' * 40)  # does not return within practical time limits\n```\n\nOther inputs containing literals:\n\n- `'a' + '{'*18`\n- `'{a'*18` (`{a{a{a…`)\n- `'x{'*18+'y'`\n- `'{'*18 + '}'`\n\n### PoC\n\nHere is an attempted to provide unit tests for each aspect in a similar style to the repo's other tests. Every test asserts the secure behavior, so each one should fail on `bracex<=2.6` and pass once remediated. Hopefully, this will also be helpful to detect potential regressions in the future.\n\n```sh\npython -m venv .venv && .venv/bin/pip install \"bracex==2.6\" pytest\n.venv/bin/python -m pytest test_security.py -v\n```\n\n```python3\n# test_security.py\nimport bracex\n\n\ndef test_unbalanced_braces_parse_is_not_exponential():\n    \"\"\"\n    Parsing N unmatched '{' must not invoke the parser 2**(N-1) times.\n    A bounded parser is roughly linear in input length.\n    \"\"\"\n\n    EB = bracex.ExpandBrace\n    original = EB.get_sequence\n    calls = [0]\n\n    def counting(self, *args, **kwargs):\n        calls[0] += 1\n        return original(self, *args, **kwargs)\n\n    EB.get_sequence = counting\n    try:\n        n = 16\n        bracex.expand(\"{\" * n)\n        assert calls[0] < 100 * n, calls[0]  # 2**15 == 32768 on a vulnerable build\n    finally:\n        EB.get_sequence = original\n```\n\nOn `bracex==2.6` (CPython 3.14.6), the test fails: parsing `'{' * 16` invokes `get_sequence` 32767 times (roughly `2^(N-1)`), far above the linear bound.\n\n### Impact\n\nThe impact is denial of service. Confidentiality and integrity are not affected.\n\nSince `bracex` is a library, the issue affects any application that passes attacker-controlled input to `expand` or `iexpand`, including glob patterns (directly or via libraries built on `bracex`), file names, configuration values, and request fields. The payload mentioned in this report should fit into any common request size limit: a single ~30-byte request can pin a CPU ",
       "source": "GitHub Security Advisories",
       "source_url": "https://github.com/advisories/GHSA-f5rx-pv38-28f9",
       "published": "2026-12-11T00:33:22+00:00",
@@ -647,10 +597,8 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
@@ -676,10 +624,8 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
@@ -705,10 +651,8 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
@@ -734,76 +678,8 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-148588",
-      "cve": "CVE-2026-148588",
-      "title": "CVE-2026-148588",
-      "description": "When authorizing an OAuth app, users can select which organizers the app should have access to. This restriction was not properly respected in two places:\n\n\n\n  *  OAuth apps were able to use events from other organizers as a template for creating new events.\n\n  *  OAuth apps were able to see data from other organizers through shared gift cards and the owner_ticket relation.",
-      "source": "NVD",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148588",
-      "published": "2026-12-10T14:18:23.780000+00:00",
-      "cvss": 5.9,
-      "severity": "MEDIUM",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões afetadas na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro obtido diretamente da fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e confirmar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-148588 em firewall, EDR, servidores e telemetria; correlacionar IPs, processos e contas.",
-      "references": [
-        "https://pretix.eu/about/en/blog/20261210-release-2026-10-1/"
-      ],
-      "nvd_status": "Deferred",
-      "last_modified": "2026-12-10T14:18:23.877",
-      "sources": [
-        "NVD"
-      ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
-      "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-148590",
-      "cve": "CVE-2026-148590",
-      "title": "CVE-2026-148590",
-      "description": "OAuth access tokens minted from a user remained active even after that user is disabled.",
-      "source": "NVD",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148590",
-      "published": "2026-12-10T14:18:24.053000+00:00",
-      "cvss": 5.9,
-      "severity": "MEDIUM",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões afetadas na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro obtido diretamente da fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e confirmar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-148590 em firewall, EDR, servidores e telemetria; correlacionar IPs, processos e contas.",
-      "references": [
-        "https://pretix.eu/about/en/blog/20261210-release-2026-10-1/"
-      ],
-      "nvd_status": "Deferred",
-      "last_modified": "2026-12-10T14:18:24.150",
-      "sources": [
-        "NVD"
-      ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
-      "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
@@ -829,10 +705,8 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
@@ -858,43 +732,8 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-93632",
-      "cve": "CVE-2026-93632",
-      "title": "CVE-2026-93632",
-      "description": "An authenticated server-side request forgery vulnerability in the data-source testing functionality of Zimbra Collaboration Suite (ZCS) allows an ordinary user with account options enabled to probe otherwise unreachable services. TestDataSourceRequest accepts attacker-selected hosts and ports without restricting internal destinations. The CalDAV client also follows attacker-controlled absolute principal URLs and HTTP redirects without validating the new destination, exposing connection and HTTP-status information about loopback and private-network services. No victim interaction is required. ZCS 10.1.16 and 10.1.20 are affected.",
-      "source": "NVD",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-93632",
-      "published": "2026-12-10T14:18:25.117000+00:00",
-      "cvss": 5.0,
-      "severity": "MEDIUM",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões afetadas na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro obtido diretamente da fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e confirmar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-93632 em firewall, EDR, servidores e telemetria; correlacionar IPs, processos e contas.",
-      "references": [
-        "https://github.com/jburgess-r7/zimbra-vulnerability-tracker"
-      ],
-      "nvd_status": "Received",
-      "last_modified": "2026-12-10T14:18:25.117",
-      "sources": [
-        "NVD"
-      ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
-      "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
@@ -920,10 +759,8 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
@@ -949,17 +786,15 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
       "id": "CVE-2026-85989",
       "cve": "CVE-2026-85989",
       "title": "tinyhttp: Open Redirect via Backslash Preservation in @tinyhttp/res",
-      "description": "### Summary\n_A vulnerability exists in the `@tinyhttp/res` package where the `setLocationHeader` function fails to properly encode or reject backslash (`\\`) characters in the authority portion of a URL. This can lead to an Open Redirect when user-controlled input is passed to `res.redirect()` or `res.location()`._\n\nThis behavior is a discrepancy from Express.js v5, which mitigates this by using the `encodeurl` library to properly encode dangerous characters in the entire URL. Tinyhttp's custom implementation in `packages/res/src/headers.ts` explicitly allows backslashes in the regex match and only encodes the path portion, leaving the authority vulnerable.\n\n### Details\nAffected file(s): `packages/res/src/header.ts`\nFunction: `setLocationHeader`\nLine: 36 - 51\nRegex: schemeAndHostRegExp\n\nSnippet:\n```\nconst charsetRegExp = /;\\s*charset\\s*=/\nconst schemeAndHostRegExp = /^(?:[a-zA-Z][a-zA-Z0-9+.-]*:)?\\/\\/[^\\\\/?#]+/\n```\n\nAnalysis:\n`setLocationHeader` uses regex to match the scheme + host portion of the URL and only decodes the portion _**after**_ the match\n\nThe regex used in `schemeAndHostRegExp` is defined as:\n`/^(?:[a-zA-Z][a-zA-Z0-9+.-]*:)?\\/\\/[^\\\\/?#]+/`\n\nwhere the part `[^\\\\/?#]` _**explicitly allow backslashes**_ in the authority.\n\nwhen an URL like `http://evil.com\\@trusted.com` is processed the backslash is preserved in raw form in the HTTP `Location` header.\n\nwhile most modern browsers seems to handle this differently, there exists some unpredictable outcome especially from the legacy or older browser or parsing implementation that a backslash (`\\`) in the authority portion of an URL is treated the similarly to a forward slash (`/').\n\nas for the example `http://evil.com\\@trusted.com` some older browser or certain parsing implementation may interpret the authority as just `evil.com`, ignoring everything after the backslash,  or treating the entire segment `evil.com\\@trusted.com` as an userinfo. Either case, the redirect may land on `evil.com`.\n\n### PoC\n#### Prequisite (used during testing):\n- Node.js >= 16.10.0\n- `tsx` or `ts-node`\n\n#### PoC Server (server.ts)\n```\nimport { App } from '@tinyhttp/app'                                                                               \n                                                                                                                      \n    const app = new App()                                                                                             \n                                                                                                                      \n    app.get('/redirect', (req, res) => {                                                                              \n      const url = req.query.url as string                                                                             \n      if (!url) return res.status(400).send('Missing url')                                                            \n      res.redirect(url)                                                                                               \n    })                                                                                                                \n                                                                                                                      \n    app.get('/location', (req, res) => {                                                                              \n      const url = req.query.url as string                                                                             \n      if (!url) return res.status(400).send('Missing url')                                                            \n      res.location(url)                                                                                               \n      res.status(200).send(`Location header set`)                                                                     \n    })",
+      "description": "### Summary\n_A vulnerability exists in the `@tinyhttp/res` package where the `setLocationHeader` function fails to properly encode or reject backslash (`\\`) characters in the authority portion of a URL. This can lead to an Open Redirect when user-controlled input is passed to `res.redirect()` or `res.location()`._\n\nThis behavior is a discrepancy from Express.js v5, which mitigates this by using the `encodeurl` library to properly encode dangerous characters in the entire URL. Tinyhttp's custom implementation in `packages/res/src/headers.ts` explicitly allows backslashes in the regex match and only encodes the path portion, leaving the authority vulnerable.\n\n### Details\nAffected file(s): `packages/res/src/header.ts`\nFunction: `setLocationHeader`\nLine: 36 - 51\nRegex: schemeAndHostRegExp\n\nSnippet:\n```\nconst charsetRegExp = /;\\s*charset\\s*=/\nconst schemeAndHostRegExp = /^(?:[a-zA-Z][a-zA-Z0-9+.-]*:)?\\/\\/[^\\\\/?#]+/\n```\n\nAnalysis:\n`setLocationHeader` uses regex to match the scheme + host portion of the URL and only decodes the portion _**after**_ the match\n\nThe regex used in `schemeAndHostRegExp` is defined as:\n`/^(?:[a-zA-Z][a-zA-Z0-9+.-]*:)?\\/\\/[^\\\\/?#]+/`\n\nwhere the part `[^\\\\/?#]` _**explicitly allow backslashes**_ in the authority.\n\nwhen an URL like `http://evil.com\\@trusted.com` is processed the backslash is preserved in raw form in the HTTP `Location` header.\n\nwhile most modern browsers seems to handle this differently, there exists some unpredictable outcome especially from the legacy or older browser or parsing implementation that a backslash (`\\`) in the authority portion of an URL is treated the similarly to a forward slash (`/').\n\nas for the example `http://evil.com\\@trusted.com` some older browser or certain parsing implementation may interpret the authority as just `evil.com`, ignoring everything after the backslash,  or treating the entire segment `evil.com\\@trusted.com` as an userinfo. Either case, the redirect may land on `evil.com`.\n\n### PoC\n#### Prequisite (used during testing):\n- Node.js >= 16.10.0\n- `tsx` or `ts-node`\n\n#### PoC Server (server.ts)\n```\nimport { App } from '@tinyhttp/app'                                                                               \n                                                                                                                      \n    const app = new App()                                                                                             \n                                                                                                                      \n    app.get('/redirect', (req, res) => {                                                                              \n      const url = req.query.url as string                                                                             \n      if (!url) return res.status(400).send('Missing url')                                                            \n      res.redirect(url)                                                                                               \n    })                                                                                                                \n                                                                                                                      \n    app.get('/location', (req, res) => {                                                                              \n      const url = req.query.url as string                                                                             \n      if (!url) return res.status(400).send('Missing url')                                                            \n      res.location(url)                                                                                               \n      res.status(200).send(`Location header set`)                                                                     \n    })                                                                                                               ",
       "source": "GitHub Security Advisories",
       "source_url": "https://github.com/advisories/GHSA-8q4p-mhxr-fq83",
       "published": "2026-12-11T00:38:47+00:00",
@@ -978,181 +813,8 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-148668",
-      "cve": "CVE-2026-148668",
-      "title": "CVE-2026-148668",
-      "description": "When an OAuth app is authorized for read-only access, it was still able to see the initialization tokens of devices. This matches the behavior that was normal before the introduction of our new permission model in version 2026.3.0, but not the behavior of all other authentication channels where read-only access no longer grants access to these tokens.",
-      "source": "NVD",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148668",
-      "published": "2026-12-10T14:18:24.183000+00:00",
-      "cvss": 2.1,
-      "severity": "LOW",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões afetadas na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro obtido diretamente da fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e confirmar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-148668 em firewall, EDR, servidores e telemetria; correlacionar IPs, processos e contas.",
-      "references": [
-        "https://pretix.eu/about/en/blog/20261210-release-2026-10-1/"
-      ],
-      "nvd_status": "Deferred",
-      "last_modified": "2026-12-10T14:18:24.280",
-      "sources": [
-        "NVD"
-      ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
-      "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-131172",
-      "cve": "CVE-2026-131172",
-      "title": "CVE-2026-131172",
-      "description": "The team management interface in the backend allowed to request the removal of users from a team even if they were not a member of the team referencing the numerical ID of a user. This did not cause any changes to the team, but created a log record that includes the email address of the user. Theoretically, this would allow an attack to enumerate the email address of backend users.",
-      "source": "NVD",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131172",
-      "published": "2026-12-10T14:18:18.387000+00:00",
-      "cvss": 1.3,
-      "severity": "LOW",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões afetadas na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro obtido diretamente da fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e confirmar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-131172 em firewall, EDR, servidores e telemetria; correlacionar IPs, processos e contas.",
-      "references": [
-        "https://pretix.eu/about/en/blog/20261210-release-2026-10-1/"
-      ],
-      "nvd_status": "Deferred",
-      "last_modified": "2026-12-10T14:18:19.590",
-      "sources": [
-        "NVD"
-      ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
-      "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-148586",
-      "cve": "CVE-2026-148586",
-      "title": "CVE-2026-148586",
-      "description": "A feature in the backend allows to bulk-revert many selected check-ins. Before the action is completed, a preview is shown with the number of records that will be changed. The system did not correctly check permissions for this preview page, meaning a user with access to the event but without access to order data could gain access to the number of check-ins. Also through applying filters, this worked as an oracle to figure out whether e.g. a given name or email address matches any orders on the check-in list.",
-      "source": "NVD",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148586",
-      "published": "2026-12-10T14:18:23.643000+00:00",
-      "cvss": 1.2,
-      "severity": "LOW",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões afetadas na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro obtido diretamente da fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e confirmar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-148586 em firewall, EDR, servidores e telemetria; correlacionar IPs, processos e contas.",
-      "references": [
-        "https://pretix.eu/about/en/blog/20261210-release-2026-10-1/"
-      ],
-      "nvd_status": "Deferred",
-      "last_modified": "2026-12-10T14:18:23.740",
-      "sources": [
-        "NVD"
-      ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
-      "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-149304",
-      "cve": "CVE-2026-149304",
-      "title": "CVE-2026-149304",
-      "description": "A vulnerability was detected in Fangcun-AI SkillWard up to 7e406b78dcc18a1cb95cd6a616c3b9f5928d4345. Affected by this issue is the function _reconstruct_ast of the file skill-scanner/skill_scanner/core/analyzers/bytecode_analyzer.py of the component BytecodeAnalyzer. Performing a manipulation results in protection mechanism failure. Attacking locally is a requirement. The exploit is now public and may be used. This product follows a rolling release approach for continuous delivery, so version details for affected or updated releases are not provided.",
-      "source": "NVD",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149304",
-      "published": "2026-12-10T14:18:24.660000+00:00",
-      "cvss": 0.9,
-      "severity": "LOW",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões afetadas na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro obtido diretamente da fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e confirmar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-149304 em firewall, EDR, servidores e telemetria; correlacionar IPs, processos e contas.",
-      "references": [
-        "https://github.com/Fangcun-AI/SkillWard/",
-        "https://github.com/Fangcun-AI/SkillWard/issues/3",
-        "https://github.com/nedlir/skills-scanner-bypass",
-        "https://vuldb.com/cve/CVE-2026-149304",
-        "https://vuldb.com/submit/1110886",
-        "https://vuldb.com/vuln/455776",
-        "https://vuldb.com/vuln/455776/cti"
-      ],
-      "nvd_status": "Deferred",
-      "last_modified": "2026-12-10T14:18:25.023",
-      "sources": [
-        "NVD"
-      ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
-      "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
-      "status": "Novo"
-    },
-    {
-      "id": "CVE-2026-148589",
-      "cve": "CVE-2026-148589",
-      "title": "CVE-2026-148589",
-      "description": "When creating vouchers through the API, the system did not correctly verify that the selected date belongs to the correct event series. This could cause an attacker to gain access to meta data (name, date, location) of the referenced date.",
-      "source": "NVD",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148589",
-      "published": "2026-12-10T14:18:23.910000+00:00",
-      "cvss": 0.5,
-      "severity": "LOW",
-      "products": "Não informado na fonte",
-      "versions": "Consultar versões afetadas na fonte original",
-      "exploited": "Não confirmado",
-      "remediation": "Não informado na fonte",
-      "verification": "Registro obtido diretamente da fonte consultada",
-      "stack_match": [],
-      "priority": "P4",
-      "recommended_action": "Manter em acompanhamento e confirmar se o produto existe no ambiente.",
-      "hunting": "Pesquisar CVE-2026-148589 em firewall, EDR, servidores e telemetria; correlacionar IPs, processos e contas.",
-      "references": [
-        "https://pretix.eu/about/en/blog/20261210-release-2026-10-1/"
-      ],
-      "nvd_status": "Deferred",
-      "last_modified": "2026-12-10T14:18:24.013",
-      "sources": [
-        "NVD"
-      ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
-      "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
@@ -1178,10 +840,8 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
@@ -1207,10 +867,8 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
@@ -1236,10 +894,8 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     },
     {
@@ -1265,16 +921,41 @@
       "sources": [
         "GitHub Security Advisories"
       ],
-      "description_language": "original",
-      "description_translation_status": "Pendente — original preservado (HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'nvidia/nemotron-3-nano-30b-a3b' has reached its end of life on 2026-09-01T09:00:00Z and is no longer available.\"}\n)",
       "first_seen": "2026-12-11T13:29:39.232014+00:00",
-      "last_seen": "2026-12-11T13:29:39.232014+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
+      "status": "Novo"
+    },
+    {
+      "id": "CVE-2026-85991",
+      "cve": "CVE-2026-85991",
+      "title": "deja-vu: Agent config backups can expose credentials and crafted session IDs can alter resume commands",
+      "description": "## Summary\n\nTwo security weaknesses were found while reviewing deja-vu's trust boundaries around agent-config installation and session resume. Both are present in the current v0.12.0 release and in `main` at `0134378914a99f989f14ed8089fa88cc075e4663` (2026-07-18).\n\n1. `deja install` creates long-lived `.bak` copies of agent configuration files with mode `0644`, and creates new agent config files with mode `0644`. These files can contain API keys in existing `mcpServers.*.env` blocks, exposing credentials to other local users on multi-user systems.\n2. `deja resume` builds commands from session IDs read from transcript files or SQLite stores without validating the ID. A crafted ID can inject extra arguments into the harness under `--exec`, or shell syntax into the command printed for the user to paste.\n\n## Finding 1: owner-readable agent configs copied or created as `0644`\n\n**Affected code:** `cmd/deja/install.go`, functions `backupOnce` and `writeIfChanged`.\n\n`backupOnce` reads the existing config and writes `<path>.bak` with `os.WriteFile(..., 0o644)`. Agent configurations edited by deja include `~/.claude.json`, `~/.claude/settings.json`, `~/.cursor/mcp.json`, Gemini/Qwen settings, and Codex/Grok TOML. Users commonly place third-party MCP credentials in `mcpServers.*.env` within these files.\n\nOn a multi-user Unix host, running `deja install` therefore produces a world-readable, persistent copy of a possibly-`0600` credentials-bearing config. The backup can remain after credentials are rotated or removed from the live file. `writeIfChanged(..., 0o644)` also creates a new config as world-readable. Existing live files are not downgraded because `os.WriteFile` applies the supplied mode only when creating the file.\n\n### Reproduction\n\n```sh\nmkdir -p \"$HOME/.claude\"\nprintf '%s\\n' '{\"mcpServers\":{\"example\":{\"env\":{\"API_KEY\":\"example-secret-value\"}}}}' > \"$HOME/.claude.json\"\nchmod 600 \"$HOME/.claude.json\"\ndeja install claude-code\nstat -c '%a %n' \"$HOME/.claude.json\" \"$HOME/.claude.json.bak\"\n```\n\nOn affected Unix versions, the backup reports `644`; a newly created target config also starts at `644` (subject to umask).\n\n### Proposed remediation\n\n- Always create `.bak` snapshots at `0600`, even if the source was looser.\n- Create new agent configs at `0600`.\n- Preserve the current mode of existing live configs (the current `os.WriteFile` behavior already does this).\n\nPrepared commit: `fix(install): create configs and .bak backups owner-only`.\n\n## Finding 2: transcript-controlled session IDs alter resume commands\n\n**Affected code:** `cmd/deja/resume.go`, functions `resumeCommand`, `runResume`, and `formatResumeCommand`.\n\nSession IDs originate in transcript files and SQLite databases written by other harnesses. `resumeCommand` concatenates `s.ID` directly into command strings. The `--exec` path then parses the resulting string with `strings.Fields`, so an ID such as:\n\n```text\nabc --dangerously-skip-permissions\n```\n\nbecomes extra arguments to the harness process. In the non-exec path, the command is printed for copy/paste without quoting the ID, so an ID containing shell metacharacters such as `x; <command>` changes the pasted shell command. A leading-dash ID can also be parsed as a harness flag.\n\n### Preconditions and impact\n\nAn attacker must be able to influence a discovered local session store (for example, through another compromised/local process, a malicious harness data source, or poisoned session metadata), and the user must invoke `deja resume` for that record. Imported deja sync records are already refused by resume, which limits—but does not remove—the local-store attack surface.\n\nThe impact ranges from altering the security posture/options of the resumed harness to arbitrary command execution when a user pastes a generated command containing shell syntax.\n\n### Proposed remediation\n\nValidate session IDs before constructing any command. Every currently supported harness uses IDs compatible with:\n\n```regex\n^[A-Za-z0-9][A-Za-z0-9._-]",
+      "source": "GitHub Security Advisories",
+      "source_url": "https://github.com/advisories/GHSA-x885-hr98-9crg",
+      "published": "2026-12-11T17:49:50+00:00",
+      "cvss": null,
+      "severity": "MEDIUM",
+      "products": "Não informado na fonte",
+      "versions": "Consultar versões afetadas na fonte original",
+      "exploited": "Não confirmado",
+      "remediation": "Não informado na fonte",
+      "verification": "Registro obtido diretamente da fonte consultada",
+      "stack_match": [],
+      "priority": "P4",
+      "recommended_action": "Manter em acompanhamento e confirmar se o produto existe no ambiente.",
+      "hunting": "Pesquisar CVE-2026-85991 em firewall, EDR, servidores e telemetria; correlacionar IPs, processos e contas.",
+      "ghsa": "GHSA-x885-hr98-9crg",
+      "sources": [
+        "GitHub Security Advisories"
+      ],
+      "first_seen": "2026-12-11T20:07:06.416162+00:00",
+      "last_seen": "2026-12-11T20:07:06.416162+00:00",
       "status": "Novo"
     }
   ],
   "source_status": {
     "CISA KEV": "OK — 0 registros na janela de 24h",
-    "NVD": "OK — 11 registros via NVD Recent Feed",
-    "GitHub Security Advisories": "OK — 30 registros na janela de 24h"
+    "NVD": "OK — 0 registros via NVD Recent Feed",
+    "GitHub Security Advisories": "OK — 34 registros na janela de 24h"
   }
 }

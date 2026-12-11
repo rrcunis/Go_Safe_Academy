@@ -3,8 +3,8 @@
   "source": "CISA KEV",
   "catalog_version": "2026.12.10",
   "catalog_date_released": "2026-12-10T20:48:33.5411Z",
-  "last_checked_at": "2026-12-11T13:29:39.232014+00:00",
-  "last_successful_check_at": "2026-12-11T13:29:39.232014+00:00",
+  "last_checked_at": "2026-12-11T20:07:06.416162+00:00",
+  "last_successful_check_at": "2026-12-11T20:07:06.416162+00:00",
   "items": {
     "CVE-2026-136858": {
       "date_added": "2026-12-10",
