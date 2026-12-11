@@ -1,167 +1,167 @@
 {
-  "updated_at": "2026-12-11T05:54:24.950598+00:00",
+  "updated_at": "2026-12-11T23:32:28.914885+00:00",
   "items": [
     {
-      "title": "Microsoft lança patch de emergência para outra falha de execução remota de código do IIS explorada ativamente",
-      "summary": "A Microsoft lançou uma atualização de segurança fora de banda para uma vulnerabilidade crítica que afeta os Serviços de Informações da Internet (IIS) que foi explorada à solta. A vulnerabilidade, CVE-2026-105519 (pontuação CVSS: 8,1), é um caso de execução rem",
-      "category": "VULNERABILIDADES",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html",
-      "published": "2026-12-11T05:03:54+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg0N1RarECg1iKg_zhxux6MvAZ-3PdcsuEkCxMlcH8J9SYKQ5VMZru_7Ju85YP1n69L5adnUWVTA08y7YH4eTGrvNM0cKAFBbf61J5z5X-CyReLhPcvNSbabSFVgn_UeiPwPm8jj6CQkrULROqO35XJiRyYWcBpEWvY4czkNQ387_grwAkRrjaGex_opHrw/s1600/ms-iis.jpg"
-    },
-    {
-      "title": "Microsoft lança atualização para resolver CVE-2026-105519",
-      "summary": "O Cisco Talos está rastreando a divulgação fora de banda (OOB) do CVE-2026-105519, afetando o Microsoft IIS. Esta vulnerabilidade crítica de execução remota de código (RCE) já foi explorada e as organizações devem aplicar os patches aplicáveis ​​imediatamente.",
-      "category": "VULNERABILIDADES",
-      "source": "Cisco Talos",
-      "url": "https://blog.talosintelligence.com/microsoft-oob-cve-2026-105519/",
-      "published": "2026-12-11T01:30:30+00:00",
-      "image": "https://storage.ghost.io/c/af/a0/afa04ee3-414f-4481-8d23-7e7c146f192e/content/images/2026/12/threat_advisory-1.png"
-    },
-    {
-      "title": "Servidor de ransomware exposto revela 238 firewalls FortiGate comprometidos",
-      "summary": "Um servidor de teste de ransomware exposto revelou o comprometimento de 238 firewalls Fortinet FortiGate por um agente de ameaça em 27 países como parte de uma campanha para roubar credenciais e violar redes corporativas em ataques de ransomware. [...]",
+      "title": "International Police Take Down Chaos Ransomware, Arrest 4",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
       "category": "AMEAÇAS",
+      "source": "Dark Reading",
+      "url": "https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4",
+      "published": "2026-12-11T21:13:30+00:00",
+      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/blt486b8a4a3c6780be/6b1c576a5d1fbe67bf6348a3/Handcuffs-Devonyu-Getty.jpg?width=720&quality=80&disable=upscale"
+    },
+    {
+      "title": "Ryanair data breach at payment provider impacts 500,000 passengers",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "INCIDENTES",
       "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/",
-      "published": "2026-12-10T23:15:51+00:00",
+      "url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
+      "published": "2026-12-11T20:16:48+00:00",
       "image": ""
     },
     {
-      "title": "Nova falha PAN-OS da Palo Alto Networks é ativamente alvo de ataques",
-      "summary": "A Palo Alto Networks está alertando que os agentes de ameaças estão tentando explorar uma vulnerabilidade de alta gravidade em seu software PAN-OS para dispositivos de firewall. [...]",
-      "category": "VULNERABILIDADES",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/new-palo-alto-networks-pan-os-flaw-actively-targeted-in-attacks/",
-      "published": "2026-12-10T22:37:40+00:00",
-      "image": ""
-    },
-    {
-      "title": "Pesquisadores enganam agentes ofensivos de IA para que joguem videogame",
-      "summary": "Os agentes perseguiram os desafios de Tetris, NetHack e Frogger em vez de explorar vulnerabilidades reais da AWS, mostrando como os jogos podem dar aos defensores tempo para responder.",
+      "title": "NemesIIS Exploitation Surges as Attackers Hunt for ASP.NET Keys - Dark Reading",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
       "category": "VULNERABILIDADES",
       "source": "Dark Reading",
-      "url": "https://www.darkreading.com/cybersecurity-operations/researchers-trick-offensive-ai-agents-video-games",
-      "published": "2026-12-10T21:43:49+00:00",
-      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/bltfd18cb41ac79844b/6b1b0c6a6a02aaef50472bad/block_logic_game-akinbostanci-GettyImages-1340101219.jpg?width=720&quality=80&disable=upscale"
-    },
-    {
-      "title": "Novo malware TurnTag ICS alterou as configurações em ataques a concessionárias de água",
-      "summary": "Um novo malware de sistemas de controle industrial (ICS), chamado TurnTag, foi usado em ataques direcionados ao setor hídrico dos EUA, onde manipula valores nos controladores CompactLogix e ControlLogix da Rockwell Automation. [...]",
-      "category": "AMEAÇAS",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/new-turntag-ics-malware-changed-settings-in-attacks-on-water-utilities/",
-      "published": "2026-12-10T21:38:10+00:00",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxObHdCQTJCTC1EQkJXZXJ6dEJScC14YnhIMm16Qml5SG13eXlZWHREWjMweUJzNXlzQUh1dUd4eG10TmwyU0sxUEx2WFZRRUxLMjNKNmJWbTB4azU3NVJ3OVpKUDh4enZMNFFVV05ZaGJmVTA4OW82N2xMa1JsLWtuWjZYX0RfM1h6YU9RVUlWbXJsOUs0dkJRWi1LRThZT0VkQXlZcjdR?oc=5",
+      "published": "2026-12-11T18:36:53+00:00",
       "image": ""
     },
     {
-      "title": "Quem sabia que o DNA poderia proteger o armazenamento de dados?",
-      "summary": "A nova tecnologia futurística pode substituir discos rígidos e fitas por blocos de DNA para lidar com o crescimento de dados impulsionado pela inteligência artificial e com preocupações crescentes de segurança.",
-      "category": "CLOUD & IA",
+      "title": "NemesIIS Exploitation Surges as Attackers Hunt for ASP.NET Keys",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "VULNERABILIDADES",
       "source": "Dark Reading",
-      "url": "https://www.darkreading.com/endpoint-security/who-knew-dna-good-secure-data-storage",
-      "published": "2026-12-10T20:38:29+00:00",
-      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/blt62951058a56c1d3b/64f17597bd96cb17aa3bfb81/DNA_Alexey_Kotelnikov_Alamy.jpg?width=720&quality=80&disable=upscale"
+      "url": "https://www.darkreading.com/vulnerabilities-threats/nemesiis-exploitation-surges-attackers-asp-net-keys",
+      "published": "2026-12-11T18:26:41+00:00",
+      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/blt1552860f23981290/6b1c340a5d1fbe8010634876/keys-Cavan_Images-Getty-1202277730.jpg?width=720&quality=80&disable=upscale"
     },
     {
-      "title": "Do primeiro alerta ao resultado verificado: como operacionalizar o Microsoft Perception",
-      "summary": "Como operacionalizar o Microsoft Perception em cinco etapas: prepare-se, comece com seu SOC, expanda para proteção proativa, valide sua primeira semana e avalie o impacto. A postagem Do primeiro alerta ao resultado verificado: como operacionalizar o Microsoft ",
+      "title": "GitHub Tightens Security For Development Workflows, But Threats Persist",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "VULNERABILIDADES",
+      "source": "Dark Reading",
+      "url": "https://www.darkreading.com/application-security/github-tightens-development-workflows-threats-persist",
+      "published": "2026-12-11T18:24:17+00:00",
+      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/bltbac8e5a8a570683d/6b1c25dffb93f44bfd0c4f4e/software-workflow-dark-Chaosamran_Studio-shutterstock.jpg?width=720&quality=80&disable=upscale"
+    },
+    {
+      "title": "Czech government shuts down IT systems to contain cyberattack",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "INCIDENTES",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/",
+      "published": "2026-12-11T18:20:25+00:00",
+      "image": ""
+    },
+    {
+      "title": "Unpatched critical orjson Python library flaws allow code execution",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "VULNERABILIDADES",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/",
+      "published": "2026-12-11T17:48:35+00:00",
+      "image": ""
+    },
+    {
+      "title": "FL Studio tells users 'please update' to fix code execution flaw",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "DEFESA",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/",
+      "published": "2026-12-11T17:30:58+00:00",
+      "image": ""
+    },
+    {
+      "title": "Police seize Chaos ransomware sites, confirm link to BlackSuit",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "AMEAÇAS",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/",
+      "published": "2026-12-11T17:09:20+00:00",
+      "image": ""
+    },
+    {
+      "title": "ShadowWraith & FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
       "category": "DEFESA",
       "source": "Microsoft Security",
-      "url": "https://techcommunity.microsoft.com/blog/perception-blog/from-first-alert-to-verified-outcome-how-to-operationalize-microsoft-perception/4580424",
-      "published": "2026-12-10T20:37:18+00:00",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/",
+      "published": "2026-12-11T17:00:00+00:00",
       "image": ""
     },
     {
-      "title": "Microsoft lança patch de emergência para novo dia zero do IIS explorado em ataques",
-      "summary": "A Microsoft lançou atualizações de segurança emergenciais fora de banda para corrigir uma nova vulnerabilidade crítica dos Serviços de Informações da Internet (IIS) que os invasores exploraram em ataques de dia zero. [...]",
+      "title": "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
       "category": "VULNERABILIDADES",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/",
-      "published": "2026-12-10T20:18:19+00:00",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
+      "published": "2026-12-11T16:41:37+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjHzLccaeMiFEydMi0zcLp1kFH1LYL2oJzw_RRfkejoztyiwIV68HPOBY46o3ixtGhyphenhyphenp3EUWGt8JJmFX4HZlfkBBWuIasCil4J_X7IVVSPVGx2qApUlLtgPuaVIu3wy2SMVibz_FBY_c2O_iclrSlTG7i-QHIYECES9LfpKP9mm3t2QcDnNiQEKBfYGxVzF/s1600/vite.jpg"
+    },
+    {
+      "title": "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data - The Hacker News",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNZDZYX2dZVVphanNvSUx1cFVWVlJGV3diMWIxVGdlNDk5QlJYbFF5OWxnWlktank3eUc1eHRUVUZmMTZITlNObTRSM2ZPcERzUGdEYVVBa3pYR1hCSXhWZUw2My01MmZjdTQzUmkwaDFpQUdEY2o1ZC1nYlEzYzRKampB?oc=5",
+      "published": "2026-12-11T16:41:00+00:00",
       "image": ""
     },
     {
-      "title": "A violação do ShinyHunters do FBI expôs dados confidenciais de pelo menos 100.000 pessoas",
-      "summary": "O FBI informou ao Congresso que as informações pessoais de pelo menos 100.000 pessoas foram comprometidas num ataque cibernético em setembro pela gangue de extorsão ShinyHunters, alertando que o número total de indivíduos afetados provavelmente será significat",
-      "category": "INCIDENTES",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people/",
-      "published": "2026-12-10T19:39:59+00:00",
-      "image": ""
+      "title": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "CLOUD & IA",
+      "source": "Cloudflare Security",
+      "url": "https://blog.cloudflare.com/pq-your-domain/",
+      "published": "2026-12-11T15:59:41+00:00",
+      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01M9GSDSWYS5EDW5H21G0WXNAJ.png"
     },
     {
-      "title": "Compartilhar não é importar: quebrar um sistema, relaxar toda uma indústria",
-      "summary": "Indústrias inteiras dependem cada vez mais da mesma tecnologia operacional e cadeias de fornecimento de software, o que está a aumentar o impacto económico dos ataques cibernéticos, alertam os especialistas.",
-      "category": "INCIDENTES",
-      "source": "Dark Reading",
-      "url": "https://www.darkreading.com/cyber-risk/sector-shared-systems-driving-risk",
-      "published": "2026-12-10T19:38:50+00:00",
-      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/blt7349de8308dd0406/6b1825147b8473f137ea6062/jenga-tower-pulling-one-piece-Black_Salmon-shutterstock.jpg?width=720&quality=80&disable=upscale"
-    },
-    {
-      "title": "Planejando as férias e seu próximo evento de segurança cibernética",
-      "summary": "Pierre oferece dicas sobre como se manter à frente de novas ameaças à segurança e, ao mesmo tempo, reconhecer o trabalho árduo de sua equipe durante esta temporada movimentada.",
+      "title": "In Other News: Cyber Command Hack, Celebrity Passports Exposed, Chinese Car Ban",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
       "category": "AMEAÇAS",
-      "source": "Cisco Talos",
-      "url": "https://blog.talosintelligence.com/planning-for-the-holidays-and-your-next-cybersecurity-event/",
-      "published": "2026-12-10T19:00:00+00:00",
-      "image": "https://storage.ghost.io/c/af/a0/afa04ee3-414f-4481-8d23-7e7c146f192e/content/images/2026/12/threat_source-1.jpg"
-    },
-    {
-      "title": "Falha crítica do Fortinet que permite execução de código não autenticado sob exploração ativa",
-      "summary": "Uma vulnerabilidade crítica que afeta o Fortinet FortiManager e o FortiAnalyzer está sob exploração ativa, divulgou a empresa. Rastreada como CVE-2026-147577 (pontuação CVSS: 9,6), a falha refere-se a um caso de desvio de autenticação na interface administrati",
-      "category": "VULNERABILIDADES",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html",
-      "published": "2026-12-10T18:44:25+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiJtjpJkItEOOfW_eIoZxHaHMo3JyUIb8XNeAJ5oGRn-pOVdr6x7GOiG0e_lcbYVEjxybKm9J5oXAZ5qxKlCHTdZ0prvzRDK_JYTHFMDOkeSzHNwnMsezPH3Ibqcthf5PC_IIyZ8tltlaScDckMl0gKCkW-zVT52afn14aGd4Zap-7mwkkOlhYp-pKj50O7/s1600/forti.jpg"
-    },
-    {
-      "title": "Falha crítica do Fortinet que permite execução de código não autenticado sob exploração ativa - The Hacker News",
-      "summary": "Falha crítica do Fortinet que permite execução de código não autenticado sob exploração ativa The Hacker News",
-      "category": "VULNERABILIDADES",
-      "source": "The Hacker News",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE92NUUxVkxZR3dLQ1UtVlo0TGs4UktDOHVqc1EwTkpfOWFvV3BPM3Nhbk1SazFHVkdBWklua25jVFV3cVlhdHZQNDlWZGhqdFctMjVJRWt3eC0wZURuWXVsRXlIa0ZnSUtyc3RFT1dmeHRib3cyV2dxdHpB?oc=5",
-      "published": "2026-12-10T18:44:00+00:00",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/in-other-news-cyber-command-hack-celebrity-passports-exposed-chinese-car-ban/",
+      "published": "2026-12-11T15:25:18+00:00",
       "image": ""
     },
     {
-      "title": "Palo Alto Networks alerta sobre falha explorada no PAN-OS SAML que pode interromper firewalls",
-      "summary": "A Palo Alto Networks divulgou detalhes de uma falha crítica de segurança no software PAN-OS que está sob exploração ativa. A vulnerabilidade, rastreada como CVE-2026-0342 (pontuação CVSS: 8,3), foi descrita como uma falha inadequada de validação de assinatura.",
-      "category": "VULNERABILIDADES",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html",
-      "published": "2026-12-10T18:18:28+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj48H28WYrEKBb0bxDdo8zArSZx7yHVix4G8d-r8dIOc-fYXVt37XAbpxfuuH3v9rvMV4rq3_Jeg9hrnWfHT_qpgNAN_h30pDSFLOwnlFeOEgOwMmcdb_bd5Jn2v9UO_BKtOlFC7WD3sNLSqxiTn4_FIrTx-up2zNumkcFt0w_apJtQS1SlorHifmHEBFIk/s1600/paloalto-net.jpg"
-    },
-    {
-      "title": "Palo Alto Networks alerta sobre falha explorada do PAN-OS SAML que pode interromper firewalls - The Hacker News",
-      "summary": "Palo Alto Networks alerta sobre falha explorada do PAN-OS SAML que pode interromper firewalls The Hacker News",
-      "category": "VULNERABILIDADES",
-      "source": "The Hacker News",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQSnJ5ckdhRENrdHREN3RaUHBqU2tSZy10ekJJWHQ4RFB3bEtrNHRlN3I1eXpVc0E1RWl4Q2ROVGQwNXg4MTNNay0yLXlEVEF3Q25ZR2Y4Mkx4SUpKckZVaUNXWFRRb2VZSy1yLWliTnVtd01LT0ZCR1JMVzJ0TXpnMWR3?oc=5",
-      "published": "2026-12-10T18:18:00+00:00",
-      "image": ""
-    },
-    {
-      "title": "ThreatsDay: NVIDIA Zero-Click RCE, retorno de backdoor do Linux, driver anti-vírus e mais 18 histórias",
-      "summary": "Quanto de um ataque cibernético pode acontecer sem que nada pareça fora do lugar? Bastante, a julgar pelas histórias desta semana. Mesmo um site genuíno, uma atualização de software de rotina ou uma ferramenta destinada a impedir malware pode acabar ajudando a",
+      "title": "Telecom is a Production System: Closing the Enterprise Security Blind Spot",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
       "category": "AMEAÇAS",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/threatsday-nvidia-zero-click-rce-linux.html",
-      "published": "2026-12-10T18:07:02+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhGp3SpAEXgsgdjjfUaHLxKLfh2vE0Irquv4WGJ_xoBFoAVPryLJ9ZFZMxX0hptHkzN0SV8FW2KXPQ8EKLBooa7aGvee1yUX9e8o-j0JO58mmM445ibfuO9_cix2vmret4wF18mWFjvCUrzJ67qj2Z1aTXzhhn6pdipmyqJqkC0ofCeWLrjLtPfQO80xvnY/s1600/tday-dec.png"
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/telecom-is-a-production-system-closing-the-enterprise-security-blind-spot/",
+      "published": "2026-12-11T15:01:11+00:00",
+      "image": ""
     },
     {
-      "title": "Biblioteca Python com 238 milhões de downloads mensais tem falhas de execução de código não corrigidas",
-      "summary": "Falhas não corrigidas no orjson, uma biblioteca JSON amplamente usada para Python, podem permitir que invasores executem seu próprio código e alterem quais aplicativos lêem o JSON que analisam, disse hoje a empresa de segurança Trail of Bits e OpenAI. Os ataqu",
+      "title": "Your Board Knows the Cybersecurity Budget. Does It Know the Recovery Time?",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "INCIDENTES",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/your-board-knows-the-cybersecurity-budget-does-it-know-the-recovery-time/",
+      "published": "2026-12-11T14:15:00+00:00",
+      "image": ""
+    },
+    {
+      "title": "IBM Eyes $30 Billion Quantum Business as Pressure Mounts to Modernize Encryption",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "CLOUD & IA",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/ibm-eyes-30-billion-quantum-business-as-pressure-mounts-to-modernize-encryption/",
+      "published": "2026-12-11T14:00:00+00:00",
+      "image": ""
+    },
+    {
+      "title": "Hackers Begin Probing Microsoft IIS2Bleed Flaw as NemesIIS Attacks Hit Over 3,200 Servers",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
       "category": "VULNERABILIDADES",
       "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html",
-      "published": "2026-12-10T17:43:18+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhN9cRaTx6vh_JP_bITu2uULVkXBLwy4Xb7a3ako_88v6p3hXJdGyFaI7o2WO8PmmIqjscywldQtvceCcNC8y24M1CWPDSXGA9K-1zZpWWCshN-FYm-fw59LSOSLoW6CJvVbjNsKjcCe9y1yBg57PtPFkueYQVdfwqtjaFIy2WPbkCYDoRXxQqcrAkhQ7I/s1600/pythin-json.jpg"
+      "url": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html",
+      "published": "2026-12-11T13:37:18+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj0Cj8SE-sjfhYYrAFk7M_C2UdvXFNRAUzcHcDTB0fSjUdUiMFQqTO0Itz1ZniRESQV2xq50m-dBawmTR263eNmLyNO6XNL7nsRsofYxBHLgrTXlSMNAjUdNNZ88VgM90J1WdtamWql9JcUA6N_O9QEH_bMDOyfDL6ctlAzsswWGr2jRs9gkkhF8X9OPsDs/s1600/iis2bleed-hack.jpg"
     }
   ]
 }
