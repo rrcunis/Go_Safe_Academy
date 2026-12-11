@@ -36,20 +36,8 @@ jobs:
       - name: Validar sintaxe Python
         run: python -m py_compile update_vulnerabilities.py
 
-      - name: Validar Secret NVIDIA
+      - name: Coletar e gerar relatório
         env:
-          NVIDIA_NEMOTRON_API: ${{ secrets.NVIDIA_NEMOTRON_API }}
-        run: |
-          set -euo pipefail
-          if [[ -z "$NVIDIA_NEMOTRON_API" ]]; then
-            echo "::error::Secret NVIDIA_NEMOTRON_API não configurado."
-            exit 1
-          fi
-          echo "[OK] Secret NVIDIA disponível."
-
-      - name: Coletar, traduzir e gerar relatório
-        env:
-          NVIDIA_NEMOTRON_API: ${{ secrets.NVIDIA_NEMOTRON_API }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SEND_EMAIL: ${{ github.event_name == 'schedule' || inputs.send_email == true }}
         run: python update_vulnerabilities.py
