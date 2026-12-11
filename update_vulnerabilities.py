@@ -640,7 +640,7 @@ def translate_descriptions(records):
                 time.sleep(3 * (2 ** attempt))
 
         # Reduz o lote pela metade em falhas de tamanho ou resposta incompleta.
-        if len(batch) > 1 and (token_limit or last_error):
+        if len(batch) > 1 and token_limit:
             midpoint = len(batch) // 2
 
             print(
