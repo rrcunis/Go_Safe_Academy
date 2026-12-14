@@ -1,167 +1,167 @@
 {
-  "updated_at": "2026-12-13T21:37:20.650271+00:00",
+  "updated_at": "2026-12-14T14:06:40.640312+00:00",
   "items": [
     {
-      "title": "Hackers ligados à China usam iscas de inundação entre o Nepal e o Tibete em campanha de phishing direcionada a mais de 200 pessoas",
-      "summary": "Foi observado um ator ameaçador do nexo China aproveitando iscas relacionadas às inundações Nepal-Tibete de agosto de 2026 para atingir organizações tibetanas com o objetivo de entregar o implante Sliver. As campanhas direcionadas de spearphishing foram atribu",
-      "category": "AMEAÇAS",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html",
-      "published": "2026-12-13T06:14:43+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiPC6u4vOwsk9BhT2hvoh4709QHIc6_3io-JyRkAC2jgL2SgbXHGyzpOmmYV9e674P6GvMgKS5hY5bG3_j0TQkniuNxtSRUXvAMao0lLf_cYgRsVPU2Es62YgvqTdPO-F03UBXqmROOOHXo1XstJC5rznpR4U2B3Yg6gBGUWnJGakuu_8ExGgSOJczbMMdJ/s1600/chinese-nepal.jpg"
-    },
-    {
-      "title": "Hackers ligados à China usam iscas de inundação entre o Nepal e o Tibete em campanha de phishing direcionada a mais de 200 pessoas - The Hacker News",
-      "summary": "Hackers ligados à China usam iscas de inundação no Nepal e no Tibete em campanha de phishing direcionada a mais de 200 The Hacker News",
-      "category": "AMEAÇAS",
-      "source": "The Hacker News",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOZDNiMWN0b25RZXpydi11b2I5LWRBbjlCUnFTX3NpUjFqaDZFaEVQbVBIN2UtSTAzdXRhS1ZQSk42d0ExNWs5ZzBTRTgxNEtvc1pTbV9ocVBsVzA5cWlyRDBtNi1FbmxxX1ByY0stemg4WWhOel95U09HQUtMRFM1bg?oc=5",
-      "published": "2026-12-13T06:14:00+00:00",
-      "image": ""
-    },
-    {
-      "title": "A violação de dados do EVE Online expõe as identidades reais dos jogadores",
-      "summary": "A desenvolvedora islandesa de videogames Fenris Creations alerta que sofreu uma violação de dados que afetou os jogadores do EVE Online, permitindo que um agente de ameaça vincule seus personagens do jogo às suas identidades do mundo real. [...]",
-      "category": "AMEAÇAS",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
-      "published": "2026-12-12T17:50:56+00:00",
-      "image": ""
-    },
-    {
-      "title": "Ataques cibernéticos alimentados por IA podem ser interrompidos por Tetris, Breakout",
-      "summary": "Os agentes de IA que conduziam avaliações de segurança de um ambiente AWS foram desviados pelos videogames, gastando tempo e recursos significativos com eles em um experimento que tentava determinar se tais distrações poderiam retardar os ataques cibernéticos ",
-      "category": "INCIDENTES",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
-      "published": "2026-12-12T15:16:54+00:00",
-      "image": ""
-    },
-    {
-      "title": "Os aplicativos móveis estão na linha de frente do crime cibernético financeiro",
-      "summary": "A IA está ajudando os cibercriminosos a fazer engenharia reversa de aplicativos móveis em grande escala para descobrir credenciais, endpoints de API e oportunidades de fraude. Digital.ai examina a crescente ameaça às aplicações de serviços financeiros e por qu",
-      "category": "AMEAÇAS",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime/",
-      "published": "2026-12-12T14:10:19+00:00",
-      "image": ""
-    },
-    {
-      "title": "Ledger incentiva os usuários afetados a movimentar fundos, pois a assinatura de chaves privadas apresenta riscos de falhas em 8 aplicativos criptográficos",
-      "summary": "Uma falha nos dispositivos Ledger pode permitir que um invasor obtenha uma chave privada, uma vez que essa chave tenha assinado transações suficientes, disse ontem o fabricante da carteira de hardware. Afeta contas Taproot que enviaram bitcoin usando um aplica",
-      "category": "INCIDENTES",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html",
-      "published": "2026-12-12T11:48:35+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhB0c1n3jza7Gj12G5r3LvSPBre5oa2CVFKTGzkEe7tDQuS7UsL5MNZgBqtm8NO4sOHS2X7QEF-Qm7SxsLS3rnVnHaMKzKS48C5kWrVzbWetJiVyBmlIFJayWiK_VeaZphL7jfJ7UOKjRq3yg3WCiSqNaO8SZpqlAQZx9je-q9eD2BvfVhroKo8i7t3DB3o/s1600/leger.png"
-    },
-    {
-      "title": "HashiCorp confirma clientes afetados pela violação do HCP Terraform, pois o serviço permanece off-line",
-      "summary": "Uma violação do serviço HCP Terraform da HashiCorp afetou alguns clientes, disse ontem a empresa de propriedade da IBM. Ele os chamou de “pequeno subconjunto” e disse que lhes contou diretamente. HCP Terraform é o serviço Terraform hospedado pela empresa. Ele ",
-      "category": "INCIDENTES",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
-      "published": "2026-12-12T10:53:27+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjIWHRolW6VYP-ASE7_1pX5zTQyBV2aJUtmoYZudzBBODqG1Y9Bk53Z23jiwKmXiP9UN_Ax_Lj6Ip1268nELmrbKNtWurMzW-TDS97NdfVciOVgIMYvqeRBZM7h_WwUT-37iZr1d5Ewozw7zQqvUeGQUTKvfbZwmqPopbnog7m-RzCtJHLFVpQ2K-i-T3Y/s1600/hash-corp.jpg"
-    },
-    {
-      "title": "Hackers NemesIIS usam ARTEX AI para procurar chaves ASP.NET que possam preservar o acesso pós-patch",
-      "summary": "Os invasores que usaram a estrutura ARTEX AI procuraram chaves de máquina, credenciais de banco de dados e outros segredos em servidores que haviam invadido por meio da falha NemesIIS no ASP.NET clássico, disse a Microsoft na sexta-feira. Em um servidor, o pri",
+      "title": "Vulnerabilidade crítica do Vite explorada antes da publicação do CVE",
+      "summary": "Rastreada como CVE-2026-140097, a falha permite que invasores não autenticados realizem a execução remota de código. A postagem Vulnerabilidade crítica do Vite explorada antes da publicação do CVE apareceu pela primeira vez na SecurityWeek.",
       "category": "VULNERABILIDADES",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
-      "published": "2026-12-12T10:10:06+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiAszTB_IqzyfMVgHSOlR9ygU44T0cVQF1FfTxlisII3cdR5HBN9_Z5QY9FpRA5ZWKotKLXSbv4ewWiXE94ImiI6sTtQEfjCRtplDfMU8vNymWidJHN5xhD3lJe_DYQaDfd6i3PWbZNrAWr1AP128T_7aBoQNK8DuKN_MjgfQbsmdqKDlTjNGZc-VDEqGM/s1600/artex-iis.jpg"
-    },
-    {
-      "title": "A caça assistida por IA eleva os pagamentos de recompensas por bugs do GitHub para perto de US$ 1 milhão",
-      "summary": "A plataforma de hospedagem de código pagou mais de US$ 967.000 em recompensas por bugs desde o início do ano. A postagem Caça assistida por IA empurra pagamentos de recompensas por bugs do GitHub para perto de US$ 1 milhão apareceu pela primeira vez em Securit",
-      "category": "DEFESA",
       "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/ai-assisted-hunting-pushes-github-bug-bounty-payouts-near-1-million/",
-      "published": "2026-12-12T10:06:50+00:00",
+      "url": "https://www.securityweek.com/critical-vite-vulnerability-exploited-before-cve-publication/",
+      "published": "2026-12-14T13:30:05+00:00",
       "image": ""
     },
     {
-      "title": "Caça assistida por IA eleva pagamentos de recompensas por bugs do GitHub para perto de US$ 1 milhão - SecurityWeek",
-      "summary": "Caça assistida por IA eleva pagamentos de recompensas por bugs do GitHub para perto de US$ 1 milhão SecurityWeek",
+      "title": "Pesquisadores identificam a Kryptos Logic como fornecedora de dia zero usado em ataques de spyware Predator",
+      "summary": "Kryptos Logic, uma empresa de segurança dos EUA, forneceu as explorações de dia zero que o spyware Predator da Intellexa usou para invadir telefones de pelo menos 2021 a 2024, relataram hoje o Laboratório de Segurança da Amnistia Internacional e a redação inve",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html",
+      "published": "2026-12-14T13:16:33+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgS7yDrgXqeIu1V0SougaXbCEu7-4F2Qo0QGXsQNiUETWg-uBrfQoaGGdhHYBi6UMwTmryk6w-IyUIm3G31LWMSJrE-oWSFF4uzNAecFL_6ismQlrMNLm3qmJkgJET_8xzVJyKg68xhLySfhApCKcWGJvdJd4XqY6-aC1KawAri1JJhGfW5as3_KKZOqI8/s1600/iphone-hacking.jpg"
+    },
+    {
+      "title": "Lançamento oficial do servidor Zotero MCP sequestrado para entregar malware para Windows e macOS",
+      "summary": "Os atores da ameaça comprometeram o “zotero-mcp-server”, um pacote Python usado para conectar assistentes de inteligência artificial (IA) ao Zotero, para fornecer um carregador de malware direcionado aos sistemas Windows e macOS. \"Zotero-mcp-server\" é um pacot",
+      "category": "AMEAÇAS",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html",
+      "published": "2026-12-14T13:16:08+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgUQzeLXjj09vZGu-27pFPB8Epa2JaIeplYofMSTlQqVFEmmkC7h_KjMmqOIrl6rLF-qw-TEwKL__K-0eJJX79r3OyaiStqP3yecVlIeYbWDrhTVbcuWBt6VwFoTETmDhFF4jk1_tvKysEal9pSlKwjVhYnQjJMbStzV-BkyBvZSe_EJp1sd40ydiVmN8vi/s1600/zzz.jpg"
+    },
+    {
+      "title": "Microsoft: Windows Server 2016 chega ao fim do suporte no próximo mês",
+      "summary": "A Microsoft lembrou aos administradores que o Windows Server 2016 deixará de receber atualizações de segurança no próximo mês, quando atingir o fim do suporte. [...]",
       "category": "DEFESA",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-windows-server-2016-reaches-end-of-support-next-month/",
+      "published": "2026-12-14T12:53:26+00:00",
+      "image": ""
+    },
+    {
+      "title": "Administração da Previdência Social corta algumas conexões de computadores dos estados em meio a ataques cibernéticos",
+      "summary": "A decisão pode tornar mais difícil para algumas pessoas que estão desempregadas – especialmente aquelas que fazem novas reivindicações – obter benefícios. A postagem Administração da Previdência Social corta algumas conexões de computador dos estados em meio a",
+      "category": "INCIDENTES",
       "source": "SecurityWeek",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQeTRrVk1IQlh3T2dzRVNsRklreHlCRDd1RFhGdkF6ZU9QZlZJWlpmUkFvaHl6V1VjNVpRUFVGemQ0cWtqaHRPRTdmR1NneTZTWF9EbkYwcHFFYzQ1LWVWMmtQQTliX2g0cDJfbnRNZEhDakxXRUloQlhKd3hRb0t0OFFSbENWOW9XT3RFWEtEQjZqdWYzT0pPQm51QWQ2d9IBowFBVV95cUxPMXgzNkpHUktJaGRXZmlLdmp3MUt3T1Z5WENjOGtvTXlmMFcySDhaSUx2UV9GUGFEbGRNRGhGaklpTzQxb0NQLTdwV0MzNnhZek9xSXJLZ1hJX2ZUQ0hsOW16dTRBWGQzRzZESDBIMWVva04zZ1RSaU4zNHQtZDZHN1k0VXVLbEtSWjNKcEhwbmpaRENHbXNnWktLRm5JdlU5bk5R?oc=5",
-      "published": "2026-12-12T10:06:50+00:00",
+      "url": "https://www.securityweek.com/social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks/",
+      "published": "2026-12-14T12:53:15+00:00",
       "image": ""
     },
     {
-      "title": "Microsoft detalha ShadowWraith Windows Backdoor que compila e executa C# na memória",
-      "summary": "Atacantes suspeitos de pertencer ao grupo de espionagem russo Turla estão usando um backdoor do Windows chamado ShadowWraith, que compila e executa código-fonte C# enviado por seus operadores na memória de uma máquina infectada, disse a Microsoft ontem. Como o",
-      "category": "AMEAÇAS",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html",
-      "published": "2026-12-12T09:44:28+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPT7k8yS5OMgvCluVBPZJyngig97R_Z7IQBp7TV4i8pq1LoHTn9Sst6xjhFaZ8lqbCwiy8Ah3qoGB6RgSa-x1-clzr2LQXrRvuyBncnhVIGZ0d7aS0-oGKa3IVGI2zo4astoLdbOk1Zx7yaiwvm0gNmrZ7zG_ufNNT1HyhwNvRzAKBI29Y8UBOmruDiJA/s1600/windows-csharp.jpg"
+      "title": "A violação de dados da MedCom Solutions afeta 500.000 pessoas",
+      "summary": "Os hackers roubaram informações de pacientes de servidores da MedCom hospedados e gerenciados por um provedor de serviços terceirizado. A postagem Violação de dados da MedCom Solutions afeta 500.000 pessoas apareceu pela primeira vez na SecurityWeek.",
+      "category": "INCIDENTES",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/medcom-solutions-data-breach-affects-500000-people/",
+      "published": "2026-12-14T12:19:01+00:00",
+      "image": ""
     },
     {
-      "title": "Microsoft detalha ShadowWraith Windows Backdoor que compila e executa C# na memória – The Hacker News",
-      "summary": "Microsoft detalha ShadowWraith Windows Backdoor que compila e executa C# na memória The Hacker News",
+      "title": "Deloitte notifica funcionários dos EUA sobre violação de dados de folha de pagamento",
+      "summary": "Em setembro, um agente de ameaças acessou os registros da folha de pagamento da Deloitte, que contêm informações pessoais e financeiras dos funcionários. A postagem Deloitte notifica funcionários dos EUA sobre violação de dados de folha de pagamento apareceu p",
+      "category": "AMEAÇAS",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/deloitte-notifies-us-employees-of-payroll-data-breach/",
+      "published": "2026-12-14T12:06:52+00:00",
+      "image": ""
+    },
+    {
+      "title": "Microsoft diz que atualizações de segurança de dezembro podem falhar em alguns PCs",
+      "summary": "A Microsoft está investigando falhas na instalação da atualização de segurança de dezembro de 2026 que afetam os sistemas após a instalação das atualizações lançadas desde outubro. [...]",
       "category": "DEFESA",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-says-december-windows-updates-may-fail-on-some-pcs/",
+      "published": "2026-12-14T11:46:23+00:00",
+      "image": ""
+    },
+    {
+      "title": "Seu pipeline de CI/CD tem acesso de produção. Quem controla isso?",
+      "summary": "A segurança do pipeline de CI/CD requer controle de quem pode modificar fluxos de trabalho, quais trabalhos de sistemas de produção podem acessar e como as credenciais de implantação são usadas. Os fluxos de trabalho de CI/CD com acesso à produção devem ser go",
+      "category": "CLOUD & IA",
       "source": "The Hacker News",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNYzNUdlpmV3RBUVFpYUVkV1ZXTWlOaGt4ZG1QR3BGcXpVby1fejdfeVVoNXFXSndNV01rRjBPcnZ6OWJjc21zb0JJY0tYalUzVHlUakFoQ2hVMGpNdjBBd3lYVUloeS02Q0lBRnVhc1pVWW1FZWNwaS1DOWh4LWxMU3Nfaw?oc=5",
-      "published": "2026-12-12T09:44:00+00:00",
-      "image": ""
+      "url": "https://thehackernews.com/2026/12/your-cicd-pipeline-has-production.html",
+      "published": "2026-12-14T11:40:03+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiguFMsoD-KSk8Xr41SntD7YxvawSE1mQeJNb9VlMbRH_uJvYgt7LJr3SzpRpJ5Xu-rXFRYyMayWw47k-4KGATCiFvgHktPqqYciwyEci7YN8YvuLYbsDQpe2RiC7YwPPaaStZbvJzCK_KnAu488jI4i5vXJCc0L2ro_4ugaZFuWvxfPb1CcRYYY0Nh-SY/s1600/keeper-sec.jpg"
     },
     {
-      "title": "Além dos patches: protegendo sua empresa contra ataques habilitados por IA, como o ARTEX",
-      "summary": "Os invasores agora estão abusando de estruturas de testes de penetração baseadas em IA para acelerar ataques cibernéticos. ARTEX, uma estrutura de código aberto usada tanto por atores estatais quanto por cibercriminosos, pertence a uma categoria crescente cham",
+      "title": "Servidores do governo dos EUA invadidos por falha NemesIIS em ataques baseados em IA",
+      "summary": "Um ator de língua chinesa provavelmente aproveitou a Artex para plantar webshells quando grupos de ransomware começaram a explorar o NemesIIS. A postagem Servidores do governo dos EUA invadidos por falha NemesIIS em ataques baseados em IA apareceu pela primeir",
       "category": "VULNERABILIDADES",
-      "source": "Microsoft Security",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
-      "published": "2026-12-12T03:20:24+00:00",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/",
+      "published": "2026-12-14T11:03:06+00:00",
       "image": ""
     },
     {
-      "title": "Vulnerabilidades críticas do ASP.NET e IIS: exploração, mitigação e orientação da Microsoft",
-      "summary": "A Microsoft está rastreando a exploração ativa de CVE-2026-142748 (ASP.NET no .NET Framework) e CVE-2026-105519 (IIS). Saiba como funcionam os ataques e como corrigi-los, investigá-los e detectá-los com o Microsoft Defender. A postagem Vulnerabilidades crítica",
-      "category": "VULNERABILIDADES",
-      "source": "Microsoft Security",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
-      "published": "2026-12-11T21:40:18+00:00",
-      "image": ""
-    },
-    {
-      "title": "Polícia Internacional derruba Chaos Ransomware e prende 4",
-      "summary": "É a segunda queda do grupo em dois anos. Desta vez, as autoridades apreenderam menos dinheiro, mas conseguiram deter alguns membros.",
+      "title": "Malware encontrado em instaladores oficiais de clientes de e-mail Mailbird e atualizações no aplicativo para Windows",
+      "summary": "Alguns instaladores oficiais do Windows e atualizações no aplicativo do Mailbird Next, a versão reconstruída do cliente de e-mail Mailbird, foram modificados para incluir malware, disse a empresa no fim de semana. O malware permitiu que um invasor em potencial",
       "category": "AMEAÇAS",
-      "source": "Dark Reading",
-      "url": "https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4",
-      "published": "2026-12-11T21:13:30+00:00",
-      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/blt486b8a4a3c6780be/6b1c576a5d1fbe67bf6348a3/Handcuffs-Devonyu-Getty.jpg?width=720&quality=80&disable=upscale"
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html",
+      "published": "2026-12-14T10:59:08+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiyjufa4WH-gwZG87Nx0CJ_YmG5Bl46lkaI5zcJjhbr-0KbGKT38S4h4cHPw1YYPS3Koi9QUpLWViVaVhr_dhS5_v-UPTQYrpBe6-urLNhip6pY2PMNXpPtgfrb7e7TkY3cOuK6wYl6GMTOUjR1IjKe04m_UEvfxITL5SSIyQ6Ptcep1Ux44Y69PoOb6LU/s1600/mailbird.jpg"
     },
     {
-      "title": "Violação de dados da Ryanair em provedor de pagamento afeta 500 mil passageiros",
-      "summary": "A companhia aérea irlandesa Ryanair revelou que uma violação de dados no seu prestador de serviços de pagamento terceirizado, APEXX, expôs as informações pessoais de aproximadamente 500.000 passageiros. [...]",
+      "title": "Deloitte divulga violação de dados que afeta informações de folha de pagamento de funcionários",
+      "summary": "A gigante de contabilidade e consultoria Deloitte está notificando os funcionários que invasores acessaram seus registros de folha de pagamento e informações pessoais em setembro. [...]",
       "category": "INCIDENTES",
       "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
-      "published": "2026-12-11T20:16:48+00:00",
+      "url": "https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/",
+      "published": "2026-12-14T10:40:07+00:00",
       "image": ""
     },
     {
-      "title": "A exploração do NemesIIS surge à medida que invasores procuram chaves ASP.NET",
-      "summary": "A falha crítica que afeta o Microsoft Internet Information Services (IIS) foi explorada em vários milhares de ataques até agora, e a correção pode não ser suficiente para mitigar totalmente a ameaça.",
+      "title": "Etherscan afirma que invasores exploraram falhas do ASP.NET e do IIS para violar alguns servidores",
+      "summary": "O explorador de blockchain Ethereum e mecanismo de busca Etherscan divulgou na segunda-feira que alguns de seus servidores foram comprometidos pela exploração de duas falhas de segurança recentemente divulgadas no Microsoft ASP.NET e no Internet Information Se",
       "category": "VULNERABILIDADES",
-      "source": "Dark Reading",
-      "url": "https://www.darkreading.com/vulnerabilities-threats/nemesiis-exploitation-surges-attackers-asp-net-keys",
-      "published": "2026-12-11T18:26:41+00:00",
-      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/blt1552860f23981290/6b1c340a5d1fbe8010634876/keys-Cavan_Images-Getty-1202277730.jpg?width=720&quality=80&disable=upscale"
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
+      "published": "2026-12-14T10:03:00+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgw746_jxrU3OTbYNuxrqemhYbOjMzxtbmKby75sPivuICLfn147kfgPafLDZ37SitSqnZx1_01BvmbMTwjDdaOgWgz4HP8fNP-KHeE9VDpp0uKy-kdQiv8QMm92hxQMuS1rDN8uHLQtjTkqzesokCTsdOgBby2Buci4CheSQt4qp8CaTBE2HuD6ov6Kdje/s1600/etherscan.jpg"
     },
     {
-      "title": "GitHub reforça segurança para fluxos de trabalho de desenvolvimento, mas as ameaças persistem",
-      "summary": "O GitHub fecha uma lacuna frequentemente explorada no fluxo de trabalho para repositórios públicos de software, mas muitos ainda permanecem, dizem os especialistas.",
+      "title": "Etherscan afirma que invasores exploraram falhas do ASP.NET e do IIS para violar alguns servidores - The Hacker News",
+      "summary": "Etherscan afirma que invasores exploraram falhas do ASP.NET e IIS para violar alguns servidores The Hacker News",
       "category": "VULNERABILIDADES",
-      "source": "Dark Reading",
-      "url": "https://www.darkreading.com/application-security/github-tightens-development-workflows-threats-persist",
-      "published": "2026-12-11T18:24:17+00:00",
-      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/bltbac8e5a8a570683d/6b1c25dffb93f44bfd0c4f4e/software-workflow-dark-Chaosamran_Studio-shutterstock.jpg?width=720&quality=80&disable=upscale"
+      "source": "The Hacker News",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBfMG1iLURac1BOMGUzSWtPclNzbmtSdngzNzlUUWEtQTNOeWc1MXlkRW82bWlvd19BRzhWMGJ2SXpvXzBRTTV3cnBQQlJSTjlKYzNwamx2QVhNSVRlYmhlUzR2dHBmcW81R2t0bjI1U25zcGFfQ3l5RmY1ZEZWQQ?oc=5",
+      "published": "2026-12-14T10:03:00+00:00",
+      "image": ""
+    },
+    {
+      "title": "Trump ordena revisão federal da segurança cibernética enquanto ataques alimentados por IA atingem estados",
+      "summary": "O memorando de Trump orienta a sua administração a utilizar ferramentas avançadas de IA para reforçar a sua própria segurança cibernética. A postagem Trump ordena revisão federal da segurança cibernética enquanto ataques alimentados por IA atingem estados apar",
+      "category": "INCIDENTES",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/trump-orders-federal-cybersecurity-review-as-ai-fueled-attacks-hit-states/",
+      "published": "2026-12-14T09:26:25+00:00",
+      "image": ""
+    },
+    {
+      "title": "Cinco companhias aéreas europeias divulgam violações de dados de clientes",
+      "summary": "Só uma violação no fornecedor de pagamentos APEXX Global impactou mais de 575.000 clientes de três companhias aéreas europeias. A postagem Cinco companhias aéreas europeias divulgam violações de dados de clientes apareceu pela primeira vez na SecurityWeek.",
+      "category": "INCIDENTES",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/five-european-airlines-disclose-customer-data-breaches/",
+      "published": "2026-12-14T09:02:47+00:00",
+      "image": ""
+    },
+    {
+      "title": "Cinco companhias aéreas europeias divulgam violações de dados de clientes - SecurityWeek",
+      "summary": "Cinco companhias aéreas europeias divulgam violações de dados de clientes SecurityWeek",
+      "category": "INCIDENTES",
+      "source": "SecurityWeek",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOSDFELXV1UzQwVXNiQXhpa2d1Z0Y4ZTVWZ3JpblJ3cG9XOEhXbEVmaWNkVDlUNDkzTVB0V19vNW5rVmhoQVo5dGduLTVZYlc4N2tTekVWLWpLRENLcFJqRUw1N0lQRGlnSjRuVk5OQjMzTjg1d0RkUHVDdDVCdzJ2WUpjSUlPRGR5N3BVWdIBkgFBVV95cUxQYUVvWDd6djZmcThlbjJiZ0hGRTgtanctamdzaW9OVmhhQ1I1eEVFTGpOSVRyeTJCRFd0NTItbW0ycTNoRVY5RkphcFZ0eDR2NjlFdFhnM1NXN3FZZFRlaTluVlotZ19DVnJWZWl0SndFTFYzVlE2UlN0OEhNQVRZdnozSTV0SWRLUjZ6X0w0Qzk5QQ?oc=5",
+      "published": "2026-12-14T09:02:47+00:00",
+      "image": ""
+    },
+    {
+      "title": "Microsoft lança correção emergencial para problemas de Bluetooth do Windows",
+      "summary": "A Microsoft lançou atualizações de emergência para resolver um problema conhecido que causa problemas de chamadas com viva-voz Bluetooth após a instalação da atualização de segurança KB5135566 do Windows 11 deste mês. [...]",
+      "category": "DEFESA",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-emergency-fix-for-windows-bluetooth-issues/",
+      "published": "2026-12-14T08:44:29+00:00",
+      "image": ""
     }
   ]
 }
