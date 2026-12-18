@@ -1,6 +1,96 @@
 {
-  "updated_at": "2026-12-18T17:45:20.543215+00:00",
+  "updated_at": "2026-12-18T22:00:49.476138+00:00",
   "items": [
+    {
+      "title": "Hackers atingem duas empresas de energia polonesas e causam transtornos",
+      "summary": "Os governos alertam que grandes ataques a alvos de infra-estruturas críticas como o da Polónia se tornarão cada vez mais comuns na era da IA.",
+      "category": "INCIDENTES",
+      "source": "Dark Reading",
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/hackers-hit-2-polish-energy-companies-disruption",
+      "published": "2026-12-18T21:36:22+00:00",
+      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/bltf4b910c61c5a9c1b/6b2594d80de2d71fd94755cc/Orlen-tupungato-Getty.jpg?width=720&quality=80&disable=upscale"
+    },
+    {
+      "title": "FreshBooks coloca a plataforma de contabilidade offline após ameaça à segurança",
+      "summary": "A plataforma de contabilidade e faturamento baseada em nuvem FreshBooks desativou seus sistemas na quinta-feira após detectar uma ameaça à segurança, deixando os clientes incapazes de acessar suas contas por mais de 24 horas. [...]",
+      "category": "AMEAÇAS",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/",
+      "published": "2026-12-18T21:11:31+00:00",
+      "image": ""
+    },
+    {
+      "title": "Gigantes poloneses da energia atingidos por ataques cibernéticos que atrapalham as vendas dos postos de gasolina",
+      "summary": "Duas grandes empresas energéticas polacas, Orlen e Tauron, foram atingidas por ataques cibernéticos que interromperam as operações e podem ter comprometido dados. [...]",
+      "category": "INCIDENTES",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
+      "published": "2026-12-18T20:12:09+00:00",
+      "image": ""
+    },
+    {
+      "title": "Ataque de canal lateral pode vazar dados do cofre 1Password para qualquer site",
+      "summary": "Uma vulnerabilidade na extensão do navegador 1Password, em sua configuração padrão, pode vazar endereços de e-mail, nomes de usuários e dados de cartão de crédito para qualquer site que os usuários visitem com seu cofre de senhas desbloqueado. [...]",
+      "category": "VULNERABILIDADES",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
+      "published": "2026-12-18T19:54:51+00:00",
+      "image": ""
+    },
+    {
+      "title": "Falhas de dispositivos Cisco e Barracuda Edge de gravidade máxima sob ataque",
+      "summary": "As organizações precisam corrigir ou substituir seus dispositivos de borda rapidamente para se protegerem contra a exploração dos bugs, agora listados no catálogo de Vulnerabilidades Conhecidas Exploradas da CISA.",
+      "category": "VULNERABILIDADES",
+      "source": "Dark Reading",
+      "url": "https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack",
+      "published": "2026-12-18T18:38:26+00:00",
+      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/bltf5004f9252f1e292/6b256e54f200c919803a77de/peeking_over_the_edge_of_a_cliff-DNY59-GettyImages-158759380.jpg?width=720&quality=80&disable=upscale"
+    },
+    {
+      "title": "Novo backdoor SUOMIRAT baseado em ferrugem com recursos de worming implantados por meio de ataques ClickFix",
+      "summary": "As iscas de engenharia social ClickFix servidas em sites WordPress comprometidos e entregues por meio do sistema de distribuição de tráfego (TDS) KongTuke estão sendo usadas para implantar um novo backdoor baseado em Rust chamado SUOMIRAT. “SUOMIRAT é entregue",
+      "category": "INCIDENTES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html",
+      "published": "2026-12-18T17:45:31+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgP4onPvPKbVn75Lyv9xAyoRqoyUyKE6xdLH4Lx0iK6JUzKbQPzZ78oueCtxMJ2yvlyy842D908kIuE0rPmD2SLaE4DLKkDtTWvNLGVSG9Z_zhkX5teQq100RGlgnRjejw8CHCTu77ja7PLtURU3ITWdV8_GxLNxsngiyY4NwxPOkm8F5IaO4c0Ijms2-9e/s1600/click.jpg"
+    },
+    {
+      "title": "Novo backdoor SUOMIRAT baseado em ferrugem com recursos de worming implantados por meio de ataques ClickFix - The Hacker News",
+      "summary": "Novo backdoor SUOMIRAT baseado em ferrugem com recursos de worming implantados por meio de ataques ClickFix The Hacker News",
+      "category": "INCIDENTES",
+      "source": "The Hacker News",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPRHVDdGxOQVZIUzlvZW0xS21ZMXFzYWZNMlpSbUJqb1lJdThjUWtrMHl3NFY4RUVwWWlaeG5OS0c1QnFoeHdIdVZ0cEc5aGw0c2FRUk9QLWRIWHUtVkNqT28yQUMxdjVVcm1OVFFmSDM5RkpSTmhsNS0teGRxV0NRRFBn?oc=5",
+      "published": "2026-12-18T17:45:00+00:00",
+      "image": ""
+    },
+    {
+      "title": "Hackers exploram oito falhas do Mitel MiCollab e MiVoice, incluindo bugs críticos de RCE",
+      "summary": "A Mitel confirmou na quinta-feira que os agentes de ameaças estão explorando oito vulnerabilidades no MiCollab e no MiVoice Business Solution Virtual Instance (MiVB SVI), dias depois de lançar um script de proteção atualizado para ajudar os clientes a mitigar ",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+      "published": "2026-12-18T17:44:35+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj1wku4uNlSdnjq802iR4T3QdaAru5PmduLCEgUYmxhhNXPIV-NMkn_loBn6_eCiBoBNgHJDEpZBBZTE7q80-bb9FnS2lrmR4OWvqwlbsPby4TwSbrDh03uUB20H7Y0nnktCnF0qSkGb1-DKh6rElIK4lEBAsXfrbYjjPQcgRwvPiQ0S_IYrY84h875t1mG/s1600/colab.jpg"
+    },
+    {
+      "title": "Acelerando a transição para uma criptografia mais forte",
+      "summary": "A mudança para a criptografia pós-quântica será uma das transições de segurança mais importantes que nossa indústria já enfrentou. A postagem Acelerando a transição para uma criptografia mais forte apareceu pela primeira vez no Blog de segurança da Microsoft.",
+      "category": "DEFESA",
+      "source": "Microsoft Security",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
+      "published": "2026-12-18T17:00:00+00:00",
+      "image": ""
+    },
+    {
+      "title": "MDASH ajuda equipes a fortalecer a criptografia no código-fonte",
+      "summary": "A nova detecção criptográfica no MDASH ajuda as equipes a fortalecer a criptografia no código-fonte, compreender o impacto na segurança e planejar a transição para a criptografia pós-quântica. A postagem MDASH ajuda equipes a fortalecer a criptografia no códig",
+      "category": "DEFESA",
+      "source": "Microsoft Security",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/",
+      "published": "2026-12-18T17:00:00+00:00",
+      "image": ""
+    },
     {
       "title": "Chatbots são sua linha de frente e seu maior risco",
       "summary": "Os chatbots de IA podem violar as políticas da empresa, divulgar informações confidenciais e criar riscos regulatórios, mesmo quando interagem com usuários bem-intencionados. Anaconda explica por que as organizações precisam de testes de segurança automatizado",
@@ -21,7 +111,7 @@
     },
     {
       "title": "Entrevista de emprego falsa levou à violação de dados do 1Password",
-      "summary": "Um agente de ameaça teve como alvo um desenvolvedor 1Password, roubou seu token GitHub CLI OAuth e o usou para baixar dados e enviar código malicioso. A postagem Entrevista de trabalho falsa levou à violação de dados do 1Password apareceu pela primeira vez na ",
+      "summary": "Um agente de ameaça teve como alvo um desenvolvedor 1Password, roubou seu token GitHub CLI OAuth e o usou para baixar dados e enviar código malicioso. A postagem Entrevista de trabalho falsa levou à violação de dados do 1Password apareceu pela primeira vez em ",
       "category": "AMEAÇAS",
       "source": "SecurityWeek",
       "url": "https://www.securityweek.com/fake-job-interview-led-to-1password-data-breach/",
@@ -29,7 +119,7 @@
       "image": ""
     },
     {
-      "title": "Em meio ao aumento dos ataques, as pequenas empresas precisam de mais apoio governamental",
+      "title": "Em meio a ataques crescentes, as pequenas empresas precisam de mais apoio governamental",
       "summary": "O Grupo de Trabalho do G7 sobre Segurança Cibernética afirma que os ataques às pequenas e médias empresas (PME) colocam em risco as cadeias de abastecimento e a grande economia.",
       "category": "INCIDENTES",
       "source": "Dark Reading",
@@ -72,96 +162,6 @@
       "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
       "published": "2026-12-18T12:02:23+00:00",
       "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEidM1EXEroggAfv5qoMRqakyPzZAs6SxlWH9R90GIgFJ76QtEuDE_d0N96THDM7BLcrSyidjVPPPLiRNY2BQXStmzeoKrbQD1gh71tNihQRCXDhtqfRDNVAVCllcTRoZwxO33IR1TDr42PbAsgjoY6mQF8fHZAgWTMxAbgOINNW-Z-Je6o8nyV0UeWHMLw/s1600/litellm.jpg"
-    },
-    {
-      "title": "Vulnerabilidade crítica de identidade de Ping explorada em ataques",
-      "summary": "Uma vulnerabilidade de validação inadequada em instalações PingAM auto-hospedadas e não protegidas pode permitir que invasores obtenham acesso elevado. A postagem Vulnerabilidade crítica de identidade de Ping explorada em ataques apareceu pela primeira vez em ",
-      "category": "VULNERABILIDADES",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/critical-ping-identity-vulnerability-exploited-in-attacks/",
-      "published": "2026-12-18T11:41:57+00:00",
-      "image": ""
-    },
-    {
-      "title": "Supostos hackers iranianos usam sites falsos do Atlantic Council e da CBS News para fornecer backdoors",
-      "summary": "Uma suposta campanha de espionagem cibernética iraniana aproveitou páginas falsas do Atlantic Council e da CBS News para hospedar backdoors do macOS e do Windows, de acordo com novas descobertas de Iru. Avalia-se que o objetivo da campanha é atingir bolsistas ",
-      "category": "DEFESA",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html",
-      "published": "2026-12-18T11:37:38+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEinzBV77rVm5FkwzWPCOi231Khmdi__H6VAY5B0My_U4sWQwKKplS_HZf21xohji32tZbQBv04S1m111iKUjeu9yXjnviAJqVnBpCA-o_QB7SHHD59AM0fsJ4AOBOZQ2M3ihQsn6Y0LCC-NYSbIqcsZ_TBRxEKg8sxu03zwc_QtjGZicTZho-E0Ri8FCQDf/s1600/iran-cbc.jpg"
-    },
-    {
-      "title": "Supostos hackers iranianos usam sites falsos do Atlantic Council e da CBS News para fornecer backdoors - The Hacker News",
-      "summary": "Supostos hackers iranianos usam sites falsos do Atlantic Council e da CBS News para fornecer backdoors The Hacker News",
-      "category": "DEFESA",
-      "source": "The Hacker News",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE95MG5YRWZvVGNKYnFaMGc3WU4tbmpwLWRlaWJVNGxDbzRLalBpMW5GcWxrU3RMYUdyNGxrazRhTHBBNkNXY1d5YlRmMFVldUxOcDNPNVFsRXBDQkJORUtvWFB1akU2ZkRzYmYzdndneWR0Uks0eU9OaWxHRXhHZw?oc=5",
-      "published": "2026-12-18T11:37:00+00:00",
-      "image": ""
-    },
-    {
-      "title": "Como provar que suas proteções de IA impedem ataques reais",
-      "summary": "As equipes de segurança testam seus firewalls, sistemas EDR e gateways de e-mail de acordo com um cronograma, porque a experiência lhes ensinou que um controle configurado não é necessariamente eficaz. Os controles em torno dos aplicativos de IA ainda não prog",
-      "category": "INCIDENTES",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/how-to-prove-your-ai-guardrails-stop.html",
-      "published": "2026-12-18T11:25:19+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhrXPm3sfB1ieb40ruTcw59ZDlugiSk1GXQxeNAc-QhHnkM9O5G3GqoMyL7rEHjHRJpi29NKZech5uHGSixXYwtjgXorrJ_dtYcLEW-kbj8lP7C4JhkPmNT6dW6r5-KgltyQMWtp-Q7QvuMc-VoHdIQvqZVr8355JJ93a4xEH7TTswUJKyc3_lx2Q4CBhU/s1600/picus-main.jpg"
-    },
-    {
-      "title": "Como provar que suas proteções de IA impedem ataques reais - The Hacker News",
-      "summary": "Como provar que suas proteções de IA impedem ataques reais The Hacker News",
-      "category": "INCIDENTES",
-      "source": "The Hacker News",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOQlpVTndQQzBUVVJsVF9Gc3o5ZEhrVi1NQ1VCem90QXV0ZzRQNWlQLTI5LWVtTVViUE5aeXE2amhsdTlFVHlSM2ZJSm5mNUpLeU00UzRJMXJod3AxUnlBUEdlb056UFZydGt6TzFYanE4M2xVckgtVDd5UXBDc2wzag?oc=5",
-      "published": "2026-12-18T11:25:00+00:00",
-      "image": ""
-    },
-    {
-      "title": "Nova vulnerabilidade Barracuda ESG explorada em ataques de dia zero",
-      "summary": "A Barracuda Networks lançou patches de segurança para corrigir uma vulnerabilidade do Email Security Gateway (ESG) explorada em ataques de injeção de comando. [...]",
-      "category": "VULNERABILIDADES",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
-      "published": "2026-12-18T11:24:48+00:00",
-      "image": ""
-    },
-    {
-      "title": "Apache Traffic Server corrige 39 vulnerabilidades, incluindo duas falhas no CVSS 3.1 com pontuação 10.0",
-      "summary": "A Apache Software Foundation corrigiu 39 falhas de segurança no Apache Traffic Server, um proxy de cache de código aberto que fica na frente de sites e redes de distribuição de conteúdo. Dois dos mais sérios permitem que um invasor passe solicitações ocultas p",
-      "category": "VULNERABILIDADES",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html",
-      "published": "2026-12-18T11:13:35+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhftNx9aqTa_S2zEbQtAj6kpYvqkEalb-koI4bxXEaU-rjnBwdu06tpTUH1L50wa3enzGf-Rq6toVbTtslEKBfQ5sYRTHfkRVZXUWyXTibt1pxEGssdJgqlrmAc_vhP099obNlcvPHWhFYFvSFcAwLB8Q4-IgtJcPCjbIERRKaaeL17XhyphenhyphenE8REd3Enn3w0/s1600/apache-traffic.jpg"
-    },
-    {
-      "title": "Apache Traffic Server corrige 39 vulnerabilidades, incluindo duas falhas no CVSS 3.1 com pontuação 10.0 - The Hacker News",
-      "summary": "Apache Traffic Server corrige 39 vulnerabilidades, incluindo duas falhas no CVSS 3.1 com pontuação 10.0 The Hacker News",
-      "category": "VULNERABILIDADES",
-      "source": "The Hacker News",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE45MUZiaGFHZDM0SGFJZElRaWhjOURkWmJ0NFlFZmxRdnZ1eW41b1E1Z3h4YVgyN01ORWRoTzdjczBXUXdINS1vM1BMSEhpUXdyZnJXUmtMcGV6R0MxUnFUQzd1TDBwQ1FJWlR4QzNsWjJ3OHFtWTdIZjA4Zw?oc=5",
-      "published": "2026-12-18T11:13:00+00:00",
-      "image": ""
-    },
-    {
-      "title": "Segunda falha do Drupal encontrada na Antrópica é atacada",
-      "summary": "CVE-2026-154269 permite que invasores não autenticados leiam dados restritos por meio do módulo JSON:API do Drupal e está sendo explorado. A postagem Segunda falha do Drupal encontrada na Antrópica é atacada apareceu pela primeira vez na SecurityWeek.",
-      "category": "VULNERABILIDADES",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/second-anthropic-found-drupal-flaw-comes-under-attack/",
-      "published": "2026-12-18T11:04:15+00:00",
-      "image": ""
-    },
-    {
-      "title": "A violação de dados da Deloitte expôs informações de quase 390.000 funcionários",
-      "summary": "A Deloitte, uma das maiores empresas de contabilidade do mundo, revelou no início desta semana que os invasores roubaram os dados da folha de pagamento de quase 390.000 funcionários em um hack em setembro. [...]",
-      "category": "INCIDENTES",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/",
-      "published": "2026-12-18T10:20:40+00:00",
-      "image": ""
     }
   ]
 }
