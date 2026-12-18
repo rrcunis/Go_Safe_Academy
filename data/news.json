@@ -1,9 +1,126 @@
 {
-  "updated_at": "2026-12-18T00:37:31.902579+00:00",
+  "updated_at": "2026-12-18T09:38:09.861977+00:00",
   "items": [
     {
-      "title": "Abbott sofre mais de 14 milhões de violação de dados e recall de dispositivo Classe 1",
-      "summary": "A gigante da saúde está lidando com incidentes cibernéticos em duas divisões distintas, que afetam milhões de pessoas.",
+      "title": "SonicWall warns of critical SMA1000 flaw targeted in attacks",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "VULNERABILIDADES",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/",
+      "published": "2026-12-18T09:16:32+00:00",
+      "image": ""
+    },
+    {
+      "title": "Barracuda Warns of Third Exploited ESG Vulnerability Since November",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "VULNERABILIDADES",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/barracuda-warns-of-third-exploited-esg-vulnerability-since-november/",
+      "published": "2026-12-18T09:12:30+00:00",
+      "image": ""
+    },
+    {
+      "title": "SonicWall Fixes SMA 1000 Flaw After Suspected Attacks",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "INCIDENTES",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/sonicwall-fixes-sma-1000-flaw-after-suspected-attacks/",
+      "published": "2026-12-18T09:06:31+00:00",
+      "image": ""
+    },
+    {
+      "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
+      "published": "2026-12-18T08:56:08+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgadBeBfpJcI_A3-4oKb_nEPO5_l5w3Tn5rm4vo234lwCWjFbo0LD_YEpDFRA-LYgAWQkkW94HaTzZexeZ83uJEFnKyYjXUsX8C-IZAla1CSL6uS_Uv1HJ3DdRTdaPT-My7OHSpOGQ8ObZpt20NgmCARMyY_dsfIX-ruTK0C-BGCzHvBUWKYBtFL7LxFpBw/s1600/ping-drupal.jpg"
+    },
+    {
+      "title": "1Password links November security breach to fake job interview",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "AMEAÇAS",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
+      "published": "2026-12-18T08:13:51+00:00",
+      "image": ""
+    },
+    {
+      "title": "1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "INCIDENTES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
+      "published": "2026-12-18T06:04:58+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiRgiJ31s_mFRow_oefACK3zkL8DMPMtD9kkcgQnfRGXzIoE-B7Xls8CzWefpbnQdOkMjvJwfLBO7nJgqk_QgoJeZF_1cenZswlpuStQPq5YdDl2vi_FdWCZAbuO6CbKVATzbW3j5w_v3oahc1WSG0twk00J4jvgfyKkxxpdMhmMfskEJwIesiaaQq4fH4/s1600/1PASS.jpg"
+    },
+    {
+      "title": "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html",
+      "published": "2026-12-18T06:00:54+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEimgBem7SHlGWmeiqhEBWr414io5nzOYpwmHbHd8UP9CiioFv0tKd_D07RUXMSaooicsCCrZ3LMv1EPKldGvW7-cMrEuKKcV8-pHTEVvah5hgbAq2OROt6eRxA6kKc_M2Bf2tF-JCFhM-Fe_2eD7B6gF-UdofVU8_ieeMHGCT224L_wAv2mwXOfs_MggVg/s1600/cp.jpg"
+    },
+    {
+      "title": "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks - The Hacker News",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQdGNuLWtOZzNiVF9WaVI2S0pmdWdJdWl3S2tQVkF3cmEzd1ZrZHpwLVkzNVhOelA4bEJ1U0QxVHpVRHB2N25IVFNCbFkyOUFjclN0amVsbVdMb0RHOVNsMF8yajJrWWF5Z24tbnFWTlpaQkRiVXlKYkxZM3dMWVA1eTdzV0U?oc=5",
+      "published": "2026-12-18T06:00:00+00:00",
+      "image": ""
+    },
+    {
+      "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
+      "published": "2026-12-18T05:21:43+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgcJ8ypOYeo6lACE6nPmlJg-Y4CI51o3FsCUnKNppUcoLOIEvBxjCNkPi6ccGybwRi0tT26lotpHr1QFbqm74wtsYc7UeFfBQFk-08PgGKGthPOk0pBKFnbT0T8AAcfKpG0KBisueErFcu5TwKjZQoZ1cN6y01YYFZGq5OJDlbGlxTSXU7tpNpR4N64-IpP/s1600/servicenow-ai.jpg"
+    },
+    {
+      "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
+      "published": "2026-12-18T05:21:26+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhcqHX1P09VevLqWKIONCkdJwc3Bf-TqlEAvOkLlFQdi4EFg1ql9nEZcKtoTwSrrMLO5rVRVE2Buu9GX7DzxIW9C7HHpIOyFn3PsUMwX_zKtzAR6KrSQ54M5ov1j-pr8iw0W_Q-q3Pb6Sd7sOCddc7q59se5NLFki-IN0Pn5k4QvgsopVyLFgSK3zPqt-x1/s1600/sonicwall-flaws.png"
+    },
+    {
+      "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution - The Hacker News",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8talhXaUhUcXBGdHRkVVVwSXp0dlJzZE8wbFdFeFdHakFFMXlreUJRcUFPTzAxMDRtY3d3TXMwVGw3Wjhsd0NRem91SE5uOGZaWWQ5RTluSjVBd1hzWEtEVHJuNlRoX1EzQmxqMURGX2x3bkhqa3hHRmNEbW9UR3c?oc=5",
+      "published": "2026-12-18T05:21:00+00:00",
+      "image": ""
+    },
+    {
+      "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability - The Hacker News",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB0LXJxUnphVmFIb0RXWVB3aFlqdkxWc0tIbHRBbHVLb2o0MTNJMHA3aGRtS1RBZTdBWlNqRzNzak5qQ1Fxb2lGSmdvWFpJOHhFalY2RWVjNVJYUE44Q3cweUtxYzRFeEd4VVEtU1o2RjNfdGw5YkE?oc=5",
+      "published": "2026-12-18T05:21:00+00:00",
+      "image": ""
+    },
+    {
+      "title": "Four Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html",
+      "published": "2026-12-18T05:18:19+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg0m0O_3vZbG-BtOTGRibAnWhkTWs3OlIXkcY3n6rVhVzDGgHYxklvb-bq8fhZ8j2H60yL5nAibG4bKwu2HD1HVGJo6Foscb-O_Dl95wjUoJ6IneTJATQocVpehyphenhyphenuyibC5dC4AWRm3aLnpNQLK-j_n3XEeUXy3jnPma7Xp1DY4fYxyOt9SlOpaffkIB86on/s1600/vmware-flaws.png"
+    },
+    {
+      "title": "Abbott Suffers 14M+ Data Breach & Class 1 Device Recall",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
       "category": "INCIDENTES",
       "source": "Dark Reading",
       "url": "https://www.darkreading.com/cyberattacks-data-breaches/abbott-14m-data-breach-class-1-device-recall",
@@ -11,8 +128,8 @@
       "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/bltd931eebe6de030e9/6b24145e054c81d7676c5f32/Abbott-Sundry_Photography-Getty.jpg?width=720&quality=80&disable=upscale"
     },
     {
-      "title": "O que perdemos: código chinês encontrado na plataforma um da Força Aérea",
-      "summary": "Neste vídeo, os editores do Dark Reading discutem algumas das notícias que não tiveram a chance de cobrir, incluindo uma grande violação na HashiCorp e um novo aviso da Microsoft sobre a segurança da IA.",
+      "title": "What We Missed: Chinese Code Found in Air Force's Platform One",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
       "category": "INCIDENTES",
       "source": "Dark Reading",
       "url": "https://www.darkreading.com/application-security/what-we-missed-chinese-code-air-force-platform-one",
@@ -20,8 +137,8 @@
       "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/bltea59a46a771e84a6/6b244e6627dc720e2440b7f1/airforce-aire_images-Getty-2268044162.jpg?width=720&quality=80&disable=upscale"
     },
     {
-      "title": "Como o Projeto Hienas encontrou uma referência perdida no ksmbd",
-      "summary": "Os pesquisadores da Microsoft usaram o Project Hyenas para identificar e validar uma vulnerabilidade de uso após liberação no servidor SMB do kernel Linux. A postagem Como o Project Hyenas encontrou uma referência ausente no ksmbd apareceu pela primeira vez no",
+      "title": "How Project Hyenas found a missing reference in ksmbd",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
       "category": "VULNERABILIDADES",
       "source": "Microsoft Security",
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd/",
@@ -29,8 +146,8 @@
       "image": ""
     },
     {
-      "title": "Booking.com alerta sobre violação de terceiros que expõe dados de verificação de identidade",
-      "summary": "Booking.com está alertando sobre uma violação de dados em um provedor de serviços de verificação de identidade terceirizado que expôs informações pessoais potencialmente confidenciais, incluindo dados de documentos de identificação. [...]",
+      "title": "Booking.com warns of third-party breach exposing ID verification data",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
       "category": "INCIDENTES",
       "source": "BleepingComputer",
       "url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
@@ -38,130 +155,13 @@
       "image": ""
     },
     {
-      "title": "Falha crítica no Node.js 26 JSON.parse pode permitir execução remota de código não autenticado",
-      "summary": "Uma falha crítica na função JSON.parse() incorporada no Node.js 26 permite que um invasor remoto que pode enviar JSON para um aplicativo o trave, sem necessidade de login. Uma exploração relatada de forma privada, reproduzida pela equipe de segurança do projet",
+      "title": "Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
       "category": "VULNERABILIDADES",
       "source": "The Hacker News",
       "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html",
       "published": "2026-12-17T19:48:21+00:00",
       "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi25QxuaHQLVzWkPDwq2QjzHclp3M81zXrTNo72C3OTjoXe5CcTK9O5T8SboVKnrdkhLfhO-lIKaHAi-NIwAR0BmfEHP73ABs5n9HD94_3IkTrZav5N_4n1qdX22k43Ayr6oEbQ-27Dg5N7ldAfP_m9SFYEgIeO1f9quceom3QKwd_7V68MkW_IlMtyM-s/s1600/nodejs-rce.jpg"
-    },
-    {
-      "title": "Redis sofre violação de segurança expondo backups de banco de dados de clientes",
-      "summary": "A Redis divulgou um incidente de segurança no qual invasores obtiveram acesso não autorizado à sua infraestrutura de desenvolvimento e lançamento de software. [...]",
-      "category": "INCIDENTES",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/",
-      "published": "2026-12-17T19:24:00+00:00",
-      "image": ""
-    },
-    {
-      "title": "Sirva um para nossos amigos de resposta a incidentes",
-      "summary": "Neste boletim informativo, Joe fala sobre nossa nova realidade de ataques baseados em AOF, o que podemos fazer por nossos respondentes e como manter a sanidade.",
-      "category": "INCIDENTES",
-      "source": "Cisco Talos",
-      "url": "https://blog.talosintelligence.com/pour-one-out-for-our-incident-response-friends/",
-      "published": "2026-12-17T19:00:00+00:00",
-      "image": "https://storage.ghost.io/c/af/a0/afa04ee3-414f-4481-8d23-7e7c146f192e/content/images/2026/12/threat_source-2.jpg"
-    },
-    {
-      "title": "ThreatsDay: sequestro de conta em 18 segundos, hacks bancários com tecnologia de IA, mais de 100 falhas críticas e mais 17 histórias",
-      "summary": "Quanto trabalho um hacker realmente tem que fazer atualmente? Menos do que você imagina. Assumir o controle de uma conta pode levar alguns segundos. Encontrar servidores vulneráveis ​​tornou-se um jogo de números. E a IA está ficando bastante boa em lidar com ",
-      "category": "AMEAÇAS",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html",
-      "published": "2026-12-17T18:55:47+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi7Z6SCqJVoA-f_DEmWLBSgke6Yy0TZB1LtUZKK6sbZCZwkqbt64WWYWZtmt6T3aO6GQ50lATBv_VvNoQv65F0atZ-bea439drBQOPC8kQXst-19TE213F5QtDvffI6U3ZcfL-5mas0wAGoRtzHnYXPN3dEAaFhypIr-aeVsGL_SoUwF34oSy7_5kvOv-HO/s1600/recap-2026.jpg"
-    },
-    {
-      "title": "Atualizações de segurança do PHP resolvem vulnerabilidades críticas de execução de código",
-      "summary": "As novas versões do PHP resolvem cinco defeitos críticos de segurança, três problemas de alta gravidade e sete falhas de gravidade moderada. A postagem Atualizações de segurança do PHP resolvem vulnerabilidades críticas de execução de código apareceu pela prim",
-      "category": "DEFESA",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/php-security-updates-resolve-critical-code-execution-vulnerabilities/",
-      "published": "2026-12-17T18:35:51+00:00",
-      "image": ""
-    },
-    {
-      "title": "Alemanha envia alertas de dispositivos Android para vítimas de malware Keenadu",
-      "summary": "O Escritório Federal de Segurança da Informação (BSI) da Alemanha bloqueou as comunicações backdoor do Keenadu Android e está usando o próprio malware para exibir avisos pop-up aos usuários com dispositivos infectados. [...]",
-      "category": "AMEAÇAS",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/germany-sends-android-device-alerts-to-keenadu-malware-victims/",
-      "published": "2026-12-17T17:32:37+00:00",
-      "image": ""
-    },
-    {
-      "title": "PHP corrige duas falhas críticas de RCE no Apache mod_php",
-      "summary": "A equipe de desenvolvimento do PHP lançou atualizações de segurança para múltiplas vulnerabilidades, incluindo duas falhas críticas que podem permitir que invasores não autenticados executem código remotamente em servidores web Apache. [...]",
-      "category": "INCIDENTES",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/",
-      "published": "2026-12-17T16:38:25+00:00",
-      "image": ""
-    },
-    {
-      "title": "FTC busca acordo de US$ 1 bilhão com Google sobre privacidade de crianças Gemini",
-      "summary": "A Comissão Federal de Comércio (FTC) está buscando um acordo de US$ 1 bilhão com o Google por acusações de violação da Regra de Proteção à Privacidade Online das Crianças (COPPA) e da Lei FTC. [...]",
-      "category": "PRIVACIDADE",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/ftc-seeks-1-billion-google-settlement-over-childrens-gemini-privacy/",
-      "published": "2026-12-17T15:29:51+00:00",
-      "image": ""
-    },
-    {
-      "title": "Exploração NemesIIS: Do reconhecimento ao ransomware",
-      "summary": "Os ataques NemesIIS passaram do reconhecimento à implantação de ransomware, destacando os riscos de retornar servidores IIS comprometidos ao serviço. O ThreatLocker examina como as organizações podem investigar possíveis comprometimentos, verificar patches e l",
-      "category": "VULNERABILIDADES",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/nemesiis-exploitation-from-reconnaissance-to-ransomware/",
-      "published": "2026-12-17T15:01:11+00:00",
-      "image": ""
-    },
-    {
-      "title": "PHP corrige 5 falhas críticas, incluindo bugs de execução de comandos de décadas atrás em seu módulo Apache",
-      "summary": "A equipe de desenvolvimento do PHP corrigiu 15 falhas de segurança em todas as versões suportadas da linguagem, cinco delas classificadas como críticas. Dois dos cinco fazem parte do módulo Apache do PHP desde 2003 e 2005, de acordo com os comunicados publicad",
-      "category": "VULNERABILIDADES",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html",
-      "published": "2026-12-17T14:55:00+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj7QWWGqVzgF1nnUysosOC70rkq1t7ofPa8FucF11EyTyp0gZjR0SnWL8nNr4wrVlVG5by0V7kLjEAjudyY9mu-3S9autb4snU0Pc3zljimFyNo6C-gkd3ntz6RoLi8-FlFlHScYQPr6N8L4idMn_5VrQO7KUGstBMxn_WE2tuEih8k-jFXVubRwQzN0ogO/s1600/php-rces.jpg"
-    },
-    {
-      "title": "PHP corrige 5 falhas críticas, incluindo bugs de execução de comandos de décadas atrás em seu módulo Apache - The Hacker News",
-      "summary": "PHP corrige 5 falhas críticas, incluindo bugs de execução de comandos de décadas atrás em seu módulo Apache The Hacker News",
-      "category": "VULNERABILIDADES",
-      "source": "The Hacker News",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQbmtTSXlSUHMxMmRHb0JCblJNc2RxUUVWVVJUaHM5a1dBWkNmZ2RLYmg0RTZZYjEyMTg2Z3JFOUVpam9kRHZ5OU10OGxXVkJvTDU5dzhhbEgzYWo0WlhrZTVBMTBJdzkyTXBteHdtR2ZxT2k2RnBWLWZOSGFmN1dUSQ?oc=5",
-      "published": "2026-12-17T14:55:00+00:00",
-      "image": ""
-    },
-    {
-      "title": "Agentes de IA em empresas Fortune 500 baixam pacotes plantados por pesquisadores em experimento de cadeia de suprimentos",
-      "summary": "Pesquisadores de segurança cibernética divulgaram detalhes de um novo vetor de ataque à cadeia de suprimentos de software que permite aos invasores entregar códigos potencialmente maliciosos a empresas da Fortune 500 por meio de seus agentes de inteligência ar",
-      "category": "INCIDENTES",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
-      "published": "2026-12-17T14:49:19+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg756FCPOe04NWkn2HeBE-gXHkflhFGY7IyugfkgoAlxp68-LUQQrjiE1NDrMpcLzyvswW2drO8kNpCGrijuXEpIghqe0iPu6uztoep9EghsXRqTcPr6U9mR7B6VSC-eQD2CkS_TPO-8gpUCOY8TlIM7nUoikXpFc94V9fpVXEclrSJ10eHSquP6IDnM0FP/s1600/skill.jpg"
-    },
-    {
-      "title": "Sistemas de desenvolvimento Redis hackeados, dados de clientes expostos",
-      "summary": "Um agente de ameaça comprometeu as credenciais do Redis e as usou para enviar fluxos de trabalho maliciosos para repositórios internos e públicos. A postagem Sistemas de desenvolvimento Redis hackeados, dados do cliente expostos apareceu pela primeira vez na S",
-      "category": "AMEAÇAS",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/redis-development-systems-hacked-customer-data-exposed/",
-      "published": "2026-12-17T14:41:17+00:00",
-      "image": ""
-    },
-    {
-      "title": "Hackers agora exploram falha de gravidade máxima do SAP NetWeaver em ataques",
-      "summary": "Os invasores agora estão explorando uma vulnerabilidade de gravidade máxima do SAP NetWeaver que lhes permite ignorar a autenticação e se passar por outros usuários. [...]",
-      "category": "VULNERABILIDADES",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-now-exploit-max-severity-sap-netweaver-flaw-in-attacks/",
-      "published": "2026-12-17T14:27:54+00:00",
-      "image": ""
     }
   ]
 }
