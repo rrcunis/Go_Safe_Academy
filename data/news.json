@@ -1,167 +1,167 @@
 {
-  "updated_at": "2026-12-18T09:38:09.861977+00:00",
+  "updated_at": "2026-12-18T17:45:20.543215+00:00",
   "items": [
     {
-      "title": "SonicWall warns of critical SMA1000 flaw targeted in attacks",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "VULNERABILIDADES",
+      "title": "Chatbots são sua linha de frente e seu maior risco",
+      "summary": "Os chatbots de IA podem violar as políticas da empresa, divulgar informações confidenciais e criar riscos regulatórios, mesmo quando interagem com usuários bem-intencionados. Anaconda explica por que as organizações precisam de testes de segurança automatizado",
+      "category": "CLOUD & IA",
       "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/",
-      "published": "2026-12-18T09:16:32+00:00",
+      "url": "https://www.bleepingcomputer.com/news/security/chatbots-are-your-frontline-and-your-biggest-risk/",
+      "published": "2026-12-18T15:00:10+00:00",
       "image": ""
     },
     {
-      "title": "Barracuda Warns of Third Exploited ESG Vulnerability Since November",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "VULNERABILIDADES",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/barracuda-warns-of-third-exploited-esg-vulnerability-since-november/",
-      "published": "2026-12-18T09:12:30+00:00",
-      "image": ""
-    },
-    {
-      "title": "SonicWall Fixes SMA 1000 Flaw After Suspected Attacks",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "title": "Em outras notícias: Deloitte Breach afeta 390k, Gemini Titanium do Google, Record Crypto Theft",
+      "summary": "Histórias dignas de nota que podem ter passado despercebidas: worm NemesIIS, incidente de segurança cibernética da Barnes & Noble, falha crítica do VMware Kubernetes. A postagem Em outras notícias: Deloitte Breach afeta 390k, Gemini Titanium do Google, Record ",
       "category": "INCIDENTES",
       "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/sonicwall-fixes-sma-1000-flaw-after-suspected-attacks/",
-      "published": "2026-12-18T09:06:31+00:00",
+      "url": "https://www.securityweek.com/in-other-news-deloitte-breach-affects-390k-googles-gemini-titanium-record-crypto-theft/",
+      "published": "2026-12-18T14:36:17+00:00",
       "image": ""
     },
     {
-      "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "VULNERABILIDADES",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
-      "published": "2026-12-18T08:56:08+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgadBeBfpJcI_A3-4oKb_nEPO5_l5w3Tn5rm4vo234lwCWjFbo0LD_YEpDFRA-LYgAWQkkW94HaTzZexeZ83uJEFnKyYjXUsX8C-IZAla1CSL6uS_Uv1HJ3DdRTdaPT-My7OHSpOGQ8ObZpt20NgmCARMyY_dsfIX-ruTK0C-BGCzHvBUWKYBtFL7LxFpBw/s1600/ping-drupal.jpg"
-    },
-    {
-      "title": "1Password links November security breach to fake job interview",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "title": "Entrevista de emprego falsa levou à violação de dados do 1Password",
+      "summary": "Um agente de ameaça teve como alvo um desenvolvedor 1Password, roubou seu token GitHub CLI OAuth e o usou para baixar dados e enviar código malicioso. A postagem Entrevista de trabalho falsa levou à violação de dados do 1Password apareceu pela primeira vez na ",
       "category": "AMEAÇAS",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
-      "published": "2026-12-18T08:13:51+00:00",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/fake-job-interview-led-to-1password-data-breach/",
+      "published": "2026-12-18T14:31:09+00:00",
       "image": ""
     },
     {
-      "title": "1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "INCIDENTES",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
-      "published": "2026-12-18T06:04:58+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiRgiJ31s_mFRow_oefACK3zkL8DMPMtD9kkcgQnfRGXzIoE-B7Xls8CzWefpbnQdOkMjvJwfLBO7nJgqk_QgoJeZF_1cenZswlpuStQPq5YdDl2vi_FdWCZAbuO6CbKVATzbW3j5w_v3oahc1WSG0twk00J4jvgfyKkxxpdMhmMfskEJwIesiaaQq4fH4/s1600/1PASS.jpg"
-    },
-    {
-      "title": "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "VULNERABILIDADES",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html",
-      "published": "2026-12-18T06:00:54+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEimgBem7SHlGWmeiqhEBWr414io5nzOYpwmHbHd8UP9CiioFv0tKd_D07RUXMSaooicsCCrZ3LMv1EPKldGvW7-cMrEuKKcV8-pHTEVvah5hgbAq2OROt6eRxA6kKc_M2Bf2tF-JCFhM-Fe_2eD7B6gF-UdofVU8_ieeMHGCT224L_wAv2mwXOfs_MggVg/s1600/cp.jpg"
-    },
-    {
-      "title": "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks - The Hacker News",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "VULNERABILIDADES",
-      "source": "The Hacker News",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQdGNuLWtOZzNiVF9WaVI2S0pmdWdJdWl3S2tQVkF3cmEzd1ZrZHpwLVkzNVhOelA4bEJ1U0QxVHpVRHB2N25IVFNCbFkyOUFjclN0amVsbVdMb0RHOVNsMF8yajJrWWF5Z24tbnFWTlpaQkRiVXlKYkxZM3dMWVA1eTdzV0U?oc=5",
-      "published": "2026-12-18T06:00:00+00:00",
-      "image": ""
-    },
-    {
-      "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "VULNERABILIDADES",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
-      "published": "2026-12-18T05:21:43+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgcJ8ypOYeo6lACE6nPmlJg-Y4CI51o3FsCUnKNppUcoLOIEvBxjCNkPi6ccGybwRi0tT26lotpHr1QFbqm74wtsYc7UeFfBQFk-08PgGKGthPOk0pBKFnbT0T8AAcfKpG0KBisueErFcu5TwKjZQoZ1cN6y01YYFZGq5OJDlbGlxTSXU7tpNpR4N64-IpP/s1600/servicenow-ai.jpg"
-    },
-    {
-      "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "VULNERABILIDADES",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
-      "published": "2026-12-18T05:21:26+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhcqHX1P09VevLqWKIONCkdJwc3Bf-TqlEAvOkLlFQdi4EFg1ql9nEZcKtoTwSrrMLO5rVRVE2Buu9GX7DzxIW9C7HHpIOyFn3PsUMwX_zKtzAR6KrSQ54M5ov1j-pr8iw0W_Q-q3Pb6Sd7sOCddc7q59se5NLFki-IN0Pn5k4QvgsopVyLFgSK3zPqt-x1/s1600/sonicwall-flaws.png"
-    },
-    {
-      "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution - The Hacker News",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "VULNERABILIDADES",
-      "source": "The Hacker News",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8talhXaUhUcXBGdHRkVVVwSXp0dlJzZE8wbFdFeFdHakFFMXlreUJRcUFPTzAxMDRtY3d3TXMwVGw3Wjhsd0NRem91SE5uOGZaWWQ5RTluSjVBd1hzWEtEVHJuNlRoX1EzQmxqMURGX2x3bkhqa3hHRmNEbW9UR3c?oc=5",
-      "published": "2026-12-18T05:21:00+00:00",
-      "image": ""
-    },
-    {
-      "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability - The Hacker News",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "VULNERABILIDADES",
-      "source": "The Hacker News",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB0LXJxUnphVmFIb0RXWVB3aFlqdkxWc0tIbHRBbHVLb2o0MTNJMHA3aGRtS1RBZTdBWlNqRzNzak5qQ1Fxb2lGSmdvWFpJOHhFalY2RWVjNVJYUE44Q3cweUtxYzRFeEd4VVEtU1o2RjNfdGw5YkE?oc=5",
-      "published": "2026-12-18T05:21:00+00:00",
-      "image": ""
-    },
-    {
-      "title": "Four Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "VULNERABILIDADES",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html",
-      "published": "2026-12-18T05:18:19+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg0m0O_3vZbG-BtOTGRibAnWhkTWs3OlIXkcY3n6rVhVzDGgHYxklvb-bq8fhZ8j2H60yL5nAibG4bKwu2HD1HVGJo6Foscb-O_Dl95wjUoJ6IneTJATQocVpehyphenhyphenuyibC5dC4AWRm3aLnpNQLK-j_n3XEeUXy3jnPma7Xp1DY4fYxyOt9SlOpaffkIB86on/s1600/vmware-flaws.png"
-    },
-    {
-      "title": "Abbott Suffers 14M+ Data Breach & Class 1 Device Recall",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "title": "Em meio ao aumento dos ataques, as pequenas empresas precisam de mais apoio governamental",
+      "summary": "O Grupo de Trabalho do G7 sobre Segurança Cibernética afirma que os ataques às pequenas e médias empresas (PME) colocam em risco as cadeias de abastecimento e a grande economia.",
       "category": "INCIDENTES",
       "source": "Dark Reading",
-      "url": "https://www.darkreading.com/cyberattacks-data-breaches/abbott-14m-data-breach-class-1-device-recall",
-      "published": "2026-12-17T22:35:32+00:00",
-      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/bltd931eebe6de030e9/6b24145e054c81d7676c5f32/Abbott-Sundry_Photography-Getty.jpg?width=720&quality=80&disable=upscale"
+      "url": "https://www.darkreading.com/cybersecurity-operations/increasing-attacks-small-businesses-government-support",
+      "published": "2026-12-18T14:00:00+00:00",
+      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/blt6c7a6b84a07d04bc/6b241ed0a26b6ca9368f4b2c/small-business-computer-SaiArLawKa2-shutterstock.jpg?width=720&quality=80&disable=upscale"
     },
     {
-      "title": "What We Missed: Chinese Code Found in Air Force's Platform One",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
-      "category": "INCIDENTES",
-      "source": "Dark Reading",
-      "url": "https://www.darkreading.com/application-security/what-we-missed-chinese-code-air-force-platform-one",
-      "published": "2026-12-17T21:30:07+00:00",
-      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/bltea59a46a771e84a6/6b244e6627dc720e2440b7f1/airforce-aire_images-Getty-2268044162.jpg?width=720&quality=80&disable=upscale"
+      "title": "A verificação de segurança da Microsoft desencadeou uma grande interrupção do Azure",
+      "summary": "Uma verificação de segurança interna expôs um bug inativo do Host Agent, deixando os servidores de armazenamento do Azure offline em várias regiões. A postagem A verificação de segurança da Microsoft acionou uma grande interrupção do Azure apareceu pela primei",
+      "category": "DEFESA",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/microsoft-security-scan-triggered-major-azure-outage/",
+      "published": "2026-12-18T12:53:57+00:00",
+      "image": ""
     },
     {
-      "title": "How Project Hyenas found a missing reference in ksmbd",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "title": "A verificação de segurança da Microsoft desencadeou uma grande interrupção do Azure - SecurityWeek",
+      "summary": "A verificação de segurança da Microsoft desencadeou uma grande interrupção do Azure SecurityWeek",
+      "category": "DEFESA",
+      "source": "SecurityWeek",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOSThwVjE3RDd6VGFIRkY4c2ZyZjlrSVVXZ3lJbTNacDhJMVlsWVk2Vm11aGFsX3ZGbUFpVXJ0SkI1SDc0Mk1kLWtwUV9ZUG01UjhHdDNmMGhBYjBaX043N2FERlZyZXN4cUN3S1hTRkRvaEFmSnByM2k0d2p1Vnc5S05aYUNEdUZkLXfSAY8BQVVfeXFMTlFmeGNZeDd5ZmZVTGVfTW1GOVd4ZVZqeXBnVjRvNEJoZHRNUm0ydldwMmlPeHl3YmFrMVhXS3lmMzRoUkxDcG1FUHVUNDlPcERrQS1pQmExLVc3RWFpNkZUVm1YQ0w3eGh1RVBEOGZSNkZCNmRBRUYzaXlCNVc2Zk9HUm95enc4clVxWUtvUFU?oc=5",
+      "published": "2026-12-18T12:53:57+00:00",
+      "image": ""
+    },
+    {
+      "title": "Palo Alto Networks confirma acordo de segurança da Clutch após negociações de US$ 500 milhões",
+      "summary": "Os recursos de descoberta de agentes de IA e proteção de identidade da Clutch Security serão integrados às plataformas Prisma AIRS e Idira da Palo Alto Networks. A postagem Palo Alto Networks confirma acordo de segurança da Clutch após negociações relatadas de",
+      "category": "CLOUD & IA",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/palo-alto-networks-confirms-clutch-security-deal-following-reported-500m-talks/",
+      "published": "2026-12-18T12:20:42+00:00",
+      "image": ""
+    },
+    {
+      "title": "Falhas críticas do proxy LiteLLM permitem controle de administrador e roubo de chave de API do provedor de IA",
+      "summary": "Falhas no proxy LiteLLM podem permitir que um chamador com qualquer chave válida assuma o controle administrativo total do gateway e leia os segredos que ele contém, incluindo chaves do provedor de IA e sua chave mestra, os mantenedores do projeto divulgaram h",
+      "category": "CLOUD & IA",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
+      "published": "2026-12-18T12:02:23+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEidM1EXEroggAfv5qoMRqakyPzZAs6SxlWH9R90GIgFJ76QtEuDE_d0N96THDM7BLcrSyidjVPPPLiRNY2BQXStmzeoKrbQD1gh71tNihQRCXDhtqfRDNVAVCllcTRoZwxO33IR1TDr42PbAsgjoY6mQF8fHZAgWTMxAbgOINNW-Z-Je6o8nyV0UeWHMLw/s1600/litellm.jpg"
+    },
+    {
+      "title": "Vulnerabilidade crítica de identidade de Ping explorada em ataques",
+      "summary": "Uma vulnerabilidade de validação inadequada em instalações PingAM auto-hospedadas e não protegidas pode permitir que invasores obtenham acesso elevado. A postagem Vulnerabilidade crítica de identidade de Ping explorada em ataques apareceu pela primeira vez em ",
       "category": "VULNERABILIDADES",
-      "source": "Microsoft Security",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd/",
-      "published": "2026-12-17T21:07:16+00:00",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/critical-ping-identity-vulnerability-exploited-in-attacks/",
+      "published": "2026-12-18T11:41:57+00:00",
       "image": ""
     },
     {
-      "title": "Booking.com warns of third-party breach exposing ID verification data",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "title": "Supostos hackers iranianos usam sites falsos do Atlantic Council e da CBS News para fornecer backdoors",
+      "summary": "Uma suposta campanha de espionagem cibernética iraniana aproveitou páginas falsas do Atlantic Council e da CBS News para hospedar backdoors do macOS e do Windows, de acordo com novas descobertas de Iru. Avalia-se que o objetivo da campanha é atingir bolsistas ",
+      "category": "DEFESA",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html",
+      "published": "2026-12-18T11:37:38+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEinzBV77rVm5FkwzWPCOi231Khmdi__H6VAY5B0My_U4sWQwKKplS_HZf21xohji32tZbQBv04S1m111iKUjeu9yXjnviAJqVnBpCA-o_QB7SHHD59AM0fsJ4AOBOZQ2M3ihQsn6Y0LCC-NYSbIqcsZ_TBRxEKg8sxu03zwc_QtjGZicTZho-E0Ri8FCQDf/s1600/iran-cbc.jpg"
+    },
+    {
+      "title": "Supostos hackers iranianos usam sites falsos do Atlantic Council e da CBS News para fornecer backdoors - The Hacker News",
+      "summary": "Supostos hackers iranianos usam sites falsos do Atlantic Council e da CBS News para fornecer backdoors The Hacker News",
+      "category": "DEFESA",
+      "source": "The Hacker News",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE95MG5YRWZvVGNKYnFaMGc3WU4tbmpwLWRlaWJVNGxDbzRLalBpMW5GcWxrU3RMYUdyNGxrazRhTHBBNkNXY1d5YlRmMFVldUxOcDNPNVFsRXBDQkJORUtvWFB1akU2ZkRzYmYzdndneWR0Uks0eU9OaWxHRXhHZw?oc=5",
+      "published": "2026-12-18T11:37:00+00:00",
+      "image": ""
+    },
+    {
+      "title": "Como provar que suas proteções de IA impedem ataques reais",
+      "summary": "As equipes de segurança testam seus firewalls, sistemas EDR e gateways de e-mail de acordo com um cronograma, porque a experiência lhes ensinou que um controle configurado não é necessariamente eficaz. Os controles em torno dos aplicativos de IA ainda não prog",
       "category": "INCIDENTES",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
-      "published": "2026-12-17T20:19:23+00:00",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/how-to-prove-your-ai-guardrails-stop.html",
+      "published": "2026-12-18T11:25:19+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhrXPm3sfB1ieb40ruTcw59ZDlugiSk1GXQxeNAc-QhHnkM9O5G3GqoMyL7rEHjHRJpi29NKZech5uHGSixXYwtjgXorrJ_dtYcLEW-kbj8lP7C4JhkPmNT6dW6r5-KgltyQMWtp-Q7QvuMc-VoHdIQvqZVr8355JJ93a4xEH7TTswUJKyc3_lx2Q4CBhU/s1600/picus-main.jpg"
+    },
+    {
+      "title": "Como provar que suas proteções de IA impedem ataques reais - The Hacker News",
+      "summary": "Como provar que suas proteções de IA impedem ataques reais The Hacker News",
+      "category": "INCIDENTES",
+      "source": "The Hacker News",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOQlpVTndQQzBUVVJsVF9Gc3o5ZEhrVi1NQ1VCem90QXV0ZzRQNWlQLTI5LWVtTVViUE5aeXE2amhsdTlFVHlSM2ZJSm5mNUpLeU00UzRJMXJod3AxUnlBUEdlb056UFZydGt6TzFYanE4M2xVckgtVDd5UXBDc2wzag?oc=5",
+      "published": "2026-12-18T11:25:00+00:00",
       "image": ""
     },
     {
-      "title": "Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution",
-      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "title": "Nova vulnerabilidade Barracuda ESG explorada em ataques de dia zero",
+      "summary": "A Barracuda Networks lançou patches de segurança para corrigir uma vulnerabilidade do Email Security Gateway (ESG) explorada em ataques de injeção de comando. [...]",
+      "category": "VULNERABILIDADES",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
+      "published": "2026-12-18T11:24:48+00:00",
+      "image": ""
+    },
+    {
+      "title": "Apache Traffic Server corrige 39 vulnerabilidades, incluindo duas falhas no CVSS 3.1 com pontuação 10.0",
+      "summary": "A Apache Software Foundation corrigiu 39 falhas de segurança no Apache Traffic Server, um proxy de cache de código aberto que fica na frente de sites e redes de distribuição de conteúdo. Dois dos mais sérios permitem que um invasor passe solicitações ocultas p",
       "category": "VULNERABILIDADES",
       "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html",
-      "published": "2026-12-17T19:48:21+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi25QxuaHQLVzWkPDwq2QjzHclp3M81zXrTNo72C3OTjoXe5CcTK9O5T8SboVKnrdkhLfhO-lIKaHAi-NIwAR0BmfEHP73ABs5n9HD94_3IkTrZav5N_4n1qdX22k43Ayr6oEbQ-27Dg5N7ldAfP_m9SFYEgIeO1f9quceom3QKwd_7V68MkW_IlMtyM-s/s1600/nodejs-rce.jpg"
+      "url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html",
+      "published": "2026-12-18T11:13:35+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhftNx9aqTa_S2zEbQtAj6kpYvqkEalb-koI4bxXEaU-rjnBwdu06tpTUH1L50wa3enzGf-Rq6toVbTtslEKBfQ5sYRTHfkRVZXUWyXTibt1pxEGssdJgqlrmAc_vhP099obNlcvPHWhFYFvSFcAwLB8Q4-IgtJcPCjbIERRKaaeL17XhyphenhyphenE8REd3Enn3w0/s1600/apache-traffic.jpg"
+    },
+    {
+      "title": "Apache Traffic Server corrige 39 vulnerabilidades, incluindo duas falhas no CVSS 3.1 com pontuação 10.0 - The Hacker News",
+      "summary": "Apache Traffic Server corrige 39 vulnerabilidades, incluindo duas falhas no CVSS 3.1 com pontuação 10.0 The Hacker News",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE45MUZiaGFHZDM0SGFJZElRaWhjOURkWmJ0NFlFZmxRdnZ1eW41b1E1Z3h4YVgyN01ORWRoTzdjczBXUXdINS1vM1BMSEhpUXdyZnJXUmtMcGV6R0MxUnFUQzd1TDBwQ1FJWlR4QzNsWjJ3OHFtWTdIZjA4Zw?oc=5",
+      "published": "2026-12-18T11:13:00+00:00",
+      "image": ""
+    },
+    {
+      "title": "Segunda falha do Drupal encontrada na Antrópica é atacada",
+      "summary": "CVE-2026-154269 permite que invasores não autenticados leiam dados restritos por meio do módulo JSON:API do Drupal e está sendo explorado. A postagem Segunda falha do Drupal encontrada na Antrópica é atacada apareceu pela primeira vez na SecurityWeek.",
+      "category": "VULNERABILIDADES",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/second-anthropic-found-drupal-flaw-comes-under-attack/",
+      "published": "2026-12-18T11:04:15+00:00",
+      "image": ""
+    },
+    {
+      "title": "A violação de dados da Deloitte expôs informações de quase 390.000 funcionários",
+      "summary": "A Deloitte, uma das maiores empresas de contabilidade do mundo, revelou no início desta semana que os invasores roubaram os dados da folha de pagamento de quase 390.000 funcionários em um hack em setembro. [...]",
+      "category": "INCIDENTES",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/",
+      "published": "2026-12-18T10:20:40+00:00",
+      "image": ""
     }
   ]
 }
