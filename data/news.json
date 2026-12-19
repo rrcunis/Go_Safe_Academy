@@ -1,6 +1,42 @@
 {
-  "updated_at": "2026-12-19T12:08:01.051181+00:00",
+  "updated_at": "2026-12-19T17:06:45.277282+00:00",
   "items": [
+    {
+      "title": "Correções falsas no OpenAI Codex, Claude Code GitHub Issues enviam malware",
+      "summary": "Os agentes de ameaças estão respondendo aos relatórios de bugs do GitHub com correções falsas personalizadas que induzem os usuários a executar um comando do PowerShell que instala malware. Os comentários apareceram em questões nos repositórios Codex da OpenAI",
+      "category": "AMEAÇAS",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+      "published": "2026-12-19T15:26:32+00:00",
+      "image": ""
+    },
+    {
+      "title": "A violação da Konami afeta até 2,24 milhões de contas desde 2003",
+      "summary": "A gigante japonesa de jogos Konami revelou que hackers acessaram sistemas que armazenam dados de contas que datam de 200 em sua loja online, Konami Style. [...]",
+      "category": "INCIDENTES",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
+      "published": "2026-12-19T15:17:34+00:00",
+      "image": ""
+    },
+    {
+      "title": "Falhas recentes do plug-in de backup Acronis cPanel exploradas em ataques",
+      "summary": "A Acronis alerta que duas falhas de escalonamento de privilégios locais de alta gravidade foram exploradas em ataques limitados e direcionados. O post Falhas recentes do plug-in de backup do Acronis cPanel exploradas em ataques apareceu pela primeira vez em Se",
+      "category": "VULNERABILIDADES",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/",
+      "published": "2026-12-19T12:58:06+00:00",
+      "image": ""
+    },
+    {
+      "title": "Russo preso nos EUA por participação na onda de hackers no ICS",
+      "summary": "Artem Revenskii trabalhou com o Sector16, um grupo patrocinado pelo governo russo, em operações de hacking visando sistemas ICS e SCADA. A postagem Russo preso nos EUA por participação na onda de hackers do ICS apareceu pela primeira vez na SecurityWeek.",
+      "category": "DEFESA",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/russian-jailed-in-us-for-role-in-ics-hacking-spree/",
+      "published": "2026-12-19T12:24:27+00:00",
+      "image": ""
+    },
     {
       "title": "Hackers exploram duas falhas do plug-in de backup Acronis que ameaçam servidores de hospedagem Linux",
       "summary": "A Agência de Segurança Cibernética e de Infraestrutura dos EUA (CISA), na sexta-feira, adicionou duas vulnerabilidades de segurança de alta gravidade com impacto no plug-in Acronis Backup para cPanel e WebHost Manager (WHM) ao seu catálogo de Vulnerabilidades ",
@@ -125,42 +161,6 @@
       "source": "SecurityWeek",
       "url": "https://www.securityweek.com/in-other-news-deloitte-breach-affects-390k-googles-gemini-titanium-record-crypto-theft/",
       "published": "2026-12-18T14:36:17+00:00",
-      "image": ""
-    },
-    {
-      "title": "Entrevista de emprego falsa levou à violação de dados do 1Password",
-      "summary": "Um agente de ameaça teve como alvo um desenvolvedor 1Password, roubou seu token GitHub CLI OAuth e o usou para baixar dados e enviar código malicioso. A postagem Entrevista de trabalho falsa levou à violação de dados do 1Password apareceu pela primeira vez em ",
-      "category": "AMEAÇAS",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/fake-job-interview-led-to-1password-data-breach/",
-      "published": "2026-12-18T14:31:09+00:00",
-      "image": ""
-    },
-    {
-      "title": "Em meio a ataques crescentes, as pequenas empresas precisam de mais apoio governamental",
-      "summary": "O Grupo de Trabalho do G7 sobre Segurança Cibernética afirma que os ataques às pequenas e médias empresas (PME) colocam em risco as cadeias de abastecimento e a grande economia.",
-      "category": "INCIDENTES",
-      "source": "Dark Reading",
-      "url": "https://www.darkreading.com/cybersecurity-operations/increasing-attacks-small-businesses-government-support",
-      "published": "2026-12-18T14:00:00+00:00",
-      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/blt6c7a6b84a07d04bc/6b241ed0a26b6ca9368f4b2c/small-business-computer-SaiArLawKa2-shutterstock.jpg?width=720&quality=80&disable=upscale"
-    },
-    {
-      "title": "A verificação de segurança da Microsoft desencadeou uma grande interrupção do Azure",
-      "summary": "Uma verificação de segurança interna expôs um bug inativo do Host Agent, deixando os servidores de armazenamento do Azure offline em várias regiões. A postagem A verificação de segurança da Microsoft acionou uma grande interrupção do Azure apareceu pela primei",
-      "category": "DEFESA",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/microsoft-security-scan-triggered-major-azure-outage/",
-      "published": "2026-12-18T12:53:57+00:00",
-      "image": ""
-    },
-    {
-      "title": "A verificação de segurança da Microsoft desencadeou uma grande interrupção do Azure - SecurityWeek",
-      "summary": "A verificação de segurança da Microsoft desencadeou uma grande interrupção do Azure SecurityWeek",
-      "category": "DEFESA",
-      "source": "SecurityWeek",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOSThwVjE3RDd6VGFIRkY4c2ZyZjlrSVVXZ3lJbTNacDhJMVlsWVk2Vm11aGFsX3ZGbUFpVXJ0SkI1SDc0Mk1kLWtwUV9ZUG01UjhHdDNmMGhBYjBaX043N2FERlZyZXN4cUN3S1hTRkRvaEFmSnByM2k0d2p1Vnc5S05aYUNEdUZkLXfSAY8BQVVfeXFMTlFmeGNZeDd5ZmZVTGVfTW1GOVd4ZVZqeXBnVjRvNEJoZHRNUm0ydldwMmlPeHl3YmFrMVhXS3lmMzRoUkxDcG1FUHVUNDlPcERrQS1pQmExLVc3RWFpNkZUVm1YQ0w3eGh1RVBEOGZSNkZCNmRBRUYzaXlCNVc2Zk9HUm95enc4clVxWUtvUFU?oc=5",
-      "published": "2026-12-18T12:53:57+00:00",
       "image": ""
     }
   ]
