@@ -1,9 +1,81 @@
 {
-  "updated_at": "2026-12-22T00:37:19.887030+00:00",
+  "updated_at": "2026-12-22T10:15:05.353654+00:00",
   "items": [
     {
-      "title": "Supostos membros do ShinyHunters indiciados como detalhes de assassinato por aluguel emergem",
-      "summary": "O Departamento de Justiça (DOJ) divulgou hoje uma acusação contra dois cidadãos franceses procurados por suposto envolvimento com ShinyHunters, um prolífico grupo de roubo de dados e extorsão cibernética. Enquanto isso, o suposto líder da gangue do crime ciber",
+      "title": "Apple patches MobileBackup zero-day flaw exploited in attacks",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "VULNERABILIDADES",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
+      "published": "2026-12-22T10:05:05+00:00",
+      "image": ""
+    },
+    {
+      "title": "Ivanti Halts ITSM Cloud in Response to AI-Assisted Cyberattack",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "INCIDENTES",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/ivanti-halts-itsm-cloud-in-response-to-ai-assisted-cyberattack/",
+      "published": "2026-12-22T09:44:41+00:00",
+      "image": ""
+    },
+    {
+      "title": "US charges ShinyHunters members of operating BreachForums hacker forum",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "INCIDENTES",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/us-charges-shinyhunters-members-over-breachforums-operation/",
+      "published": "2026-12-22T09:01:11+00:00",
+      "image": ""
+    },
+    {
+      "title": "OpenWrt Patches 13-Year-Old Router Web Interface Flaw That Can Give Attackers Root Access",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html",
+      "published": "2026-12-22T08:51:20+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgQZyn-hu0frkBBpl6flDjh0MDOykIeAa2U78HtYsy2HfGh6Ciw8UHhOChwPIQmktVhji8T4MUo3ZkxQYtzlzxE6nztLlVFeB-5Q0Vls3SIc-L1vcLh3iBolL676Z8YjoFDIiUTdrRMzvOfuZ4xBD3CWcBkD8LVaLKmhUKzveaYrie9y_b_3_e-kwLN3wo/s1600/openwrt-hack.jpg"
+    },
+    {
+      "title": "Apple Resolves iOS Zero-Day Linked to Highly Targeted Attack",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "VULNERABILIDADES",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/apple-resolves-ios-zero-day-linked-to-highly-targeted-attack/",
+      "published": "2026-12-22T07:06:58+00:00",
+      "image": ""
+    },
+    {
+      "title": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+      "published": "2026-12-22T02:39:40+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivro-GN6bBa8IC_4mRriJpWJGjAzvD_H59VAju2-eOJtjpRiTU9OBS4EdhxbCr0ZFdG4Vp5HdqQDOC9mTZKtjQ45ZPb44E0sgGld-YHkK_xwgY-4OFa-j8E6XQeu5_LybAbNBbeZUOtoEmSO_PtTG35vtGThqpsxUJqakvdN9Ck5VC8UXukWO7f1sun2Oa/s1600/apple-iphone.jpg"
+    },
+    {
+      "title": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks - The Hacker News",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1FLW5KQWhmdVAtMW92MXAyUFJyYmxrR25janVacVR1QUJMcG84WEthekxMQ0FpOWRldTN1cmtIM3FiQW13SXN3VHNCT3Rod0JXak9jeTB2N1ppVDhvVlhkVml1OXJqRUNJS0I5a1NOaHJleGYxRk0w?oc=5",
+      "published": "2026-12-22T02:39:00+00:00",
+      "image": ""
+    },
+    {
+      "title": "Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "INCIDENTES",
+      "source": "Microsoft Security",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/",
+      "published": "2026-12-22T02:00:00+00:00",
+      "image": ""
+    },
+    {
+      "title": "Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
       "category": "DEFESA",
       "source": "KrebsOnSecurity",
       "url": "https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/",
@@ -11,8 +83,8 @@
       "image": ""
     },
     {
-      "title": "Violação de dados da Yazio expõe dados pessoais de 26,5 milhões de usuários",
-      "summary": "O aplicativo de rastreamento de calorias Yazio sofreu uma violação de dados em um ambiente interno de análise de dados, expondo as informações pessoais de mais de 26 milhões de usuários. [...]",
+      "title": "Yazio data breach exposes personal data of 26.5 million users",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
       "category": "INCIDENTES",
       "source": "BleepingComputer",
       "url": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/",
@@ -20,8 +92,17 @@
       "image": ""
     },
     {
-      "title": "1. A violação de senha ilustra os perigos das entrevistas falsas",
-      "summary": "Um falso “desafio de codificação ao vivo” apresentado a um desenvolvedor mostra como os invasores podem passar de dispositivos pessoais para a rede corporativa em apenas algumas etapas.",
+      "title": "1Password Breach Illustrates the Dangers of Fake Interviews - Dark Reading",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "INCIDENTES",
+      "source": "Dark Reading",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNWEtpWGdQRDhXdU9JQ0VJWUdZcXNnOHVaVHpOWkY5dTFIa3RsSTBJbDl5c0tDZzJnWllZU2I1NHhpcERpd0FMaGppS1BMdlJmVGdMZGtpOC1wcldOb0FmS2lVUkZneGI4ZnZZaUh3V28yZ1k2TlFzdmZscHd1X1pIT0o4dWtyaHY4TFBrSnVhcVk1NmQ2ek5oaHhJQQ?oc=5",
+      "published": "2026-12-21T22:25:17+00:00",
+      "image": ""
+    },
+    {
+      "title": "1Password Breach Illustrates the Dangers of Fake Interviews",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
       "category": "INCIDENTES",
       "source": "Dark Reading",
       "url": "https://www.darkreading.com/cyberattacks-data-breaches/1password-breach-dangers-fake-interviews",
@@ -29,8 +110,8 @@
       "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/blt84c9d0504551be17/6b299f0b01ac54fcad145e96/fakeinterview-Witthaya_Prasongsin-Getty-2254753754.jpg?width=720&quality=80&disable=upscale"
     },
     {
-      "title": "Golpe de abate de porcos adiciona malware móvel para roubar criptografia e chaveiros",
-      "summary": "Os atores da ameaça por trás do AuroraEx, um golpe de investimento em criptomoedas, encontraram novas maneiras de roubar fundos de vítimas inocentes.",
+      "title": "Pig Butchering Scam Adds Mobile Malware to Steal Crypto, Keychains",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
       "category": "AMEAÇAS",
       "source": "Dark Reading",
       "url": "https://www.darkreading.com/mobile-security/pig-butchering-scam-mobile-malware-crypto-keychains",
@@ -38,8 +119,8 @@
       "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/blteb9b20cf443283ad/6b29855c7f74f904b97ed25c/pigbutchring-celiaosk-Getty-1419425635.jpg?width=720&quality=80&disable=upscale"
     },
     {
-      "title": "Ataques ARTEX alimentados por IA têm como alvo fabricantes de chips dos EUA e agências federais",
-      "summary": "Uma operação que se acredita servir os interesses da China está a utilizar a estrutura ofensiva ARTEX para atingir os fabricantes de semicondutores dos EUA, organizações federais e entidades de comunicação social. [...]",
+      "title": "AI-powered ARTEX attacks target US chipmakers, federal agencies",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
       "category": "INCIDENTES",
       "source": "BleepingComputer",
       "url": "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/",
@@ -47,8 +128,8 @@
       "image": ""
     },
     {
-      "title": "Ivanti coloca o Cloud ITSM off-line depois que invasores usam credenciais roubadas para acessar o Microsoft 365",
-      "summary": "A Ivanti suspendeu seu serviço de gerenciamento de serviços de TI (ITSM) hospedado na nuvem depois que invasores acessaram um banco de dados de credenciais que os clientes compartilhavam com a plataforma, disse a empresa em um comunicado ao cliente. As credenc",
+      "title": "Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
       "category": "INCIDENTES",
       "source": "The Hacker News",
       "url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
@@ -56,8 +137,8 @@
       "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPD4tmTaKxjqo0k9Bs1qsvnZ3KwNogv_NjET0N-ArjmlHTxExFoPkqa8SuZMdD1foI0TMaaZMBPxdlrRHRKB8p7Dl0SJNmVR-TLz3ZM4evfg7eSM2_-Kdu-GmtN1MXoDP8Hua4c1TBFsv6EjRz5F1Xw1UfYNf1T1tvdLzpxnG99nxqPYyc-iNCiGg_rII/s1600/ivanti-down.jpg"
     },
     {
-      "title": "Ivanti coloca o Cloud ITSM off-line depois que invasores usam credenciais roubadas para acessar o Microsoft 365 - The Hacker News",
-      "summary": "Ivanti coloca o ITSM na nuvem off-line depois que invasores usam credenciais roubadas para acessar o Microsoft 365 The Hacker News",
+      "title": "Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365 - The Hacker News",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
       "category": "INCIDENTES",
       "source": "The Hacker News",
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPUUs4WnVscTd1ZFA4YmdHRk81bnc0WV9yMnRNYUZXX0k0OUlRcDRYeHpGejNmT1pKbk9rUzFRSVVpaHhTenVWZ3FMY3FZeUtlRlEzQjRyaGpPYUFnLTR5eFBSMFR1Y1AwRkVqb01rWlkzcmNybF9hd1dQM1NMa1JXQXhR?oc=5",
@@ -65,8 +146,8 @@
       "image": ""
     },
     {
-      "title": "ShinyHunters suspeito acusado de conspirar para matar ex-pesquisador do Google e ex-membro do grupo",
-      "summary": "Um suposto hacker do ShinyHunters tentou matar duas pessoas, disseram promotores holandeses no tribunal hoje: um pesquisador que investigou o grupo de roubo de dados do Google e um dos ex-membros do próprio grupo. Eles nomearam os alvos pela primeira vez na pr",
+      "title": "ShinyHunters Suspect Accused of Plotting to Kill Former Google Researcher and Ex-Group Member",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
       "category": "AMEAÇAS",
       "source": "The Hacker News",
       "url": "https://thehackernews.com/2026/12/shinyhunters-suspect-accused-of.html",
@@ -74,94 +155,13 @@
       "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiCMXVPKY25uI2p5ASZTF2LrYI758sOKRWycLs3Y5ziHfkmINKDhCRk4eKkX2kg2GGr-p7odZMPXNYIuS4M4tUJa6OMTvGHDjY9q2OZDQOrUygJgPPcZBfJQOic22VP2VCnsovn16C_-gM2taUvup_hqvsFECWGpzZb7O7uAerMza5qGVAYcDeLAthsAXI/s1600/hackersss.jpg"
     },
     {
-      "title": "Pesquisador encadeia falha de anexo RCS à execução de código com clique zero em mensagens do Google",
-      "summary": "Uma falha no Mensagens do Google pode permitir que um invasor execute código dentro do aplicativo em um telefone Android por meio de mensagens RCS, sem que o proprietário do telefone toque ou abra nada, mostrou o pesquisador de segurança Gabriele Digregorio. O",
+      "title": "Researcher Chains RCS Attachment Flaw to Zero-Click Code Execution in Google Messages",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
       "category": "INCIDENTES",
       "source": "The Hacker News",
       "url": "https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html",
       "published": "2026-12-21T18:09:44+00:00",
       "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiNp3sEwmBKpzBsJSUoqhg7r7hK_1eISliKrrgHmd0AiduocahpVZgMy-rjRiYpQ0LtRqUjEa6yAUAj0GtJ7zjr3YmPAx5KysB9iZly7tu8B7BGQMLTpRjp-adkHcsMB1O99WQFH1vYLmz83mvHDTpfyyQECxl3hIUkaBeFVSbC9CiP3Vb6RV2R_aByyOg/s1600/rcs.jpg"
-    },
-    {
-      "title": "Supostos hackers da Silver Fox visam a Bielorrússia com ValleyRAT em ataques de phishing por telegrama",
-      "summary": "Um ator de ameaça conhecido por atacar principalmente países asiáticos e a Rússia foi observado tendo como alvo a Bielorrússia, sugerindo uma possível expansão da pegada vitimológica do grupo. A atividade, observada pelo fornecedor de segurança russo Kaspersky",
-      "category": "AMEAÇAS",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html",
-      "published": "2026-12-21T17:56:57+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi1bqJZ-7-FIb9gACgdCcFe3bmr7vyI1WWu9IJzrTQ19PsDBJX_jQLuh0nSm9xbLbh7hrwjLkwUFh4mWckQAudlhpq8jvwttj9AsJDQ-DFerNvVVhP0WJkreMGszlPmun92GKRZhiyu4CYY1yIjEDwzerJurVP7wrsrjyvZqdYfw35wu_F_94WfsEXjBHgB/s1600/trle.jpg"
-    },
-    {
-      "title": "Supostos hackers da Silver Fox visam a Bielo-Rússia com ValleyRAT em ataques de phishing por telegrama - The Hacker News",
-      "summary": "Supostos hackers do Silver Fox visam a Bielorrússia com ValleyRAT em ataques de phishing por telegrama The Hacker News",
-      "category": "AMEAÇAS",
-      "source": "The Hacker News",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE13WjVlbjd1NFphV3ZtTWhadkMxRUhpOE9iUUdzMG80U04tc05kUXZ5SVVrdDNRWkxzUzB5N1d4TTQ2RWhNekhTWWdxWHZXd3dTRFJ0TU56Q3M3MEVZQUFaWFFxazdmbFJmak11TTRSSGVIR0NocDdyLUNQLVNESjA?oc=5",
-      "published": "2026-12-21T17:56:00+00:00",
-      "image": ""
-    },
-    {
-      "title": "AI incentiva Meta e Microsoft a acelerar a migração pós-quântica",
-      "summary": "A Meta pretende concluir suas atualizações criptográficas planejadas até o final de 2027, dias depois que a Microsoft acelerou seu próprio cronograma de migração. A postagem AI empurra Meta e Microsoft para acelerar a migração pós-quântica apareceu pela primei",
-      "category": "CLOUD & IA",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/ai-pushes-meta-and-microsoft-to-accelerate-post-quantum-migration/",
-      "published": "2026-12-21T16:59:49+00:00",
-      "image": ""
-    },
-    {
-      "title": "Além do ARTEX: o que o CyberStrikeAI ensina aos defensores sobre estruturas ofensivas de agentes",
-      "summary": "O CyberStrikeAI permite que os agentes de ameaças executem técnicas de intrusão familiares com velocidade e escala de agente. A Microsoft examina a atividade observada e as defesas que limitam a exposição. A postagem Além do ARTEX: o que o CyberStrikeAI ensina",
-      "category": "AMEAÇAS",
-      "source": "Microsoft Security",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/",
-      "published": "2026-12-21T16:48:41+00:00",
-      "image": ""
-    },
-    {
-      "title": "LastPass alerta sobre novos ataques de phishing direcionados a senhas mestras",
-      "summary": "O LastPass está alertando os usuários sobre uma campanha de phishing que visa senhas mestras e códigos de autenticação multifator (MFA) por meio de mensagens que se apresentam como notificações de segurança. [...]",
-      "category": "AMEAÇAS",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/",
-      "published": "2026-12-21T16:01:21+00:00",
-      "image": ""
-    },
-    {
-      "title": "Como a SelectQuote transformou a conformidade em melhor controle de acesso",
-      "summary": "Quatro anos depois de começar a melhorar a conformidade com a SOX, o mercado de seguros avaliado em US$ 1,6 bilhão obteve benefícios operacionais e de segurança mais amplos.",
-      "category": "DEFESA",
-      "source": "Dark Reading",
-      "url": "https://www.darkreading.com/identity-access-management-security/how-selectquote-turned-compliance-better-access-control",
-      "published": "2026-12-21T15:27:39+00:00",
-      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/blt1db328306159ad8d/6b1b1bb1a1c916cced0cd3f8/access_Andrey_Popov_shutterstok.jpg?width=720&quality=80&disable=upscale"
-    },
-    {
-      "title": "Coinbase divulga violação de dados de fornecedores expondo informações de verificação KYC",
-      "summary": "A Coinbase, uma das maiores bolsas de criptomoedas do mundo, afirma que os invasores que hackearam o provedor de serviços de verificação de identidade AU10TIX roubaram algumas informações de verificação KYC (Conheça seu Cliente) de seus clientes. [...]",
-      "category": "INCIDENTES",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/coinbase-discloses-vendor-data-breach-exposing-kyc-verification-info/",
-      "published": "2026-12-21T15:26:55+00:00",
-      "image": ""
-    },
-    {
-      "title": "⚡ Recapitulação: WeChat 0-Click, Microsoft 365 Spoofing, Redis Hack, AI Passcode Guessing e muito mais",
-      "summary": "Em algum lugar de um banco de dados antigo, um bug de segurança sobreviveu por 24 anos. É muito tempo para algo que ninguém quer encontrar. E agora que é público, as pessoas já estão cutucando. As coisas mais recentes não são muito mais reconfortantes. Uma ent",
-      "category": "AMEAÇAS",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html",
-      "published": "2026-12-21T15:10:41+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgntqM-6C_RYTtrnhQNz1nYBrnbCbZ2j6Q0X8LgFz9O6LTkY-dERoQ0fCNodzgWeoMBziweSvQpxTJ8quP0aIFKExlIu58iEbbQDl2ior61v92fkXDE2boWwAINiHVit2L1tONXvr1k7X5vVSaLIFZTxU63fOoZV914QhY8PV5I0eRBxong_goRQCLqQTpA/s1600/recap-dec-last.jpg"
-    },
-    {
-      "title": "Por que as senhas roubadas pelo Infostealer sobrevivem à infecção",
-      "summary": "As senhas roubadas por infostealers podem permanecer utilizáveis ​​por meses ou até anos após a infecção original ter sido corrigida. A Specops Software examina por que essas credenciais representam uma ameaça duradoura e como as organizações podem detectar se",
-      "category": "AMEAÇAS",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/why-infostealer-stolen-passwords-outlive-the-infection/",
-      "published": "2026-12-21T15:01:11+00:00",
-      "image": ""
     }
   ]
 }
