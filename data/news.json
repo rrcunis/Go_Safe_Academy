@@ -1,6 +1,60 @@
 {
-  "updated_at": "2026-12-23T01:26:46.557661+00:00",
+  "updated_at": "2026-12-23T10:00:39.102102+00:00",
   "items": [
+    {
+      "title": "CISA pede correção urgente de falha do ServiceNow explorada como dia zero",
+      "summary": "O escape da sandbox pode permitir que invasores remotos e não autenticados executem código arbitrário nas instâncias afetadas. A postagem CISA pede correção urgente de falha do ServiceNow explorada como dia zero apareceu pela primeira vez em SecurityWeek.",
+      "category": "VULNERABILIDADES",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/",
+      "published": "2026-12-23T09:22:29+00:00",
+      "image": ""
+    },
+    {
+      "title": "Voya Financial divulga violação de dados que afeta milhares de pessoas",
+      "summary": "Os hackers acessaram dois portais Voya em outubro e roubaram dados pessoais de consultores financeiros, incluindo números de Seguro Social. A postagem Voya Financial divulga violação de dados que afeta milhares de pessoas apareceu pela primeira vez na Security",
+      "category": "INCIDENTES",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/",
+      "published": "2026-12-23T09:15:10+00:00",
+      "image": ""
+    },
+    {
+      "title": "Hackers por trás da violação da Ivanti fizeram login em locatários da Microsoft usando segredos de aplicativos que eles criaram",
+      "summary": "Os invasores que obtiveram acesso aos ambientes Microsoft dos clientes usando credenciais roubadas do service desk em nuvem da Ivanti criaram seus próprios segredos para outros aplicativos e fizeram login com eles, disse a Microsoft. Isso significa que a subst",
+      "category": "INCIDENTES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html",
+      "published": "2026-12-23T08:06:55+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjVun_beq5IZAYU_P78Bku1Us-xrBv17HsAPif8v_BQN1rHLAUcpY-QJVrPYQv5zsHqbPN-bs0IDlSbyheKCHR1vdAHE3bQ-VpdMl6dIoynj-ozMPSsFGXw4J__l55GLTKtwRuFxbXnRukwSYm3OsJ8VeFcg0LN1sG1BYfzCAPXCNXTPkXLuGeu7eTBPZ0/s1600/ivanti-ms.jpg"
+    },
+    {
+      "title": "Vulnerabilidades críticas do Trellix vinculadas a ataques de dia zero",
+      "summary": "A empresa de segurança cibernética corrigiu três falhas do dispositivo HX, mas não está claro quantas delas foram exploradas antes da chegada das correções. A postagem Vulnerabilidades críticas do Trellix vinculadas a ataques de dia zero apareceu pela primeira",
+      "category": "VULNERABILIDADES",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/",
+      "published": "2026-12-23T06:47:22+00:00",
+      "image": ""
+    },
+    {
+      "title": "Storm-3429 usa AOFs e tem como alvo as credenciais de integração da Ivanti para reconhecimento do Microsoft Graph e acesso à caixa de correio",
+      "summary": "Storm-3429 usou segredos válidos de aplicativos vinculados ao Ivanti para entrar em locatários do Microsoft Entra e pesquisar caixas de correio. Aprenda como investigar, conter e recuperar. A postagem Storm-3429 usa AOFs e tem como alvo as credenciais de integ",
+      "category": "DEFESA",
+      "source": "Microsoft Security",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+      "published": "2026-12-23T03:35:12+00:00",
+      "image": ""
+    },
+    {
+      "title": "Defesa contra uma vulnerabilidade crítica JSON.parse em Node.js",
+      "summary": "CVE-2026-143945 permite que invasores não autenticados travem aplicativos Node.js e, sob condições específicas, executem código. Saiba como encontrar, corrigir e proteger aplicativos afetados. A postagem Defendendo-se contra uma vulnerabilidade crítica do JSON",
+      "category": "VULNERABILIDADES",
+      "source": "Microsoft Security",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+      "published": "2026-12-23T02:43:08+00:00",
+      "image": ""
+    },
     {
       "title": "Gigante de seguros Sompo alerta sobre violação expondo 27,6 milhões de registros",
       "summary": "A Sompo Japan Insurance disse que um incidente de segurança cibernética divulgado no início deste mês pode ter exposto até 27,57 milhões de registros de dados de clientes. [...]",
@@ -56,15 +110,6 @@
       "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEghmN49fukzWREvUnvYyMl2mIPJu_3KO8z61cKYbhelW8_l4NX3aoeg-Q60WKj0I_BDVbY0NBewfi3HY7LfT6EVNp2tKn1tsONBPzEdg_LgY6SH03jWns_m_6NwZ89O-zFd9EMzWUHKVpDw4Y2VQa3kCKo5RnTjjWSvwkY6wsorN2IyYI7CC6eyUCXFlLlM/s1600/ms365-deamon.jpg"
     },
     {
-      "title": "Novo kit de phishing Demon Cookies permite o controle de contas do Microsoft 365 apesar da MFA - The Hacker News",
-      "summary": "Novo kit de phishing Demon Cookies permite o controle de contas do Microsoft 365, apesar do MFA The Hacker News",
-      "category": "AMEAÇAS",
-      "source": "The Hacker News",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOUHE1WWE5a0Y1a1FtQzdsUUdHV1NBZ3plbThDZzFVdnJCemtERk11YnpnVXQ4T1Q1NGVKaDNIRWtyTnROdGF4UkNFUGdUMHFUUlp1UHR2ZFNHbm9oZGVHRldDQms1RlEtR1Z0czdpV2tCbkVRbF9WY3JGZHdBQ3dvSXF5VQ?oc=5",
-      "published": "2026-12-22T17:31:00+00:00",
-      "image": ""
-    },
-    {
       "title": "Lições da linha de frente: Defesa contra ataques cibernéticos alimentados por IA",
       "summary": "As chamadas de resposta a incidentes aumentaram 3.000% desde 1º de dezembro, à medida que os invasores implantam estruturas de agente contra sites que não são de produção, APIs e tokens roubados. Veja como esses ataques se desenrolam e como bloqueá-los.",
       "category": "INCIDENTES",
@@ -116,51 +161,6 @@
       "source": "SecurityWeek",
       "url": "https://www.securityweek.com/game-over-continue/",
       "published": "2026-12-22T14:30:00+00:00",
-      "image": ""
-    },
-    {
-      "title": "O novo GPT-6.2 Cyber ​​da OpenAI descobre e corrige falhas sem código-fonte",
-      "summary": "O GPT-6.2 Cyber ​​pode fazer engenharia reversa de software e firmware compilados para encontrar vulnerabilidades, criar explorações e criar patches. A postagem Novas descobertas cibernéticas do GPT-6.2 da OpenAI e correções de falhas sem código-fonte aparecer",
-      "category": "VULNERABILIDADES",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/openais-new-gpt-6-2-cyber-finds-and-patches-flaws-without-source-code/",
-      "published": "2026-12-22T13:47:29+00:00",
-      "image": ""
-    },
-    {
-      "title": "Austrália afirma que grupos criminosos, e não atores estatais, estão por trás de uma onda de ataques cibernéticos",
-      "summary": "A onda de ataques cibernéticos causou estragos principalmente na maior rede de supermercados da Austrália, a Woolworths, que suspendeu as compras online e as entregas de alimentos. A postagem Austrália afirma que grupos criminosos, e não atores estatais, estão",
-      "category": "INCIDENTES",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/australia-says-criminal-groups-not-state-actors-are-behind-a-wave-of-cyberattacks/",
-      "published": "2026-12-22T13:33:46+00:00",
-      "image": ""
-    },
-    {
-      "title": "1 milhão de endereços de e-mail expostos na violação de dados da Nestlé",
-      "summary": "Uma cópia vazada do diretório Entra ID da Nestlé contém informações de funcionários e convidados, incluindo endereços de e-mail e nomes. A postagem 1 milhão de endereços de e-mail expostos na violação de dados da Nestlé apareceu pela primeira vez na SecurityWe",
-      "category": "INCIDENTES",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/1-million-email-addresses-exposed-in-nestle-data-breach/",
-      "published": "2026-12-22T12:26:58+00:00",
-      "image": ""
-    },
-    {
-      "title": "Ataque cibernético interrompe plataforma de saúde usada por 65 mil profissionais nos EUA",
-      "summary": "AdvancedMD desativou sua plataforma em nuvem após detectar atividades não autorizadas, deixando os consultórios médicos sem ferramentas essenciais. A postagem Ataque cibernético interrompe plataforma de saúde usada por 65.000 profissionais dos EUA apareceu pel",
-      "category": "INCIDENTES",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/cyberattack-disrupts-healthcare-platform-used-by-65000-us-practitioners/",
-      "published": "2026-12-22T12:18:55+00:00",
-      "image": ""
-    },
-    {
-      "title": "Ataque cibernético interrompe plataforma de saúde usada por 65 mil profissionais nos EUA - SecurityWeek",
-      "summary": "Ataque cibernético interrompe plataforma de saúde usada por 65 mil profissionais nos EUA SecurityWeek",
-      "category": "INCIDENTES",
-      "source": "SecurityWeek",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPUWYzVlktUnRzWTdkbDBPM1JIcjNQd1lKUG5oOHBMb3BPTjlWUmZZMjNMVTdtYWIzQlJMLWQ1QWFWY0Zvc3lfS3lGVnFsN0NIZlhxRHNCWjU4ZHZBODYtVjgzbmlJNmJZbGNXNHM4SjFwVUdweW1QMTJCQkVPQkFIUFBrZ3FBYm5RSnI4TlFpVm5yYXV5VlZtOUxQT0YtUE5fVVNB0gGoAUFVX3lxTE11SE4wVk9zYVFVeU9DUEZuSlRmbVB5eGlMMldvd3BBNndkMGFwcHFlRE9ITk80UVJZV25MSWQ0WGphRURPSENuOUtTQlN3QTRPUWlaRWhSYW1Db0lOVm9GUk5XRjRFS3FwMldtbDA4NjhJUHVqWjBNdDVWa3k5emxJRmQ3aTByQjhDZUgxa1oyWVIxNjV5TnNrQVJfQXdDeW5lNURJSjl4Wg?oc=5",
-      "published": "2026-12-22T12:18:55+00:00",
       "image": ""
     }
   ]
