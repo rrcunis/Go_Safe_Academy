@@ -1,166 +1,166 @@
 {
-  "updated_at": "2026-12-23T10:00:39.102102+00:00",
+  "updated_at": "2026-12-23T19:01:23.840982+00:00",
   "items": [
     {
-      "title": "CISA pede correção urgente de falha do ServiceNow explorada como dia zero",
-      "summary": "O escape da sandbox pode permitir que invasores remotos e não autenticados executem código arbitrário nas instâncias afetadas. A postagem CISA pede correção urgente de falha do ServiceNow explorada como dia zero apareceu pela primeira vez em SecurityWeek.",
-      "category": "VULNERABILIDADES",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/",
-      "published": "2026-12-23T09:22:29+00:00",
-      "image": ""
-    },
-    {
-      "title": "Voya Financial divulga violação de dados que afeta milhares de pessoas",
-      "summary": "Os hackers acessaram dois portais Voya em outubro e roubaram dados pessoais de consultores financeiros, incluindo números de Seguro Social. A postagem Voya Financial divulga violação de dados que afeta milhares de pessoas apareceu pela primeira vez na Security",
-      "category": "INCIDENTES",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/",
-      "published": "2026-12-23T09:15:10+00:00",
-      "image": ""
-    },
-    {
-      "title": "Hackers por trás da violação da Ivanti fizeram login em locatários da Microsoft usando segredos de aplicativos que eles criaram",
-      "summary": "Os invasores que obtiveram acesso aos ambientes Microsoft dos clientes usando credenciais roubadas do service desk em nuvem da Ivanti criaram seus próprios segredos para outros aplicativos e fizeram login com eles, disse a Microsoft. Isso significa que a subst",
-      "category": "INCIDENTES",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html",
-      "published": "2026-12-23T08:06:55+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjVun_beq5IZAYU_P78Bku1Us-xrBv17HsAPif8v_BQN1rHLAUcpY-QJVrPYQv5zsHqbPN-bs0IDlSbyheKCHR1vdAHE3bQ-VpdMl6dIoynj-ozMPSsFGXw4J__l55GLTKtwRuFxbXnRukwSYm3OsJ8VeFcg0LN1sG1BYfzCAPXCNXTPkXLuGeu7eTBPZ0/s1600/ivanti-ms.jpg"
-    },
-    {
-      "title": "Vulnerabilidades críticas do Trellix vinculadas a ataques de dia zero",
-      "summary": "A empresa de segurança cibernética corrigiu três falhas do dispositivo HX, mas não está claro quantas delas foram exploradas antes da chegada das correções. A postagem Vulnerabilidades críticas do Trellix vinculadas a ataques de dia zero apareceu pela primeira",
-      "category": "VULNERABILIDADES",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/",
-      "published": "2026-12-23T06:47:22+00:00",
-      "image": ""
-    },
-    {
-      "title": "Storm-3429 usa AOFs e tem como alvo as credenciais de integração da Ivanti para reconhecimento do Microsoft Graph e acesso à caixa de correio",
-      "summary": "Storm-3429 usou segredos válidos de aplicativos vinculados ao Ivanti para entrar em locatários do Microsoft Entra e pesquisar caixas de correio. Aprenda como investigar, conter e recuperar. A postagem Storm-3429 usa AOFs e tem como alvo as credenciais de integ",
-      "category": "DEFESA",
-      "source": "Microsoft Security",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
-      "published": "2026-12-23T03:35:12+00:00",
-      "image": ""
-    },
-    {
-      "title": "Defesa contra uma vulnerabilidade crítica JSON.parse em Node.js",
-      "summary": "CVE-2026-143945 permite que invasores não autenticados travem aplicativos Node.js e, sob condições específicas, executem código. Saiba como encontrar, corrigir e proteger aplicativos afetados. A postagem Defendendo-se contra uma vulnerabilidade crítica do JSON",
-      "category": "VULNERABILIDADES",
-      "source": "Microsoft Security",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
-      "published": "2026-12-23T02:43:08+00:00",
-      "image": ""
-    },
-    {
-      "title": "Gigante de seguros Sompo alerta sobre violação expondo 27,6 milhões de registros",
-      "summary": "A Sompo Japan Insurance disse que um incidente de segurança cibernética divulgado no início deste mês pode ter exposto até 27,57 milhões de registros de dados de clientes. [...]",
-      "category": "INCIDENTES",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
-      "published": "2026-12-22T22:32:06+00:00",
-      "image": ""
-    },
-    {
-      "title": "Supostos membros do ShinyHunters e fundadores do BreachForums indiciados",
-      "summary": "Dois cidadãos franceses serão julgados por supostamente desempenharem papéis importantes nos esquemas de extorsão da ShinyHunters e administrarem o mercado de crimes cibernéticos BreachForums.",
-      "category": "INCIDENTES",
+      "title": "[VIRTUAL EVENT] Know Your Attack Surface: Getting Ahead of Cyber Threats",
+      "summary": "",
+      "category": "AMEAÇAS",
       "source": "Dark Reading",
-      "url": "https://www.darkreading.com/cyberattacks-data-breaches/alleged-shinyhunters-hackers-breachforums-founders-indicted",
-      "published": "2026-12-22T22:27:55+00:00",
-      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/blt4f98794fe3a1b909/6b2ae46b01ac5459c81462af/handcuffs_on_keyboard_Rani_Nurlaela_Desandi_Gatty.jpg?width=720&quality=80&disable=upscale"
+      "url": "https://www.darkreading.com/events/virtual-event-know-your-attack-surface-getting-ahead-of-cyber-threats",
+      "published": "2027-02-09T16:00:00+00:00",
+      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/bltf4ca3346c846f160/6b2be1bd31b85fa9d10a1bdf/Know_Your_Attack_EL.jpg?width=720&quality=80&disable=upscale"
     },
     {
-      "title": "Hackers violam ambientes Microsoft Cloud Partner na Dicker Data",
-      "summary": "Dicker Data, um dos maiores distribuidores de tecnologia da Austrália, confirmou que hackers violaram seus ambientes de gerenciamento do Microsoft Cloud Solution Provider (CSP) e acessaram vários arrendamentos. [...]",
+      "title": "W3C resets all account passwords after hackers breach its systems",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
       "category": "INCIDENTES",
       "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
-      "published": "2026-12-22T21:25:12+00:00",
+      "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
+      "published": "2026-12-23T18:33:14+00:00",
       "image": ""
     },
     {
-      "title": "Apresentando o WAF autônomo: o ataque está no padrão",
-      "summary": "Os agentes de IA investigam os aplicativos com solicitações que parecem inofensivas, uma de cada vez. O WAF autônomo observa como o tráfego de uma zona se comporta ao longo de minutos, detecta campanhas de ataque e anomalias e recomenda uma regra para interrom",
-      "category": "INCIDENTES",
-      "source": "Cloudflare Security",
-      "url": "https://blog.cloudflare.com/autonomous-waf/",
-      "published": "2026-12-22T20:50:57+00:00",
-      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01MAFQB27PK20VCWVA8A9YXPAW.png"
-    },
-    {
-      "title": "Hacker viola W3C por meio de falha crítica no validador de HTML e rouba hashes de senha de conta",
-      "summary": "O World Wide Web Consortium (W3C), a organização de padrões da web, redefiniu todas as senhas de contas depois que um invasor invadiu sua rede por meio de seu validador HTML público e copiou seu armazenamento de senhas de contas com hash, disse a organização o",
-      "category": "INCIDENTES",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
-      "published": "2026-12-22T17:42:41+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhYsnUafazldnm0KvACdYa1j1dkDtOmE7EguDRizQUmBKF4P2r0DjapJt5TB7rGNJuAjN-doRBrBfqETVXq-xqOHAX6A1oXjhYut83Veoa3IND-VVjbKM3SF7QJ2uFZVKwL-YjwgsQ6M1mnG11ydemCZUgDh0dPdv1TQRsaDpPEdsrD6yEhFAZStN5a-UM/s1600/www.jpg"
-    },
-    {
-      "title": "Novo kit de phishing Demon Cookies permite o controle de contas do Microsoft 365 apesar da MFA",
-      "summary": "Pesquisadores de segurança cibernética divulgaram detalhes de um kit de phishing adversário-in-the-middle (AitM) anteriormente não relatado, chamado Demon Cookies, que é usado para roubar acesso a contas do Microsoft 365, mesmo com autenticação multifator (MFA",
+      "title": "New WA Sync Malware Steals WhatsApp Web Sessions, Browser Cookies, and Saved Passwords",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
       "category": "AMEAÇAS",
       "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html",
-      "published": "2026-12-22T17:31:20+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEghmN49fukzWREvUnvYyMl2mIPJu_3KO8z61cKYbhelW8_l4NX3aoeg-Q60WKj0I_BDVbY0NBewfi3HY7LfT6EVNp2tKn1tsONBPzEdg_LgY6SH03jWns_m_6NwZ89O-zFd9EMzWUHKVpDw4Y2VQa3kCKo5RnTjjWSvwkY6wsorN2IyYI7CC6eyUCXFlLlM/s1600/ms365-deamon.jpg"
+      "url": "https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html",
+      "published": "2026-12-23T16:50:51+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEitUHAP-RV31klMw9DjbaH9o8qwzd8zfbJe6uiwAxebyeSGdstCfu4cfsuBoLiWqt-LtoHGlgeeeop_kT3W2Zk8iZoTbOXEijTKFAOixA6Hak6KXTTacaGXqHMcMGZCAuTqXk3R8p-jJZLUjVCzSOPYUPiK0CeQo7FbMqB2SYs1PJlngTKsTk2pEpGqICE/s1600/whatup.jpg"
     },
     {
-      "title": "Lições da linha de frente: Defesa contra ataques cibernéticos alimentados por IA",
-      "summary": "As chamadas de resposta a incidentes aumentaram 3.000% desde 1º de dezembro, à medida que os invasores implantam estruturas de agente contra sites que não são de produção, APIs e tokens roubados. Veja como esses ataques se desenrolam e como bloqueá-los.",
-      "category": "INCIDENTES",
-      "source": "Cloudflare Security",
-      "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
-      "published": "2026-12-22T17:10:18+00:00",
-      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01MAFBE61HY3EWQ0STG87FT6KC.png"
-    },
-    {
-      "title": "Hackers acessaram dados de 26,5 milhões de usuários do Yazio",
-      "summary": "Os hackers violaram os sistemas internos da empresa e acessaram nomes, endereços de e-mail e informações de perfis nutricionais e de condicionamento físico. A postagem Hackers acessaram dados de 26,5 milhões de usuários do Yazio apareceu pela primeira vez na S",
-      "category": "INCIDENTES",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/hackers-accessed-data-of-26-5-million-yazio-users/",
-      "published": "2026-12-22T16:33:51+00:00",
-      "image": ""
-    },
-    {
-      "title": "Vercel remove 9.100 habilidades maliciosas de IA que roubam credenciais do Windows",
-      "summary": "Os atores de ameaças inundaram o topo da classificação skills.sh da Vercel com milhares de habilidades maliciosas de agentes de IA projetadas para fornecer malware do Windows que rouba dados do navegador, carteiras de criptomoedas e sessões Steam e Roblox. [..",
+      "title": "New WA Sync Malware Steals WhatsApp Web Sessions, Browser Cookies, and Saved Passwords - The Hacker News",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
       "category": "AMEAÇAS",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/",
-      "published": "2026-12-22T16:32:08+00:00",
-      "image": ""
-    },
-    {
-      "title": "USPS confirma ataque cibernético após 'The Cabal' alegar roubo de dados",
-      "summary": "O Serviço Postal dos Estados Unidos (USPS) confirmou um incidente de segurança cibernética depois que um grupo de extorsão de roubo de dados conhecido como The Cabal alegou ter roubado dados de clientes, funcionários e financeiros da agência. [...]",
-      "category": "INCIDENTES",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
-      "published": "2026-12-22T15:36:47+00:00",
-      "image": ""
-    },
-    {
-      "title": "Hackers abusam do pipeline de lançamento do PyMilvus para atingir credenciais de desenvolvedor de nuvem e IA",
-      "summary": "Pesquisadores de segurança cibernética divulgaram um ataque à cadeia de suprimentos de software direcionado ao PyMilvus, o SDK oficial do Python para o banco de dados vetorial Milvus de código aberto da Zilliz. De acordo com relatórios do Aikido, Endor Labs, J",
-      "category": "INCIDENTES",
       "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
-      "published": "2026-12-22T14:53:38+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhxNEFx_R0C6NrZVnE5WfG7yJeik4EietbMimnVF5W5cJpOsq_d8KizsxGVZeXy4U-8mKro52aEfVOE5RFtls_qh9vRQ6GO9CZswY44VOhyQup8Som50k3DnQT9ugaF1H5tCt9p_ZwjCGeVMAX0AQUlaFvmmT5Zp2Y5yf8TlXFux4Pr27qjhdfIQHQgENj5/s1600/python-code.jpg"
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOZnFLNEkweVo3S1A4elppYnJsWWlFMTl0Y2ROMkxQZFVPUVROd2kxSXdzUVhXeDJSMk1yN2NCMlVVNG5zR2VmQXZVaWJraUFPVmF4bzd6WVRxOVF3ZmNCVVRQakFSNktRb0t1RE9TUEkwUm5qMkF4d0YwM0pGc1VIaFhnbE0?oc=5",
+      "published": "2026-12-23T16:50:00+00:00",
+      "image": ""
     },
     {
-      "title": "Fim do jogo: continuar?",
-      "summary": "A descoberta de vulnerabilidades ficou barata. Descobrir quais bugs são importantes é mais caro do que nunca. O post Game Over: Continuar? apareceu primeiro em SecurityWeek.",
+      "title": "Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
       "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
+      "published": "2026-12-23T16:09:00+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjDAp3AjT6ltxu-JJd8fd0IeufuUEvDNng8oMM14ZygGock-WHHopgyFB_YQww1C_8wKDfr1XGsF6dqTWbplTSus_Cf2QzFegwAF7M5s6NddyuvSmig8M7jXZOuzJ9AslnqJRbkIzqoLD-RBAXCInUSh4250_A5PdU12LxgaRksieFkLUSDBsSSfS6snTU/s1600/mongodb.jpg"
+    },
+    {
+      "title": "Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords - The Hacker News",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "INCIDENTES",
+      "source": "The Hacker News",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOalM4eDBXalNnd3puU195eEI0Nkg3R2hHemNSRXRDVmdpa3cyQU80ZnJKOER2TDRTQmprWGhsVVVVeHpKaWNFcFZ6U25PY1owOEpkQlVXclFRNjNseEp5MkRKSnFtZkpzRVNmaG9xYkZfX2x0Nm40TkhyZ2ZuNUo4ZHFpRQ?oc=5",
+      "published": "2026-12-23T16:09:00+00:00",
+      "image": ""
+    },
+    {
+      "title": "Grafana Patches Critical SQL Expressions Flaw That Could Let Viewers Execute Arbitrary Code",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/grafana-patches-critical-sql.html",
+      "published": "2026-12-23T15:43:25+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgEO8WRdCTZoeeenkxoAL7mi1mp_PdB4O58c0nYj-mCTm8omixTOP1rGVo_ttvQ_Fd_djlc-OowxNIu5uhRS20xHE52M_Gvf1iPmj83EOmg-8HyZhyMtqk9E0Mz_V7BLbqWTQ3j67q2TcRE6gGZ6yM3UWvzkoBD8imhgFnrijyJoEXFyH0N5QoldPArb_k/s1600/grafana.jpg"
+    },
+    {
+      "title": "Grafana Patches Critical SQL Expressions Flaw That Could Let Viewers Execute Arbitrary Code - The Hacker News",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBqanlUeXdnTjdGb3JYME1pU3FOcktuQWhGNF9YcTRmQTRPdXBoOXpqRzN1Tnk2UTd0anBDNjc0VGs2QzZzbnRyOGhyT3FMMUZrTG1xMEk1ZUJGQ2kyMS1xZUluS1NUSDZoZ0MwYl9SQjJzaHVQM2c?oc=5",
+      "published": "2026-12-23T15:43:00+00:00",
+      "image": ""
+    },
+    {
+      "title": "Attacker Uses AI to Hijack Five Gaming and Software Download Sites to Spread Windows Malware",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "AMEAÇAS",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html",
+      "published": "2026-12-23T15:29:06+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDiZsi-6HASuhGFt5o8BnlcRpMvfdrK6PAMpHXtPIne4u4J8WcWL_LpT9OtywMPqYwCd1vQEzxsr9bxJLBNbRhFct_UWmaFiBJCflqLheNLK2fqMROoHXpEZ4h_I7ejHZSaJ7mGCJ8LCSGRfWWmNpwTtHmz8RsTB8mrTn3KS4rSgTeng5bxkNA54paWj7O/s1600/zips.jpg"
+    },
+    {
+      "title": "Attacker Uses AI to Hijack Five Gaming and Software Download Sites to Spread Windows Malware - The Hacker News",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "AMEAÇAS",
+      "source": "The Hacker News",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNRm50ZFJ4bWl5X3FvdHE0UXZDU2J1M0FIcDhGcXBEMzZzUzJnSlFLUmp0Umd0TFNaRlpuWlhKeV96aUU1YzAxSXhkMElRcU40anJFNnZiMml0OEJSY044QkRWUk4xRXlvSUZCOTVzWmtPc0o3bUVtNU5xYk9uaE9YdDhoaw?oc=5",
+      "published": "2026-12-23T15:29:00+00:00",
+      "image": ""
+    },
+    {
+      "title": "InfraTrust warns of exploited network device flaws, AI-powered attacks",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "VULNERABILIDADES",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/",
+      "published": "2026-12-23T15:00:10+00:00",
+      "image": ""
+    },
+    {
+      "title": "Game marketplace itch.io discloses data breach affecting early users",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "INCIDENTES",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/",
+      "published": "2026-12-23T13:54:39+00:00",
+      "image": ""
+    },
+    {
+      "title": "AI-Assisted Campaign Targets Aerospace and Defense Firms in US, Europe",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "INCIDENTES",
       "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/game-over-continue/",
-      "published": "2026-12-22T14:30:00+00:00",
+      "url": "https://www.securityweek.com/ai-assisted-campaign-targets-aerospace-and-defense-firms-in-us-europe/",
+      "published": "2026-12-23T13:49:52+00:00",
+      "image": ""
+    },
+    {
+      "title": "DNSSEC Flaw Let Attackers Trick Major DNS Resolvers Into Authenticating Forged Answers",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "INCIDENTES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html",
+      "published": "2026-12-23T12:56:04+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgKSCynIuNbXm-43phJhhIp1x-kJKrVoGSNt_cBiygzxv_7lkYzNb973NSjSIv6HBkVp0A03EjYpmtiGQmeyyBoMALYS4nttM1XGqFHudwQACBZfXQEfxN9AIrVfCT5Wv5h-Y8Oa1p4vgDsK8Ee8The2CFaTg97P98VB3xEAxUMPKGmoDyDgAzNbJolW2I/s1600/dnssec.jpg"
+    },
+    {
+      "title": "DNSSEC Flaw Let Attackers Trick Major DNS Resolvers Into Authenticating Forged Answers - The Hacker News",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "INCIDENTES",
+      "source": "The Hacker News",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOblBIcHBSYUFjQTBnZEtxSGVJOG15U2VyTW5kTncxXzdyeUpSdWduX2dIdmh2NDIxM3dWbTZqZ1NUdEV4VlkzUy1Rc05jbXUzdWpHTFFXTk1adENVUjhxeThaU0Q4eHprYlRkSWEySkUzVzNVUmJOSGFBVTh0endkbkRB?oc=5",
+      "published": "2026-12-23T12:56:00+00:00",
+      "image": ""
+    },
+    {
+      "title": "548 Linux Kernel CVEs Land in One Day, Led by 14-Year-Old Local Kernel Memory Read Vulnerability",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html",
+      "published": "2026-12-23T12:16:48+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjGvqn6S_IkpV5t-PU3-D4jnqFEr7rWpPTO4Mv-cmlQikqf6Gq2AMEZ1LMuwTBL4dhHlC7bU_I77tG0eBl-NeBdDFmtSgOdvcz8l0_2QKmSOiAFtSkrU3g9DWOWCeZITVbbTkiltmd8Do2nkZiUVel1Jw9F7a7hDc6nOoQixPDYaWp98LdP63euPhNNhVo/s1600/linux-kernel.jpg"
+    },
+    {
+      "title": "Redis Confirms Stolen Credentials Were Used to Gain Unauthorized Access After Breach",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "INCIDENTES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html",
+      "published": "2026-12-23T12:09:21+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhwu9JBtJ4Zy24fZbnYtgzJjOPoUXvEjB72KAFKGaYOm2EtXFyxYXH2QJ39-_4wSjsFICl7NrRAJz0oXR8qBYc233EeXTOZmXL_lSxMEEl45LBqfCMMgcjXtX49OpUekrjff-_CNsD7Zq9gGhU2GdszlCVwSWYr-OwXlE9vRYDxRtBDU-P1mUsWbnLPpOQ/s1600/redis-hack.jpg"
+    },
+    {
+      "title": "Redis Confirms Stolen Credentials Were Used to Gain Unauthorized Access After Breach - The Hacker News",
+      "summary": "Notícia de cibersegurança publicada pela fonte original. Acesse o link para consultar os detalhes técnicos.",
+      "category": "INCIDENTES",
+      "source": "The Hacker News",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPWWg1ZG8wQlhSb1k3Szh6YllXUFVFX0xyNklSbEpybS1NQUg2b3RNOFcteHNuUXlsQU8zMUtwMUNLU2dhLTlVUlJKVmdTalpoV1ZGR3ZWOHhCS21RcXZwWDh6NlNVSHBaZEFhdjJEMmc1eU9CVjNYMHpqdy1vamd0NDhZMA?oc=5",
+      "published": "2026-12-23T12:09:00+00:00",
       "image": ""
     }
   ]
