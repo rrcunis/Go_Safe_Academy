@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T10:00:06.707950+00:00",
+  "updated_at": "2026-12-26T17:42:31.362013+00:00",
   "items": [
     {
       "title": "[EVENTO VIRTUAL] Conheça sua superfície de ataque: ficando à frente das ameaças cibernéticas",
@@ -11,6 +11,33 @@
       "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/bltf4ca3346c846f160/6b2be1bd31b85fa9d10a1bdf/Know_Your_Attack_EL.jpg?width=720&quality=80&disable=upscale"
     },
     {
+      "title": "Orlando Health confirma interrupção causada por ataque cibernético ARTEX alimentado por IA",
+      "summary": "O sistema de saúde da Flórida, Orlando Health, confirmou que suas interrupções recentes foram causadas por um ataque cibernético impulsionado pela ARTEX AI que forçou a organização a colocar os sistemas de TI off-line. [...]",
+      "category": "INCIDENTES",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+      "published": "2026-12-26T16:49:38+00:00",
+      "image": ""
+    },
+    {
+      "title": "Coinbase confirma exploração no dia de Natal após US$ 80 milhões em retiradas de criptomoedas",
+      "summary": "A exchange de criptomoedas Coinbase confirmou que os agentes de ameaças exploraram uma vulnerabilidade em sua plataforma no dia de Natal para roubar fundos corporativos, após relatos de mais de US$ 86 milhões em retiradas suspeitas de criptomoedas. [...]",
+      "category": "VULNERABILIDADES",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+      "published": "2026-12-26T15:32:34+00:00",
+      "image": ""
+    },
+    {
+      "title": "Kali Linux 2026.4 lançado com 5 novas ferramentas, GNOME 51",
+      "summary": "Kali Linux lançou a versão 2026.4, sua atualização final do ano, introduzindo cinco novas ferramentas de hacking, o ambiente de desktop GNOME 51, inúmeras atualizações de segurança e suporte aprimorado do Kali NetHunter para smartwatches. [...]",
+      "category": "DEFESA",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
+      "published": "2026-12-26T14:31:40+00:00",
+      "image": ""
+    },
+    {
       "title": "Nexi Breach expõe dados de cartão de cerca de 42.000 transações, incluindo alguns CVVs",
       "summary": "O grupo italiano de pagamentos Nexi revelou que detectou acesso não autorizado aos seus sistemas, permitindo que os invasores coletassem dados confidenciais de transações de pagamento de um “número limitado” de clientes. O incidente, detectado em 10 de dezembr",
       "category": "INCIDENTES",
@@ -18,6 +45,15 @@
       "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
       "published": "2026-12-26T08:47:44+00:00",
       "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEheMNP5LewRTk4Xo0fvRFyiThkCXcvLZelq8rsqFeC6dgBneXbYqmjkgaC1IS0dnIJ0xYAP542TZjkxNkMNzKqd10OwYySQUhAhJf66QYeCQLFHiNgJaCmBEN0p1ip8l6iAneSmauYCeePZiW954DGn-uNe_fZDNyTOOUQfa4yPRCestTfv9y9UMEBSnLJw/s1600/nexi.jpg"
+    },
+    {
+      "title": "Nexi Breach expõe dados de cartão de cerca de 42.000 transações, incluindo alguns CVVs - The Hacker News",
+      "summary": "Nexi Breach expõe dados de cartão de cerca de 42.000 transações, incluindo alguns CVVs The Hacker News",
+      "category": "INCIDENTES",
+      "source": "The Hacker News",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE53TlV2c2x0YzNCZXIzc09UWEFOMVlPX1E3LTlKdGVlclM0NmwzY0R2R2VFMWRmUDE5ck0xVFdmeVBGaWJiSkZUNFFjMzRPdC0wbjY1UWFiVnROVG9adE5JM0FWS0tBRUh6NFo0MU9SbGdEd3pXY2thOVJqNkNldw?oc=5",
+      "published": "2026-12-26T08:47:00+00:00",
+      "image": ""
     },
     {
       "title": "WebRTC Skimmer pode ter roubado dados de cartão de crédito de mais de 32.000 clientes Supré",
@@ -126,42 +162,6 @@
       "url": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
       "published": "2026-12-25T06:53:34+00:00",
       "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipJvg9ggeYUo1SSVDPKswXUZ1WUXkFghf4rViix2nxDVCGORDjIODzJeDMGQEXSrekAgRXq683Ty0iEfpZ1kC4gYpmFwu4zW8cLoD_5h7ZYx2MSjaCXRnAu3QU7NEZ1PeVFWinpe6DiBMA8jC7_93Iyzjk8vLns0kVOvjP-G4Erx-wabVujz7AWXKX72g/s1600/iphone-drop.jpg"
-    },
-    {
-      "title": "Google descobre backdoor do Linux oculto no pacote Anacron enviado com Ubuntu e Debian",
-      "summary": "Pesquisadores de segurança cibernética divulgaram detalhes de um backdoor inserido no anacron do Debian que é capaz de executar uma carga pequena e pré-selecionada com privilégios de root. A modificação, que ocorreu originalmente em dezembro de 2025, afeta as ",
-      "category": "DEFESA",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
-      "published": "2026-12-25T05:46:28+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjVK0zyY9GSDqx0bid0-4NSPt2RghJwRvOMjOyKQDOVYkIV0TxUvc86dydg7N-4ajv0mY07FpYtom6bqPoMBZIJBHWmtka2HTD3Zryk8FkUkYhkI7qI4P_hzhqga-Dbe00-zRa8nRqo9w822VEDTu334nC9v29QrFyfen0s19VVGQ-L6iK-ZMqOPOD8VjBp/s1600/linux-backdoor.jpg"
-    },
-    {
-      "title": "Google descobre backdoor do Linux oculto no pacote Anacron enviado com Ubuntu e Debian – The Hacker News",
-      "summary": "Google descobre backdoor do Linux oculto no pacote Anacron enviado com Ubuntu e Debian The Hacker News",
-      "category": "DEFESA",
-      "source": "The Hacker News",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQa1l2QjZxeE1zeGNCWkZfcUxhSVFkakVOZVRDYVRGQWViWVExSy1sNlJqRHRKRlEtOXNzRFhjNzNGTlJfYm43c29wcWJpU0p1eFlWS3NZWDVTZnhoWHo5NW96RkROSjgxcnFtMWd0dllLNk93Zzlld3lIM0owY3BUUWN3?oc=5",
-      "published": "2026-12-25T05:46:00+00:00",
-      "image": ""
-    },
-    {
-      "title": "Violação de dados de saúde em Cingapura afeta 1,1 milhão de pessoas",
-      "summary": "A NHG Health de Singapura divulgou uma violação de dados que afecta aproximadamente 1,1 milhões de pessoas, com o ministro da saúde do país a indicar que os actores da ameaça podem ter utilizado ferramentas de IA no ataque. [...]",
-      "category": "AMEAÇAS",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
-      "published": "2026-12-24T20:35:45+00:00",
-      "image": ""
-    },
-    {
-      "title": "PaperCut alerta sobre exploração ativa de múltiplas falhas não corrigidas em servidores NG/MF voltados para a Internet",
-      "summary": "PaperCut alertou que os agentes de ameaças estão explorando ativamente múltiplas vulnerabilidades de dia zero em instâncias de seu software de gerenciamento de impressão NG/MF voltadas para a Internet por meio do que descreve como ataques em várias etapas gera",
-      "category": "VULNERABILIDADES",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
-      "published": "2026-12-24T16:02:30+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjz_wp6YBKMmPFAlc5eY-ARBE8WqhQZfFZbLPD79F-ICwpld3yoKvdQLNRiQViVNnacc-spyF9dgHw5S2iTuONAyDifHff5Svq6KYrcGpdov-dX3-HhafdHhg46LpVhwERN7eMPXHXqFVEBvC2mLuCUV0IwsAAyC8BvaoB0OYBK1AbE466nA032X4tlkb5O/s1600/papercut-hacks.jpg"
     }
   ]
 }
