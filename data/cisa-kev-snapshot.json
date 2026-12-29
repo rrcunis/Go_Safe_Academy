@@ -1,11 +1,266 @@
 {
   "schema_version": 1,
   "source": "CISA KEV",
-  "catalog_version": "2026.12.10",
-  "catalog_date_released": "2026-12-10T20:48:33.5411Z",
-  "last_checked_at": "2026-12-11T20:07:06.416162+00:00",
-  "last_successful_check_at": "2026-12-11T20:07:06.416162+00:00",
+  "catalog_version": "2026.12.29",
+  "catalog_date_released": "2026-12-29T17:48:43.0698Z",
+  "last_checked_at": "2026-12-29T22:41:18.358818+00:00",
+  "last_successful_check_at": "2026-12-29T22:41:18.358818+00:00",
   "items": {
+    "CVE-2026-161211": {
+      "date_added": "2026-12-29",
+      "vendor": "Validator",
+      "product": "Nu.Validator"
+    },
+    "CVE-2026-52728": {
+      "date_added": "2026-12-29",
+      "vendor": "pluginsGLPI",
+      "product": "GenericObject"
+    },
+    "CVE-2020-15175": {
+      "date_added": "2026-12-29",
+      "vendor": "GLPI Project / Teclib",
+      "product": "GLPI"
+    },
+    "CVE-2026-149358": {
+      "date_added": "2026-12-29",
+      "vendor": "CAREL",
+      "product": "boss Supervisors"
+    },
+    "CVE-2026-152654": {
+      "date_added": "2026-12-28",
+      "vendor": "SonicWall",
+      "product": "SMA1000 Appliances"
+    },
+    "CVE-2026-139968": {
+      "date_added": "2026-12-28",
+      "vendor": "Six Apart",
+      "product": "Movable Type"
+    },
+    "CVE-2026-155261": {
+      "date_added": "2026-12-28",
+      "vendor": "Rocket Software",
+      "product": "Rocket Terminal Emulator"
+    },
+    "CVE-2026-156442": {
+      "date_added": "2026-12-23",
+      "vendor": "Quantum",
+      "product": "CatDV"
+    },
+    "CVE-2026-156441": {
+      "date_added": "2026-12-23",
+      "vendor": "Quantum",
+      "product": "CatDV"
+    },
+    "CVE-2026-125615": {
+      "date_added": "2026-12-23",
+      "vendor": "Six Apart",
+      "product": "Movable Type"
+    },
+    "CVE-2026-144980": {
+      "date_added": "2026-12-23",
+      "vendor": "Six Apart",
+      "product": "Movable Type"
+    },
+    "CVE-2026-138442": {
+      "date_added": "2026-12-22",
+      "vendor": "ServiceNow",
+      "product": "ServiceNow AI Platform"
+    },
+    "CVE-2026-145459": {
+      "date_added": "2026-12-22",
+      "vendor": "Apple",
+      "product": "iOS and iPadOS"
+    },
+    "CVE-2026-152070": {
+      "date_added": "2026-12-18",
+      "vendor": "Acronis",
+      "product": "Acronis Backup"
+    },
+    "CVE-2026-152079": {
+      "date_added": "2026-12-18",
+      "vendor": "Acronis",
+      "product": "Acronis Backup"
+    },
+    "CVE-2026-146888": {
+      "date_added": "2026-12-18",
+      "vendor": "Mitel",
+      "product": "MiCollab"
+    },
+    "CVE-2026-146879": {
+      "date_added": "2026-12-18",
+      "vendor": "Mitel",
+      "product": "MiCollab"
+    },
+    "CVE-2026-146868": {
+      "date_added": "2026-12-18",
+      "vendor": "Mitel",
+      "product": "MiCollab and MiVoice"
+    },
+    "CVE-2026-146859": {
+      "date_added": "2026-12-18",
+      "vendor": "Mitel",
+      "product": "MiCollab"
+    },
+    "CVE-2026-146857": {
+      "date_added": "2026-12-18",
+      "vendor": "Mitel",
+      "product": "MiCollab"
+    },
+    "CVE-2026-155117": {
+      "date_added": "2026-12-18",
+      "vendor": "Mitel",
+      "product": "MiCollab"
+    },
+    "CVE-2026-155111": {
+      "date_added": "2026-12-18",
+      "vendor": "Mitel",
+      "product": "MiCollab"
+    },
+    "CVE-2026-155112": {
+      "date_added": "2026-12-18",
+      "vendor": "Mitel",
+      "product": "MiCollab"
+    },
+    "CVE-2026-151754": {
+      "date_added": "2026-12-17",
+      "vendor": "Barracuda Networks",
+      "product": "Email Security Gateway (ESG)"
+    },
+    "CVE-2026-154269": {
+      "date_added": "2026-12-17",
+      "vendor": "Drupal",
+      "product": "Core"
+    },
+    "CVE-2026-133146": {
+      "date_added": "2026-12-17",
+      "vendor": "Ping Identity",
+      "product": "PingAM"
+    },
+    "CVE-2022-32793": {
+      "date_added": "2026-12-16",
+      "vendor": "Apple",
+      "product": "Multiple Products"
+    },
+    "CVE-2022-26771": {
+      "date_added": "2026-12-16",
+      "vendor": "Apple",
+      "product": "Multiple Products"
+    },
+    "CVE-2024-3157": {
+      "date_added": "2026-12-16",
+      "vendor": "Google",
+      "product": "Chromium"
+    },
+    "CVE-2026-120017": {
+      "date_added": "2026-12-16",
+      "vendor": "SAP",
+      "product": "NetWeaver AS ABAP and ABAP Platform"
+    },
+    "CVE-2025-29927": {
+      "date_added": "2026-12-16",
+      "vendor": "Vercel",
+      "product": "Next.js"
+    },
+    "CVE-2026-86934": {
+      "date_added": "2026-12-16",
+      "vendor": "Claris",
+      "product": "FileMaker Server"
+    },
+    "CVE-2026-58072": {
+      "date_added": "2026-12-16",
+      "vendor": "Veeam",
+      "product": "Service Provider Console"
+    },
+    "CVE-2026-58073": {
+      "date_added": "2026-12-16",
+      "vendor": "Veeam",
+      "product": "Service Provider Console"
+    },
+    "CVE-2026-41225": {
+      "date_added": "2026-12-16",
+      "vendor": "F5",
+      "product": "BIG-IP"
+    },
+    "CVE-2025-54249": {
+      "date_added": "2026-12-16",
+      "vendor": "Adobe",
+      "product": "Experience Manager"
+    },
+    "CVE-2025-4576": {
+      "date_added": "2026-12-16",
+      "vendor": "Liferay",
+      "product": "Portal and DXP"
+    },
+    "CVE-2025-4123": {
+      "date_added": "2026-12-16",
+      "vendor": "Grafana",
+      "product": "Grafana"
+    },
+    "CVE-2025-4388": {
+      "date_added": "2026-12-16",
+      "vendor": "Liferay",
+      "product": "Portal and DXP"
+    },
+    "CVE-2025-46337": {
+      "date_added": "2026-12-16",
+      "vendor": "ADOdb",
+      "product": "ADOdb"
+    },
+    "CVE-2024-38474": {
+      "date_added": "2026-12-16",
+      "vendor": "Apache",
+      "product": "HTTP Server"
+    },
+    "CVE-2024-25608": {
+      "date_added": "2026-12-16",
+      "vendor": "Liferay",
+      "product": "Portal and DXP"
+    },
+    "CVE-2024-37152": {
+      "date_added": "2026-12-16",
+      "vendor": "Argo Project",
+      "product": "Argo CD"
+    },
+    "CVE-2023-45648": {
+      "date_added": "2026-12-16",
+      "vendor": "Apache",
+      "product": "Tomcat"
+    },
+    "CVE-2022-0342": {
+      "date_added": "2026-12-16",
+      "vendor": "Zyxel",
+      "product": "Multiple Firewalls"
+    },
+    "CVE-2026-142383": {
+      "date_added": "2026-12-16",
+      "vendor": "Fortinet",
+      "product": "FortiWeb"
+    },
+    "CVE-2026-131524": {
+      "date_added": "2026-12-16",
+      "vendor": "Cisco",
+      "product": "Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software"
+    },
+    "CVE-2026-145705": {
+      "date_added": "2026-12-16",
+      "vendor": "Microsoft",
+      "product": "Windows"
+    },
+    "CVE-2026-142119": {
+      "date_added": "2026-12-15",
+      "vendor": "ONLYOFFICE",
+      "product": "Workspace"
+    },
+    "CVE-2026-123903": {
+      "date_added": "2026-12-15",
+      "vendor": "Broadcom",
+      "product": "VMware vCenter Server"
+    },
+    "CVE-2026-140097": {
+      "date_added": "2026-12-11",
+      "vendor": "Vite",
+      "product": "Vite"
+    },
     "CVE-2026-136858": {
       "date_added": "2026-12-10",
       "vendor": "JetBrains",
@@ -65,16 +320,6 @@
       "date_added": "2026-12-04",
       "vendor": "Microsoft",
       "product": "Azure API Management (APIM)"
-    },
-    "CVE-2026-80325": {
-      "date_added": "2026-12-04",
-      "vendor": "Ping Identity",
-      "product": "PingIDM"
-    },
-    "CVE-2026-80326": {
-      "date_added": "2026-12-04",
-      "vendor": "Ping Identity",
-      "product": "PingIDM"
     },
     "CVE-2026-87887": {
       "date_added": "2026-12-03",
@@ -1249,7 +1494,7 @@
     "CVE-2026-20122": {
       "date_added": "2026-04-20",
       "vendor": "Cisco",
-      "product": "Catalyst SD-WAN Manger"
+      "product": "Catalyst SD-WAN Manager"
     },
     "CVE-2026-20133": {
       "date_added": "2026-04-20",
@@ -2139,12 +2384,12 @@
     "CVE-2025-8876": {
       "date_added": "2025-08-13",
       "vendor": "N-able",
-      "product": "N-Central"
+      "product": "N-central"
     },
     "CVE-2025-8875": {
       "date_added": "2025-08-13",
       "vendor": "N-able",
-      "product": "N-Central"
+      "product": "N-central"
     },
     "CVE-2025-8088": {
       "date_added": "2025-08-12",
@@ -6884,7 +7129,7 @@
     "CVE-2017-6744": {
       "date_added": "2022-03-03",
       "vendor": "Cisco",
-      "product": "IOS software"
+      "product": "IOS Software"
     },
     "CVE-2017-6743": {
       "date_added": "2022-03-03",
@@ -6969,7 +7214,7 @@
     "CVE-2017-12231": {
       "date_added": "2022-03-03",
       "vendor": "Cisco",
-      "product": "IOS software"
+      "product": "IOS Software"
     },
     "CVE-2017-11826": {
       "date_added": "2022-03-03",
@@ -7384,7 +7629,7 @@
     "CVE-2021-20038": {
       "date_added": "2022-01-28",
       "vendor": "SonicWall",
-      "product": "SMA 100 Appliances"
+      "product": "SMA100 Appliances"
     },
     "CVE-2020-5722": {
       "date_added": "2022-01-28",
@@ -8089,7 +8334,7 @@
     "CVE-2018-7600": {
       "date_added": "2021-11-03",
       "vendor": "Drupal",
-      "product": "Drupal Core"
+      "product": "Drupal core"
     },
     "CVE-2021-22205": {
       "date_added": "2021-11-03",
