@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-31T23:39:04.703486+00:00",
+  "updated_at": "2027-01-01T06:56:12.914328+00:00",
   "items": [
+    {
+      "title": "CISA ordena que agências federais corrijam o HaloPSA até 3 de janeiro em meio à exploração ativa",
+      "summary": "A Agência de Segurança Cibernética e de Infraestrutura dos EUA (CISA) confirmou que os agentes de ameaças estão explorando ativamente uma falha de segurança recentemente corrigida na plataforma HaloPSA. A agência, na quinta-feira, adicionou CVE-2026-160777 (po",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
+      "published": "2027-01-01T05:47:13+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi7O1aGK3luR-c9ly2jscK75gsqDt-J8Qy82kUw_dK_hIdKvrmHNvqv4rXaE3Fqx7q7hIFStSaXE6dUl-LJNF68dflpclMXD8fxHhxVIF27yULXvrTw0DeFY8ecsy5q8BjDLeHV2UrkT39GZ51-SDfiC0r6xd-bQ321z0ccXVOclXZjx2dJMTcVJLJ9Gwoh/s1600/1000136446.jpg"
+    },
+    {
+      "title": "ThreatsDay: violação de dados do FBI, correções de registro de OpenSSH, AI-Run Ransomware e mais 17 histórias",
+      "summary": "Alguns dos softwares que aparecem nos relatórios criminais desta semana são coisas pelas quais você pagaria com prazer. Ferramentas de suporte remoto, por exemplo. As pessoas que os utilizam para invadir redes têm poucos motivos para construir as suas próprias",
+      "category": "AMEAÇAS",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+      "published": "2027-01-01T02:03:26+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPnbazKB4VuY65Vp3PzRDbZ_N-Cb41YjnQHlH71q8Ppv53zFqj6GV_R__oApE0bqlxXKVsCsK1eYpu5U9Y_EfMOvlbYzHZ2Gu4WWjZXlcNeGmXkb93VtdZQx_dMCsaZycT2pAsLoCWo2QdVD-4wDG4D4HqscmHisS4CXYQog7-4uSEkfnpOj-B6Y0SaLsR/s1600/tt-day.jpg"
+    },
     {
       "title": "Virgínia declara estado de emergência devido à escalada de ataques cibernéticos de IA",
       "summary": "A governadora da Virgínia, Abigail Spanberger, declarou estado de emergência na quinta-feira em resposta à escalada de ameaças cibernéticas e aos ataques cibernéticos em curso contra agências estaduais, alimentados por inteligência artificial. [...]",
@@ -84,7 +102,7 @@
     },
     {
       "title": "Em outras notícias: Ataques cibernéticos Anthropic Foils, US$ 100 mil Starlink Hack, Linux Backdoor",
-      "summary": "Outras histórias dignas de nota que podem ter passado despercebidas: Pentágono revela nova estratégia cibernética, ZeroTier hackeado através de suspeita de dia zero, Google adiciona salvaguardas de criptoanálise. A postagem Em outras notícias: Ataques cibernét",
+      "summary": "Outras histórias dignas de nota que podem ter passado despercebidas: Pentágono revela nova estratégia cibernética, ZeroTier hackeado por meio de suspeita de dia zero, Google adiciona salvaguardas de criptoanálise. A postagem Em outras notícias: Ataques ciberné",
       "category": "VULNERABILIDADES",
       "source": "SecurityWeek",
       "url": "https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/",
@@ -144,24 +162,6 @@
       "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
       "published": "2026-12-31T08:48:35+00:00",
       "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgTq-onfBza4MAOVAg05MLtcZU5PkIxwRYlaIul8_TW487RJ5UqR_8aj8bQKoJ-qKRAtMYtcxJBEohflLpI9a3UcUcFZDxbNms5H-a-oalcsQzxZWEm30SRhlDS7h3VND1Lp7EjmxY1WPWmanbwkMc9nHOgPNuEmHByFfewqjx6tBEXD-f5pd85IpHgq7e4/s1600/vm-tre-paper.jpg"
-    },
-    {
-      "title": "CISA sinaliza 8 falhas exploradas ativamente no Trellix HX, VMware vCenter e PaperCut - The Hacker News",
-      "summary": "CISA sinaliza 8 falhas exploradas ativamente no Trellix HX, VMware vCenter e PaperCut The Hacker News",
-      "category": "VULNERABILIDADES",
-      "source": "The Hacker News",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNMmpBdUxfYUpRYjdLeG5kdWk1cFBOd1I1QmEwNzg1ZkJ5bE9TVDlTR2NUdHJqT1l0NG1HbnNxaTFZdUJYOWE2SmU3NHRJMVhPV0xLaW9yOEJ2MUd4QVB0TDVTdURnZW8tb3VRZ2dKajdSVVI4YWxsTDNyM0VjX3A0TUVB?oc=5",
-      "published": "2026-12-31T08:48:00+00:00",
-      "image": ""
-    },
-    {
-      "title": "Google lança proteção TLS pós-quântica para Android 12 compatível e dispositivos mais recentes",
-      "summary": "O Google anunciou que está atualizando a pilha de rede do Android para ser resistente a quantum para combater a ameaça representada pelo advento de um futuro computador quântico. Para esse fim, a gigante da tecnologia disse que está lançando a troca de chaves ",
-      "category": "AMEAÇAS",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html",
-      "published": "2026-12-31T08:34:19+00:00",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4kBDc1L0uVWQcckRU5kBguwkkiYcZHGaSCRpElmkmdkR9wgzD6qlUCFQywVDQEdlSbVqZCtrNrU_56KmizjvaPNDdcYMEyj8mrPWDcGX8FFi3UglUdw-KV67l33U6pnZz3F_YaiQGCoFNyfw_ymU4lA0sAE6_SGGXOofoq64aVHcZlGMUKrs11rDhzcGJ/s1600/android-google.jpg"
     }
   ]
 }
