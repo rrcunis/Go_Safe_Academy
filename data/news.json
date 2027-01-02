@@ -1,6 +1,15 @@
 {
-  "updated_at": "2027-01-01T23:39:03.849904+00:00",
+  "updated_at": "2027-01-02T06:14:47.858196+00:00",
   "items": [
+    {
+      "title": "Novo kit de exploração d0wnp0ur tem como alvo usuários do iOS 27 por meio de sites invadidos sem interação do usuário",
+      "summary": "A primeira cadeia de exploração conhecida direcionada ao iOS 27 surgiu e os agentes de ameaças estão usando-a ativamente para infectar alvos por meio do navegador Safari da Apple, de acordo com novas descobertas do iVerify e do Report URI. O código de exploraç",
+      "category": "VULNERABILIDADES",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html",
+      "published": "2027-01-02T01:52:58+00:00",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEienoTZqoDvHNMTJBl2YUTBByM-WUgs8Bz8XG4m_kJRg1_u2TWpQeOj3HNiwV9WBiV9cgBBoOYnfbUdTE7vHE2usj31TlLhnphMYfNO1zgPmtsdzVCnOJ4poXbPYiJLV-n09hy1IelhtgEnKe9dYc7i67gkYApIyWauriqGKRrkFaY6FOaox62X2UFMFpgm/s1600/1000136613.jpg"
+    },
     {
       "title": "Novo kit de exploração do iOS “d0wnp0ur” tem como alvo iPhones para roubar cookies de sessão",
       "summary": "Um novo kit de exploração do iOS 27 chamado “d0wnp0ur” está sendo implantado em sites hackeados, permitindo que invasores atinjam iPhones vulneráveis ​​na tentativa de roubar cookies de sessão e sequestrar contas online. [...]",
@@ -153,15 +162,6 @@
       "url": "https://www.darkreading.com/cybersecurity-operations/quote-to-cash-system-worst-place-learn-agentic-ai-security",
       "published": "2026-12-31T14:30:54+00:00",
       "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/bltd066ef06ad2271b4/6b2c2d6b7586536e29af9591/analytics-andreypopov-getty-2264719422.jpg?width=720&quality=80&disable=upscale"
-    },
-    {
-      "title": "As boas notícias: os pontos positivos da segurança cibernética em 2026",
-      "summary": "Os líderes do setor destacam os ganhos de patches impulsionados pela IA, a colaboração em toda a comunidade e um debate mais intenso sobre segurança pública como pontos positivos em um ano difícil.",
-      "category": "VULNERABILIDADES",
-      "source": "Dark Reading",
-      "url": "https://www.darkreading.com/cybersecurity-operations/good-news-cybersecurity-bright-spots-2026",
-      "published": "2026-12-31T14:00:00+00:00",
-      "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/blt4ae72fd6f56a5013/6b23e73c52e72e42888fe7e0/Good_news-jadamprostore-GettyImages-1362465371.jpg?width=720&quality=80&disable=upscale"
     }
   ]
 }
